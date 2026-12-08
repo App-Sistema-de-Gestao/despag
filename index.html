@@ -1388,11 +1388,15 @@
             const res = getResumoMes(mesAtual);
             const filtroPessoa = document.getElementById('filtroPessoaTerceiro').value;
 
+            if (typeof window._pessoasExpandidas === 'undefined') {
+                window._pessoasExpandidas = {};
+            }
+
             let saldoFuturoTotal = 0;
             let pessoasAtivasSet = new Set();
 
             appState.terceirosGrupos.forEach(g => {
-                const nomeP = g.pessoa || g.nome || "Terceiro";
+                const nomeP = (g.pessoa || g.nome || "Terceiro").trim();
                 (g.parcelas || []).forEach(p => {
                     if (!p.pago) {
                         saldoFuturoTotal += Number(p.valor);
@@ -1408,13 +1412,16 @@
 
             const selPessoa = document.getElementById('filtroPessoaTerceiro');
             const datalist = document.getElementById('listaNomesTerceiros');
-            const todasPessoas = [...new Set(appState.terceirosGrupos.map(g => g.pessoa || g.nome))];
+            const todasPessoas = [...new Set(appState.terceirosGrupos.map(g => (g.pessoa || g.nome || "Terceiro").trim()))];
             selPessoa.innerHTML = '<option value="TODAS">TODAS AS PESSOAS</option>' + todasPessoas.map(p => `<option value="${p}">${p.toUpperCase()}</option>`).join('');
             selPessoa.value = todasPessoas.includes(filtroPessoa) ? filtroPessoa : 'TODAS';
             datalist.innerHTML = todasPessoas.map(p => `<option value="${p}">`).join('');
 
             const container = document.getElementById('listaGruposTerceiros');
-            const gruposFiltrados = appState.terceirosGrupos.filter(g => selPessoa.value === 'TODAS' || (g.pessoa || g.nome) === selPessoa.value);
+            const gruposFiltrados = appState.terceirosGrupos.filter(g => {
+                const nomeP = (g.pessoa || g.nome || "Terceiro").trim();
+                return selPessoa.value === 'TODAS' || nomeP === selPessoa.value;
+            });
 
             if (gruposFiltrados.length === 0) {
                 container.innerHTML = `<div style="text-align:center; padding:32px; color:var(--text-muted); border:1px dashed var(--border-color); border-radius:12px;">
@@ -1423,46 +1430,85 @@
                 return;
             }
 
-            container.innerHTML = gruposFiltrados.map(g => {
-                const nomePessoa = g.pessoa || g.nome || "Terceiro";
-                const totParc = g.qtdParcelas || g.numParcelas || g.parcelas.length;
-                const valParc = g.valorParcela || (g.parcelas[0] ? g.parcelas[0].valor : 0);
-                const saldoRestanteGrupo = g.parcelas.filter(p => !p.pago).reduce((acc, p) => acc + Number(p.valor), 0);
+            const porPessoa = {};
+            gruposFiltrados.forEach(g => {
+                const nomePessoa = (g.pessoa || g.nome || "Terceiro").trim();
+                if (!porPessoa[nomePessoa]) porPessoa[nomePessoa] = [];
+                porPessoa[nomePessoa].push(g);
+            });
 
-                const pillsHtml = g.parcelas.map(p => {
-                    const numParc = p.num || p.numero || 1;
-                    const isMesAtual = p.mes === mesAtual;
-                    return `
-                        <div class="parcela-pill ${p.pago ? 'paga' : ''} ${isMesAtual ? 'mes-atual' : ''}" onclick="alternarStatusParcela(${g.id}, ${numParc})" title="Clique para alternar Pago/Pendente">
-                            <i data-lucide="${p.pago ? 'check-circle-2' : 'clock'}" size="15" class="${p.pago ? 'text-emerald' : 'text-amber'}"></i>
-                            <div>
-                                <div>${numParc}/${totParc} • ${p.mes}</div>
-                                <div style="color:${p.pago ? 'var(--accent-emerald)' : 'var(--text-main)'}">${fmtBRL(p.valor)}</div>
+            container.innerHTML = Object.entries(porPessoa).map(([nomePessoa, gruposPessoa]) => {
+                const expandido = !!window._pessoasExpandidas[nomePessoa];
+                const pessoaEscapada = nomePessoa.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+
+                let totalMesPessoa = 0;
+                let saldoRestantePessoa = 0;
+
+                gruposPessoa.forEach(g => {
+                    (g.parcelas || []).forEach(p => {
+                        if (p.mes === mesAtual) totalMesPessoa += Number(p.valor);
+                        if (!p.pago) saldoRestantePessoa += Number(p.valor);
+                    });
+                });
+
+                const cardsItensHtml = gruposPessoa.map(g => {
+                    const totParc = g.qtdParcelas || g.numParcelas || g.parcelas.length;
+                    const valParc = g.valorParcela || (g.parcelas[0] ? g.parcelas[0].valor : 0);
+                    const saldoRestanteGrupo = g.parcelas.filter(p => !p.pago).reduce((acc, p) => acc + Number(p.valor), 0);
+
+                    const pillsHtml = g.parcelas.map(p => {
+                        const numParc = p.num || p.numero || 1;
+                        const isMesAtual = p.mes === mesAtual;
+                        return `
+                            <div class="parcela-pill ${p.pago ? 'paga' : ''} ${isMesAtual ? 'mes-atual' : ''}" onclick="alternarStatusParcela(${g.id}, ${numParc})" title="Clique para alternar Pago/Pendente">
+                                <i data-lucide="${p.pago ? 'check-circle-2' : 'clock'}" size="15" class="${p.pago ? 'text-emerald' : 'text-amber'}"></i>
+                                <div>
+                                    <div>${numParc}/${totParc} • ${p.mes}</div>
+                                    <div style="color:${p.pago ? 'var(--accent-emerald)' : 'var(--text-main)'}">${fmtBRL(p.valor)}</div>
+                                </div>
                             </div>
+                        `;
+                    }).join('');
+
+                    return `
+                        <div class="terceiro-group-card" style="margin-bottom:12px;">
+                            <div class="terceiro-group-header">
+                                <div>
+                                    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                                        <span style="font-size:0.98rem; color:var(--text-main); text-transform:uppercase;">${g.desc}</span>
+                                        <span class="badge badge-blue">${g.cartao}</span>
+                                        <span class="badge badge-purple">${totParc}X DE ${fmtBRL(valParc)}</span>
+                                    </div>
+                                </div>
+                                <div style="text-align:right;">
+                                    <div style="font-size:0.84rem; color:var(--text-muted);">TOTAL: ${fmtBRL(g.valorTotal)} | A RECEBER: <span class="text-amber">${fmtBRL(saldoRestanteGrupo)}</span></div>
+                                    <div style="margin-top:8px; display:flex; gap:6px; justify-content:flex-end;">
+                                        <button class="btn btn-blue btn-sm" onclick="editarGrupoTerceiro(${g.id})"><i data-lucide="edit-2" size="13"></i> EDITAR</button>
+                                        <button class="btn btn-danger btn-sm" onclick="removerGrupoTerceiro(${g.id})"><i data-lucide="trash-2" size="13"></i> EXCLUIR</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="parcelas-pills">${pillsHtml}</div>
                         </div>
                     `;
                 }).join('');
 
                 return `
-                    <div class="terceiro-group-card">
-                        <div class="terceiro-group-header">
-                            <div>
-                                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                                    <span style="font-size:1.1rem; color:var(--text-main); text-transform:uppercase;">${nomePessoa}</span>
-                                    <span class="badge badge-blue">${g.cartao}</span>
-                                    <span class="badge badge-purple">${totParc}X DE ${fmtBRL(valParc)}</span>
-                                </div>
-                                <div style="color:var(--text-muted); font-size:0.88rem; margin-top:4px; text-transform:uppercase;">${g.desc}</div>
+                    <div class="terceiro-group-card" style="padding:14px 18px;">
+                        <div onclick="window._pessoasExpandidas['${pessoaEscapada}'] = !window._pessoasExpandidas['${pessoaEscapada}']; renderizarTerceiros();" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; cursor:pointer; user-select:none;">
+                            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                                <i data-lucide="${expandido ? 'chevron-down' : 'chevron-right'}" size="18" class="text-blue"></i>
+                                <span style="font-size:1.1rem; color:var(--text-main); text-transform:uppercase;">${nomePessoa}</span>
+                                <span class="badge badge-blue">${gruposPessoa.length} LANÇAMENTO(S)</span>
                             </div>
-                            <div style="text-align:right;">
-                                <div style="font-size:0.84rem; color:var(--text-muted);">TOTAL: ${fmtBRL(g.valorTotal)} | A RECEBER: <span class="text-amber">${fmtBRL(saldoRestanteGrupo)}</span></div>
-                                <div style="margin-top:8px; display:flex; gap:6px; justify-content:flex-end;">
-                                    <button class="btn btn-blue btn-sm" onclick="editarGrupoTerceiro(${g.id})"><i data-lucide="edit-2" size="13"></i> EDITAR</button>
-                                    <button class="btn btn-danger btn-sm" onclick="removerGrupoTerceiro(${g.id})"><i data-lucide="trash-2" size="13"></i> EXCLUIR</button>
-                                </div>
+                            <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap; font-size:0.86rem;">
+                                <span style="color:var(--text-muted);">MÊS (${mesAtual}): <span class="text-blue">${fmtBRL(totalMesPessoa)}</span></span>
+                                <span style="color:var(--text-muted);">A RECEBER: <span class="text-amber">${fmtBRL(saldoRestantePessoa)}</span></span>
                             </div>
                         </div>
-                        <div class="parcelas-pills">${pillsHtml}</div>
+                        <div style="display:${expandido ? 'block' : 'none'}; margin-top:14px; padding-top:14px; border-top:1px solid var(--border-color);">
+                            ${cardsItensHtml}
+                        </div>
                     </div>
                 `;
             }).join('');
