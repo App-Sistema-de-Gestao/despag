@@ -35,7 +35,18 @@
         body { background-color: var(--bg-dark); color: var(--text-main); min-height: 100vh; display: flex; letter-spacing: 0.02em; font-weight: 400; }
 
         /* SIDEBAR */
-        .sidebar { width: 265px; background-color: #0d1322; border-right: 1px solid var(--border-color); padding: 24px 16px; display: flex; flex-direction: column; justify-content: space-between; position: fixed; height: 100vh; z-index: 50; transition: transform 0.3s ease; }
+        .sidebar { width: 265px; background-color: #0d1322; border-right: 1px solid var(--border-color); padding: 24px 16px; display: flex; flex-direction: column; justify-content: space-between; position: fixed; height: 100vh; z-index: 50; transition: width 0.28s ease, transform 0.3s ease, padding 0.28s ease; }
+        .sidebar-collapse-btn { position: absolute; top: 28px; right: -14px; width: 28px; height: 28px; border-radius: 999px; background: var(--bg-card); border: 1px solid var(--accent-emerald); color: var(--accent-emerald); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; z-index: 60; box-shadow: 0 0 12px rgba(16, 185, 129, 0.25); transition: transform 0.25s ease, background 0.2s ease, color 0.2s ease; }
+        .sidebar-collapse-btn:hover { background: var(--accent-emerald); color: #022c22; }
+        body.sidebar-collapsed .sidebar { width: 78px; padding: 24px 10px; }
+        body.sidebar-collapsed .sidebar .brand { justify-content: center; padding: 0 0 24px 0; }
+        body.sidebar-collapsed .sidebar .brand > div:last-child { display: none; }
+        body.sidebar-collapsed .sidebar .nav-item { justify-content: center; padding: 12px; gap: 0; }
+        body.sidebar-collapsed .sidebar .nav-label { display: none; }
+        body.sidebar-collapsed .sidebar .btn-sync { padding: 10px; gap: 0; }
+        body.sidebar-collapsed .sidebar .btn-label { display: none; }
+        body.sidebar-collapsed .sidebar-collapse-btn i { transform: rotate(180deg); }
+        body.sidebar-collapsed .main-content { margin-left: 78px; max-width: calc(100vw - 78px); }
         .brand { display: flex; align-items: center; gap: 12px; padding: 0 8px 24px 8px; border-bottom: 1px solid var(--border-color); margin-bottom: 24px; }
         .brand-icon { width: 42px; height: 42px; background: #090d16; border: 1px solid rgba(14, 165, 233, 0.5); border-radius: 10px; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 18px rgba(14, 165, 233, 0.45); overflow: hidden; padding: 0; flex-shrink: 0; }
         .brand-icon img { width: 100%; height: 100%; object-fit: cover; }
@@ -52,7 +63,7 @@
         .btn-sync:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
 
         /* MAIN CONTENT */
-        .main-content { flex: 1; margin-left: 265px; padding: 28px 32px; max-width: calc(100vw - 265px); }
+        .main-content { flex: 1; margin-left: 265px; padding: 28px 32px; max-width: calc(100vw - 265px); transition: margin-left 0.28s ease, max-width 0.28s ease; }
         .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 16px; }
         .page-title h2 { font-size: 1.7rem; font-weight: 400; text-transform: uppercase; }
         .page-title p { color: var(--text-muted); font-size: 0.9rem; margin-top: 4px; }
@@ -138,6 +149,17 @@
         .cc-mp { background: linear-gradient(135deg, #0369a1, #0284c7); }
         .cc-99 { background: linear-gradient(135deg, #b45309, #d97706); }
         .cc-outro { background: linear-gradient(135deg, #1e293b, #334155); }
+        .cc-rose { background: linear-gradient(135deg, #9f1239, #e11d48); }
+        .cc-pink { background: linear-gradient(135deg, #9d174d, #db2777); }
+        .cc-indigo { background: linear-gradient(135deg, #3730a3, #4f46e5); }
+        .cc-cyan { background: linear-gradient(135deg, #155e75, #0891b2); }
+        .cc-teal { background: linear-gradient(135deg, #115e59, #0d9488); }
+        .cc-lime { background: linear-gradient(135deg, #3f6212, #65a30d); }
+        .cc-amber { background: linear-gradient(135deg, #92400e, #eab308); }
+        .cc-bronze { background: linear-gradient(135deg, #78350f, #b45309); }
+        .cc-wine { background: linear-gradient(135deg, #4a044e, #a21caf); }
+        .cc-slate { background: linear-gradient(135deg, #0f172a, #475569); }
+        .cc-cobalt { background: linear-gradient(135deg, #1e3a8a, #2563eb); }
         .cc-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 18px; }
         .cc-chip { width: 34px; height: 24px; background: rgba(255,255,255,0.25); border-radius: 5px; }
         .cc-actions { display: flex; gap: 6px; margin-top: 14px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.18); flex-wrap: wrap; }
@@ -169,9 +191,10 @@
         /* MOBILE */
         .mobile-toggle { display: none; background: var(--bg-card); border: 1px solid var(--border-color); color: white; padding: 8px 12px; border-radius: 8px; cursor: pointer; }
         @media (max-width: 900px) {
-            .sidebar { transform: translateX(-100%); }
+            .sidebar { transform: translateX(-100%); width: 265px !important; padding: 24px 16px !important; }
             .sidebar.open { transform: translateX(0); }
-            .main-content { margin-left: 0; max-width: 100vw; padding: 18px; }
+            .sidebar-collapse-btn { display: none; }
+            .main-content { margin-left: 0 !important; max-width: 100vw !important; padding: 18px; }
             .mobile-toggle { display: inline-flex; }
         }
     </style>
@@ -180,6 +203,9 @@
 
     <!-- SIDEBAR -->
     <aside class="sidebar" id="sidebar">
+        <button class="sidebar-collapse-btn" id="btnToggleSidebar" onclick="toggleSidebarCollapse()" title="Recolher / Expandir menu" aria-label="Recolher ou expandir menu">
+            <i data-lucide="panel-left-close" size="15"></i>
+        </button>
         <div>
             <div class="brand">
                 <div class="brand-icon">
@@ -191,21 +217,21 @@
                 </div>
             </div>
             <nav class="nav-menu">
-                <a class="nav-item active" onclick="switchTab('dashboard', this)"><i data-lucide="layout-dashboard" size="18"></i> Visão Geral & Balanço</a>
-                <a class="nav-item" onclick="switchTab('cartoes', this)"><i data-lucide="credit-card" size="18"></i> Cartões & Contas</a>
-                <a class="nav-item" onclick="switchTab('lancamentos', this)"><i data-lucide="shopping-bag" size="18"></i> Lançamentos & Base</a>
-                <a class="nav-item" onclick="switchTab('terceiros', this)"><i data-lucide="users" size="18"></i> Terceiros & Empréstimos</a>
-                <a class="nav-item" onclick="switchTab('receitas', this)"><i data-lucide="wallet" size="18"></i> Minhas Receitas & Renda</a>
-                <a class="nav-item" onclick="switchTab('pendentes', this)"><i data-lucide="pause-circle" size="18"></i> Contas Pendentes</a>
-                <a class="nav-item" onclick="switchTab('simulador', this)"><i data-lucide="calculator" size="18"></i> Simulador de Compra</a>
+                <a class="nav-item active" onclick="switchTab('dashboard', this)" title="Visão Geral & Balanço"><i data-lucide="layout-dashboard" size="18"></i> <span class="nav-label">Visão Geral & Balanço</span></a>
+                <a class="nav-item" onclick="switchTab('cartoes', this)" title="Cartões & Contas"><i data-lucide="credit-card" size="18"></i> <span class="nav-label">Cartões & Contas</span></a>
+                <a class="nav-item" onclick="switchTab('lancamentos', this)" title="Lançamentos & Base"><i data-lucide="shopping-bag" size="18"></i> <span class="nav-label">Lançamentos & Base</span></a>
+                <a class="nav-item" onclick="switchTab('terceiros', this)" title="Terceiros & Empréstimos"><i data-lucide="users" size="18"></i> <span class="nav-label">Terceiros & Empréstimos</span></a>
+                <a class="nav-item" onclick="switchTab('receitas', this)" title="Minhas Receitas & Renda"><i data-lucide="wallet" size="18"></i> <span class="nav-label">Minhas Receitas & Renda</span></a>
+                <a class="nav-item" onclick="switchTab('pendentes', this)" title="Contas Pendentes"><i data-lucide="pause-circle" size="18"></i> <span class="nav-label">Contas Pendentes</span></a>
+                <a class="nav-item" onclick="switchTab('simulador', this)" title="Simulador de Compra"><i data-lucide="calculator" size="18"></i> <span class="nav-label">Simulador de Compra</span></a>
             </nav>
         </div>
 
         <div class="sidebar-footer">
-            <button class="btn-sync" onclick="exportarJSON()"><i data-lucide="download" size="16"></i> Baixar Backup JSON</button>
-            <button class="btn-sync" onclick="document.getElementById('importFile').click()"><i data-lucide="upload" size="16"></i> Restaurar JSON</button>
+            <button class="btn-sync" onclick="exportarJSON()" title="Baixar Backup JSON"><i data-lucide="download" size="16"></i> <span class="btn-label">Baixar Backup JSON</span></button>
+            <button class="btn-sync" onclick="document.getElementById('importFile').click()" title="Restaurar JSON"><i data-lucide="upload" size="16"></i> <span class="btn-label">Restaurar JSON</span></button>
             <input type="file" id="importFile" accept=".json" style="display:none" onchange="importarJSON(event)">
-            <button class="btn-sync" style="color: var(--accent-rose); border-color: rgba(244,63,94,0.3)" onclick="resetarPadrao()"><i data-lucide="rotate-ccw" size="16"></i> Resetar Base Limpa</button>
+            <button class="btn-sync" style="color: var(--accent-rose); border-color: rgba(244,63,94,0.3)" onclick="resetarPadrao()" title="Resetar Base Limpa"><i data-lucide="rotate-ccw" size="16"></i> <span class="btn-label">Resetar Base Limpa</span></button>
         </div>
     </aside>
 
@@ -673,11 +699,22 @@
                 <div class="form-group">
                     <label>COR / ESTILO</label>
                     <select id="cardEstilo" class="form-control">
-                        <option value="cc-nu">ROXO (NUBANK)</option>
-                        <option value="cc-recarga">VERDE (RECARGAPAY)</option>
-                        <option value="cc-mp">AZUL (MERCADO PAGO)</option>
-                        <option value="cc-99">LARANJA (99PAY)</option>
-                        <option value="cc-outro">GRAFITE (CONTAS / OUTROS)</option>
+                        <option value="cc-nu">ROXO</option>
+                        <option value="cc-recarga">VERDE ESMERALDA</option>
+                        <option value="cc-mp">AZUL CELESTE</option>
+                        <option value="cc-99">LARANJA</option>
+                        <option value="cc-outro">GRAFITE</option>
+                        <option value="cc-rose">ROSA / RUBI</option>
+                        <option value="cc-pink">MAGENTA</option>
+                        <option value="cc-indigo">ÍNDIGO</option>
+                        <option value="cc-cyan">CIANO</option>
+                        <option value="cc-teal">TURQUESA</option>
+                        <option value="cc-lime">VERDE LIMA</option>
+                        <option value="cc-amber">ÂMBAR / OURO</option>
+                        <option value="cc-bronze">BRONZE</option>
+                        <option value="cc-wine">VINHO / AMEIXA</option>
+                        <option value="cc-slate">CHUMBO</option>
+                        <option value="cc-cobalt">AZUL COBALTO</option>
                     </select>
                 </div>
             </div>
@@ -737,10 +774,10 @@
                 { id: "c1796891116347", nome: "Condomínio", limite: 0, fechamento: 25, vencimento: 10, estilo: "cc-outro", status: "ATIVO" },
                 { id: "c1797443989542", nome: "Cheque Especial BCO Bradesco", limite: 12000, fechamento: 25, vencimento: 5, estilo: "cc-99", status: "ATIVO" }
             ],
-            statusPagosContas: {},
-            terceirosGrupos: [],
+            statusPagosContas: {"2026-DEZ": {"Nubank Neudson": true, "Nubank Edilene": true, "Visa Bradesco": true, "Cartão Recarga PAY": true, "CMT I Andrielly": true, "Natação": true, "Mercado Pago": true, "Outros": true, "Mercado Pago Edilene": true, "Escola | Theodoro": true, "99Pay": true, "CMT I Guilherme": true, "Equatorial I": true, "Equatorial II": true, "Condomínio": true}, "2027-JAN": {"Nubank Neudson": true, "Nubank Edilene": true, "Visa Bradesco": true, "99Pay": true, "Cartão Recarga PAY": true, "CMT I Andrielly": true, "CMT I Guilherme": false, "Natação": false, "Mercado Pago": false, "Equatorial I": false, "Equatorial II": false, "Escola | Theodoro": false, "Mercado Pago Edilene": false, "Outros": false, "Condomínio": false, "Cheque Especial BCO Bradesco": false}},
+            terceirosGrupos: [{"id": 1798311250921, "pessoa": "Gilmar", "cartao": "Nubank Edilene", "desc": "Compra de Passagem SLZ/GOIANIA", "valorTotal": 692.14, "qtdParcelas": 3, "valorParcela": 230.71, "parcelas": [{"num": 1, "mes": "2027-JAN", "valor": 230.71, "pago": false}, {"num": 2, "mes": "2027-FEV", "valor": 230.71, "pago": false}, {"num": 3, "mes": "2027-MAR", "valor": 230.71, "pago": false}]}, {"id": 403, "pessoa": "Deuzelina", "cartao": "Nubank Neudson", "desc": "Farmácias Pague Menos (Compra R$ 313,61)", "valorTotal": 313.6, "qtdParcelas": 5, "valorParcela": 62.72, "parcelas": [{"num": 1, "mes": "2026-DEZ", "valor": 62.72, "pago": true}, {"num": 2, "mes": "2027-JAN", "valor": 62.72, "pago": true}, {"num": 3, "mes": "2027-FEV", "valor": 62.72, "pago": false}, {"num": 4, "mes": "2027-MAR", "valor": 62.72, "pago": false}, {"num": 5, "mes": "2027-ABR", "valor": 62.72, "pago": false}]}, {"id": 404, "pessoa": "Deuzelina", "cartao": "Nubank Neudson", "desc": "Farmácias Drogasil (Compra R$ 398,76)", "valorTotal": 398.76, "qtdParcelas": 3, "valorParcela": 132.92, "parcelas": [{"num": 1, "mes": "2026-DEZ", "valor": 132.92, "pago": true}, {"num": 2, "mes": "2027-JAN", "valor": 132.92, "pago": true}, {"num": 3, "mes": "2027-FEV", "valor": 132.92, "pago": false}]}, {"id": 405, "pessoa": "Deuzelina", "cartao": "Nubank Neudson", "desc": "Farmácias Drogasil (Compra R$ 135,76)", "valorTotal": 135.75, "qtdParcelas": 3, "valorParcela": 45.25, "parcelas": [{"num": 1, "mes": "2026-DEZ", "valor": 45.25, "pago": true}, {"num": 2, "mes": "2027-JAN", "valor": 45.25, "pago": true}, {"num": 3, "mes": "2027-FEV", "valor": 45.25, "pago": false}]}, {"id": 406, "pessoa": "Marques", "cartao": "Nubank Neudson", "desc": "Crédito Parcelado no Cartão (8x)", "valorTotal": 1550, "qtdParcelas": 8, "valorParcela": 193.75, "parcelas": [{"num": 8, "mes": "2026-DEZ", "valor": 193.75, "pago": true}]}, {"id": 407, "pessoa": "Marques", "cartao": "Nubank Neudson", "desc": "Crédito Parcelado no Cartão (9x)", "valorTotal": 1925.01, "qtdParcelas": 9, "valorParcela": 213.89, "parcelas": [{"num": 5, "mes": "2026-DEZ", "valor": 213.89, "pago": true}, {"num": 6, "mes": "2027-JAN", "valor": 213.89, "pago": true}, {"num": 7, "mes": "2027-FEV", "valor": 213.89, "pago": false}, {"num": 8, "mes": "2027-MAR", "valor": 213.89, "pago": false}, {"num": 9, "mes": "2027-ABR", "valor": 213.89, "pago": false}]}, {"id": 408, "pessoa": "Ivo", "cartao": "Nubank Neudson", "desc": "Crédito Parcelado no Cartão (5x)", "valorTotal": 2800, "qtdParcelas": 5, "valorParcela": 560, "parcelas": [{"num": 2, "mes": "2026-DEZ", "valor": 560, "pago": true}, {"num": 3, "mes": "2027-JAN", "valor": 560, "pago": true}, {"num": 4, "mes": "2027-FEV", "valor": 560, "pago": false}, {"num": 5, "mes": "2027-MAR", "valor": 560, "pago": false}]}, {"id": 410, "pessoa": "Thiago Borges", "cartao": "Nubank Neudson", "desc": "Parcelas do Óculos (6x)", "valorTotal": 1710, "qtdParcelas": 6, "valorParcela": 285, "parcelas": [{"num": 1, "mes": "2027-JAN", "valor": 285, "pago": true}, {"num": 2, "mes": "2027-FEV", "valor": 285, "pago": false}, {"num": 3, "mes": "2027-MAR", "valor": 285, "pago": false}, {"num": 4, "mes": "2027-ABR", "valor": 285, "pago": false}, {"num": 5, "mes": "2027-MAI", "valor": 285, "pago": false}, {"num": 6, "mes": "2027-JUN", "valor": 285, "pago": false}]}],
             faturasGerais: {},
-            comprasBase: []
+            comprasBase: [{"id": 1797443731596, "data": "2026-12-10", "desc": "Abastecimento", "cartao": "Cartão Recarga PAY", "valor": 300, "parcelas": 1, "parceladoValor": 300}, {"id": 1796891208649, "data": "2026-11-23", "desc": "Bloco K", "cartao": "Condomínio", "valor": 910, "parcelas": 13, "parceladoValor": 70}, {"id": 1796698692098, "data": "2026-11-23", "desc": "Fatura de DEZEMBRO", "cartao": "Equatorial II", "valor": 28.48, "parcelas": 1, "parceladoValor": 28.48}, {"id": 1796698676972, "data": "2026-11-23", "desc": "Fatura de DEZEMBRO", "cartao": "Equatorial I", "valor": 803.97, "parcelas": 1, "parceladoValor": 803.97}, {"id": 1796698646514, "data": "2026-11-23", "desc": "Fatura de DEZEMBRO", "cartao": "Mercado Pago Edilene", "valor": 124.95, "parcelas": 1, "parceladoValor": 124.95}, {"id": 1796698626440, "data": "2026-11-23", "desc": "Fatura de DEZEMBRO", "cartao": "Mercado Pago", "valor": 2324.56, "parcelas": 1, "parceladoValor": 2324.56}, {"id": 1796698513752, "data": "2026-11-23", "desc": "Fatura de DEZEMBRO", "cartao": "Nubank Neudson", "valor": 2118.59, "parcelas": 1, "parceladoValor": 2118.59}, {"id": 1054, "data": "2026-12-10", "desc": "Parcela Residual Jan/2027 RecargaPay", "cartao": "Cartão Recarga PAY", "valor": 654.73, "parcelas": 1, "parceladoValor": 654.73}, {"id": 1062, "data": "2026-11-10", "desc": "Boleto Parcelado 99Pay (5x)", "cartao": "99Pay", "valor": 5464.05, "parcelas": 5, "parceladoValor": 1092.81}, {"id": 1134, "data": "2026-11-10", "desc": "Mensalidade CMT I Andrielly", "cartao": "CMT I Andrielly", "valor": 126, "parcelas": 1, "parceladoValor": 126}, {"id": 1135, "data": "2026-11-10", "desc": "Mensalidade CMT I Guilherme", "cartao": "CMT I Guilherme", "valor": 316, "parcelas": 1, "parceladoValor": 316}, {"id": 1136, "data": "2026-11-10", "desc": "Mensalidade Natação (7x)", "cartao": "Natação", "valor": 840, "parcelas": 7, "parceladoValor": 120}, {"id": 1137, "data": "2026-11-10", "desc": "Mensalidade Escola | Theodoro", "cartao": "Escola | Theodoro", "valor": 382.5, "parcelas": 1, "parceladoValor": 382.5}]
         };
 
         let appState = null;
@@ -1832,7 +1869,16 @@
             }
         }
 
+        function toggleSidebarCollapse() {
+            const collapsed = document.body.classList.toggle('sidebar-collapsed');
+            localStorage.setItem('DESPAG_SIDEBAR_COLLAPSED', collapsed ? '1' : '0');
+            lucide.createIcons();
+        }
+
         window.onload = () => {
+            if (localStorage.getItem('DESPAG_SIDEBAR_COLLAPSED') === '1') {
+                document.body.classList.add('sidebar-collapsed');
+            }
             lucide.createIcons();
             inicializarSelects();
             atualizarTudo();
