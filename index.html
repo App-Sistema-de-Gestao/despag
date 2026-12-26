@@ -750,7 +750,7 @@
         };
 
         const estadoPadrao = {
-                    "versaoBase": "5.7-3CARTOES-4443.49",
+                    "versaoBase": "5.8-3CARTOES-SYNC",
                     "receitasProprias": [
                                 {
                                             "id": 1796698870727,
@@ -778,7 +778,7 @@
                                 {
                                             "id": "c1",
                                             "nome": "Nubank Neudson",
-                                            "limite": 6000,
+                                            "limite": 9500,
                                             "fechamento": 25,
                                             "vencimento": 5,
                                             "estilo": "cc-nu",
@@ -794,30 +794,21 @@
                                             "status": "ATIVO"
                                 },
                                 {
-                                            "id": "c3",
-                                            "nome": "Visa Bradesco",
-                                            "limite": 3000,
-                                            "fechamento": 15,
-                                            "vencimento": 5,
-                                            "estilo": "cc-outro",
-                                            "status": "ATIVO"
-                                },
-                                {
                                             "id": "c4",
                                             "nome": "99Pay",
-                                            "limite": 2500,
-                                            "fechamento": 20,
+                                            "limite": 10000,
+                                            "fechamento": 30,
                                             "vencimento": 8,
-                                            "estilo": "cc-99",
+                                            "estilo": "cc-amber",
                                             "status": "ATIVO"
                                 },
                                 {
                                             "id": "c5",
                                             "nome": "Cartão Recarga PAY",
-                                            "limite": 4500,
+                                            "limite": 4000,
                                             "fechamento": 30,
                                             "vencimento": 6,
-                                            "estilo": "cc-recarga",
+                                            "estilo": "cc-99",
                                             "status": "ATIVO"
                                 },
                                 {
@@ -830,21 +821,12 @@
                                             "status": "ATIVO"
                                 },
                                 {
-                                            "id": "c7",
-                                            "nome": "CMT I Guilherme",
-                                            "limite": 500,
-                                            "fechamento": 25,
-                                            "vencimento": 5,
-                                            "estilo": "cc-outro",
-                                            "status": "ATIVO"
-                                },
-                                {
                                             "id": "c8",
                                             "nome": "Natação",
                                             "limite": 500,
                                             "fechamento": 25,
                                             "vencimento": 10,
-                                            "estilo": "cc-outro",
+                                            "estilo": "cc-cyan",
                                             "status": "ATIVO"
                                 },
                                 {
@@ -853,7 +835,7 @@
                                             "limite": 3500,
                                             "fechamento": 25,
                                             "vencimento": 4,
-                                            "estilo": "cc-mp",
+                                            "estilo": "cc-slate",
                                             "status": "ATIVO"
                                 },
                                 {
@@ -862,7 +844,7 @@
                                             "limite": 1000,
                                             "fechamento": 25,
                                             "vencimento": 6,
-                                            "estilo": "cc-outro",
+                                            "estilo": "cc-cobalt",
                                             "status": "ATIVO"
                                 },
                                 {
@@ -871,7 +853,7 @@
                                             "limite": 1000,
                                             "fechamento": 25,
                                             "vencimento": 11,
-                                            "estilo": "cc-outro",
+                                            "estilo": "cc-cobalt",
                                             "status": "ATIVO"
                                 },
                                 {
@@ -889,16 +871,7 @@
                                             "limite": 2000,
                                             "fechamento": 12,
                                             "vencimento": 17,
-                                            "estilo": "cc-mp",
-                                            "status": "ATIVO"
-                                },
-                                {
-                                            "id": "c14",
-                                            "nome": "Outros",
-                                            "limite": 1000,
-                                            "fechamento": 25,
-                                            "vencimento": 10,
-                                            "estilo": "cc-outro",
+                                            "estilo": "cc-slate",
                                             "status": "ATIVO"
                                 },
                                 {
@@ -916,7 +889,7 @@
                                             "limite": 12000,
                                             "fechamento": 25,
                                             "vencimento": 5,
-                                            "estilo": "cc-99",
+                                            "estilo": "cc-rose",
                                             "status": "ATIVO"
                                 }
                     ],
@@ -939,20 +912,20 @@
                                             "Condomínio": true
                                 },
                                 "2027-JAN": {
-                                            "Nubank Neudson": true,
-                                            "Nubank Edilene": true,
+                                            "Nubank Neudson": false,
+                                            "Nubank Edilene": false,
                                             "Visa Bradesco": true,
-                                            "99Pay": true,
-                                            "Cartão Recarga PAY": true,
-                                            "CMT I Andrielly": true,
-                                            "CMT I Guilherme": false,
+                                            "99Pay": false,
+                                            "Cartão Recarga PAY": false,
+                                            "CMT I Andrielly": false,
+                                            "CMT I Guilherme": true,
                                             "Natação": false,
                                             "Mercado Pago": false,
                                             "Equatorial I": false,
                                             "Equatorial II": false,
                                             "Escola | Theodoro": false,
                                             "Mercado Pago Edilene": false,
-                                            "Outros": false,
+                                            "Outros": true,
                                             "Condomínio": false,
                                             "Cheque Especial BCO Bradesco": false
                                 }
@@ -1006,7 +979,7 @@
                                                                     "num": 2,
                                                                     "mes": "2027-JAN",
                                                                     "valor": 62.72,
-                                                                    "pago": true
+                                                                    "pago": false
                                                         },
                                                         {
                                                                     "num": 3,
@@ -1047,7 +1020,7 @@
                                                                     "num": 2,
                                                                     "mes": "2027-JAN",
                                                                     "valor": 132.92,
-                                                                    "pago": true
+                                                                    "pago": false
                                                         },
                                                         {
                                                                     "num": 3,
@@ -1076,7 +1049,7 @@
                                                                     "num": 2,
                                                                     "mes": "2027-JAN",
                                                                     "valor": 45.25,
-                                                                    "pago": true
+                                                                    "pago": false
                                                         },
                                                         {
                                                                     "num": 3,
@@ -1122,7 +1095,7 @@
                                                                     "num": 6,
                                                                     "mes": "2027-JAN",
                                                                     "valor": 213.89,
-                                                                    "pago": true
+                                                                    "pago": false
                                                         },
                                                         {
                                                                     "num": 7,
@@ -1163,7 +1136,7 @@
                                                                     "num": 3,
                                                                     "mes": "2027-JAN",
                                                                     "valor": 560,
-                                                                    "pago": true
+                                                                    "pago": false
                                                         },
                                                         {
                                                                     "num": 4,
@@ -1192,7 +1165,7 @@
                                                                     "num": 1,
                                                                     "mes": "2027-JAN",
                                                                     "valor": 285,
-                                                                    "pago": true
+                                                                    "pago": false
                                                         },
                                                         {
                                                                     "num": 2,
@@ -1227,7 +1200,203 @@
                                             ]
                                 }
                     ],
-                    "faturasGerais": {},
+                    "faturasGerais": {
+                                "2026-DEZ": {
+                                            "Nubank Neudson": 0.0,
+                                            "Nubank Edilene": 1799.94,
+                                            "99Pay": 1092.81,
+                                            "Cartão Recarga PAY": 0.0,
+                                            "CMT I Andrielly": 0.0,
+                                            "Natação": 120.0,
+                                            "Mercado Pago": 0.0,
+                                            "Equatorial I": 0.0,
+                                            "Equatorial II": 0.0,
+                                            "Escola | Theodoro": 0.0,
+                                            "Mercado Pago Edilene": 5.88,
+                                            "Condomínio": 70.0,
+                                            "Cheque Especial BCO Bradesco": 0.0
+                                },
+                                "2027-JAN": {
+                                            "Nubank Neudson": 0.0,
+                                            "Nubank Edilene": 3718.25,
+                                            "99Pay": 1092.81,
+                                            "Cartão Recarga PAY": 658.78,
+                                            "CMT I Andrielly": 0.0,
+                                            "Natação": 120.0,
+                                            "Mercado Pago": 0.0,
+                                            "Equatorial I": 0.0,
+                                            "Equatorial II": 0.0,
+                                            "Escola | Theodoro": 0.0,
+                                            "Mercado Pago Edilene": 98.29,
+                                            "Condomínio": 70.0,
+                                            "Cheque Especial BCO Bradesco": 0.0
+                                },
+                                "2027-FEV": {
+                                            "Nubank Neudson": 0.0,
+                                            "Nubank Edilene": 2629.03,
+                                            "99Pay": 1092.81,
+                                            "Cartão Recarga PAY": 0.0,
+                                            "CMT I Andrielly": 0.0,
+                                            "Natação": 120.0,
+                                            "Mercado Pago": 0.0,
+                                            "Equatorial I": 0.0,
+                                            "Equatorial II": 0.0,
+                                            "Escola | Theodoro": 0.0,
+                                            "Mercado Pago Edilene": 36.11,
+                                            "Condomínio": 70.0,
+                                            "Cheque Especial BCO Bradesco": 0.0
+                                },
+                                "2027-MAR": {
+                                            "Nubank Neudson": 0.0,
+                                            "Nubank Edilene": 954.3,
+                                            "99Pay": 1092.81,
+                                            "Cartão Recarga PAY": 0.0,
+                                            "CMT I Andrielly": 0.0,
+                                            "Natação": 120.0,
+                                            "Mercado Pago": 0.0,
+                                            "Equatorial I": 0.0,
+                                            "Equatorial II": 0.0,
+                                            "Escola | Theodoro": 0.0,
+                                            "Mercado Pago Edilene": 7.45,
+                                            "Condomínio": 70.0,
+                                            "Cheque Especial BCO Bradesco": 0.0
+                                },
+                                "2027-ABR": {
+                                            "Nubank Neudson": 0.0,
+                                            "Nubank Edilene": 723.62,
+                                            "99Pay": 1092.81,
+                                            "Cartão Recarga PAY": 0.0,
+                                            "CMT I Andrielly": 0.0,
+                                            "Natação": 120.0,
+                                            "Mercado Pago": 0.0,
+                                            "Equatorial I": 0.0,
+                                            "Equatorial II": 0.0,
+                                            "Escola | Theodoro": 0.0,
+                                            "Mercado Pago Edilene": 0.0,
+                                            "Condomínio": 70.0,
+                                            "Cheque Especial BCO Bradesco": 0.0
+                                },
+                                "2027-MAI": {
+                                            "Nubank Neudson": 0.0,
+                                            "Nubank Edilene": 159.15,
+                                            "99Pay": 0.0,
+                                            "Cartão Recarga PAY": 0.0,
+                                            "CMT I Andrielly": 0.0,
+                                            "Natação": 120.0,
+                                            "Mercado Pago": 0.0,
+                                            "Equatorial I": 0.0,
+                                            "Equatorial II": 0.0,
+                                            "Escola | Theodoro": 0.0,
+                                            "Mercado Pago Edilene": 0.0,
+                                            "Condomínio": 70.0,
+                                            "Cheque Especial BCO Bradesco": 0.0
+                                },
+                                "2027-JUN": {
+                                            "Nubank Neudson": 0.0,
+                                            "Nubank Edilene": 115.39,
+                                            "99Pay": 0.0,
+                                            "Cartão Recarga PAY": 0.0,
+                                            "CMT I Andrielly": 0.0,
+                                            "Natação": 120.0,
+                                            "Mercado Pago": 0.0,
+                                            "Equatorial I": 0.0,
+                                            "Equatorial II": 0.0,
+                                            "Escola | Theodoro": 0.0,
+                                            "Mercado Pago Edilene": 0.0,
+                                            "Condomínio": 70.0,
+                                            "Cheque Especial BCO Bradesco": 0.0
+                                },
+                                "2027-JUL": {
+                                            "Nubank Neudson": 0.0,
+                                            "Nubank Edilene": 0.0,
+                                            "99Pay": 0.0,
+                                            "Cartão Recarga PAY": 0.0,
+                                            "CMT I Andrielly": 0.0,
+                                            "Natação": 0.0,
+                                            "Mercado Pago": 0.0,
+                                            "Equatorial I": 0.0,
+                                            "Equatorial II": 0.0,
+                                            "Escola | Theodoro": 0.0,
+                                            "Mercado Pago Edilene": 0.0,
+                                            "Condomínio": 70.0,
+                                            "Cheque Especial BCO Bradesco": 0.0
+                                },
+                                "2027-AGO": {
+                                            "Nubank Neudson": 0.0,
+                                            "Nubank Edilene": 0.0,
+                                            "99Pay": 0.0,
+                                            "Cartão Recarga PAY": 0.0,
+                                            "CMT I Andrielly": 0.0,
+                                            "Natação": 0.0,
+                                            "Mercado Pago": 0.0,
+                                            "Equatorial I": 0.0,
+                                            "Equatorial II": 0.0,
+                                            "Escola | Theodoro": 0.0,
+                                            "Mercado Pago Edilene": 0.0,
+                                            "Condomínio": 70.0,
+                                            "Cheque Especial BCO Bradesco": 0.0
+                                },
+                                "2027-SET": {
+                                            "Nubank Neudson": 0.0,
+                                            "Nubank Edilene": 0.0,
+                                            "99Pay": 0.0,
+                                            "Cartão Recarga PAY": 0.0,
+                                            "CMT I Andrielly": 0.0,
+                                            "Natação": 0.0,
+                                            "Mercado Pago": 0.0,
+                                            "Equatorial I": 0.0,
+                                            "Equatorial II": 0.0,
+                                            "Escola | Theodoro": 0.0,
+                                            "Mercado Pago Edilene": 0.0,
+                                            "Condomínio": 70.0,
+                                            "Cheque Especial BCO Bradesco": 0.0
+                                },
+                                "2027-OUT": {
+                                            "Nubank Neudson": 0.0,
+                                            "Nubank Edilene": 0.0,
+                                            "99Pay": 0.0,
+                                            "Cartão Recarga PAY": 0.0,
+                                            "CMT I Andrielly": 0.0,
+                                            "Natação": 0.0,
+                                            "Mercado Pago": 0.0,
+                                            "Equatorial I": 0.0,
+                                            "Equatorial II": 0.0,
+                                            "Escola | Theodoro": 0.0,
+                                            "Mercado Pago Edilene": 0.0,
+                                            "Condomínio": 70.0,
+                                            "Cheque Especial BCO Bradesco": 0.0
+                                },
+                                "2027-NOV": {
+                                            "Nubank Neudson": 0.0,
+                                            "Nubank Edilene": 0.0,
+                                            "99Pay": 0.0,
+                                            "Cartão Recarga PAY": 0.0,
+                                            "CMT I Andrielly": 0.0,
+                                            "Natação": 0.0,
+                                            "Mercado Pago": 0.0,
+                                            "Equatorial I": 0.0,
+                                            "Equatorial II": 0.0,
+                                            "Escola | Theodoro": 0.0,
+                                            "Mercado Pago Edilene": 0.0,
+                                            "Condomínio": 70.0,
+                                            "Cheque Especial BCO Bradesco": 0.0
+                                },
+                                "2027-DEZ": {
+                                            "Nubank Neudson": 0.0,
+                                            "Nubank Edilene": 0.0,
+                                            "99Pay": 0.0,
+                                            "Cartão Recarga PAY": 0.0,
+                                            "CMT I Andrielly": 0.0,
+                                            "Natação": 0.0,
+                                            "Mercado Pago": 0.0,
+                                            "Equatorial I": 0.0,
+                                            "Equatorial II": 0.0,
+                                            "Escola | Theodoro": 0.0,
+                                            "Mercado Pago Edilene": 0.0,
+                                            "Condomínio": 70.0,
+                                            "Cheque Especial BCO Bradesco": 0.0
+                                }
+                    },
                     "comprasBase": [
                                 {
                                             "id": 1796891208649,
@@ -1239,67 +1408,13 @@
                                             "parceladoValor": 70
                                 },
                                 {
-                                            "id": 1796698692098,
-                                            "data": "2026-11-23",
-                                            "desc": "Fatura de DEZEMBRO",
-                                            "cartao": "Equatorial II",
-                                            "valor": 28.48,
-                                            "parcelas": 1,
-                                            "parceladoValor": 28.48
-                                },
-                                {
-                                            "id": 1796698676972,
-                                            "data": "2026-11-23",
-                                            "desc": "Fatura de DEZEMBRO",
-                                            "cartao": "Equatorial I",
-                                            "valor": 803.97,
-                                            "parcelas": 1,
-                                            "parceladoValor": 803.97
-                                },
-                                {
-                                            "id": 1796698626440,
-                                            "data": "2026-11-23",
-                                            "desc": "Fatura de DEZEMBRO",
-                                            "cartao": "Mercado Pago",
-                                            "valor": 2324.56,
-                                            "parcelas": 1,
-                                            "parceladoValor": 2324.56
-                                },
-                                {
-                                            "id": 1796698513752,
-                                            "data": "2026-11-23",
-                                            "desc": "Fatura de DEZEMBRO",
-                                            "cartao": "Nubank Neudson",
-                                            "valor": 2118.59,
-                                            "parcelas": 1,
-                                            "parceladoValor": 2118.59
-                                },
-                                {
                                             "id": 1062,
                                             "data": "2026-11-10",
-                                            "desc": "Boleto Parcelado 99Pay (5x)",
+                                            "desc": "Empréstimo 99Pay (5x)",
                                             "cartao": "99Pay",
                                             "valor": 5464.05,
                                             "parcelas": 5,
                                             "parceladoValor": 1092.81
-                                },
-                                {
-                                            "id": 1134,
-                                            "data": "2026-11-10",
-                                            "desc": "Mensalidade CMT I Andrielly",
-                                            "cartao": "CMT I Andrielly",
-                                            "valor": 126,
-                                            "parcelas": 1,
-                                            "parceladoValor": 126
-                                },
-                                {
-                                            "id": 1135,
-                                            "data": "2026-11-10",
-                                            "desc": "Mensalidade CMT I Guilherme",
-                                            "cartao": "CMT I Guilherme",
-                                            "valor": 316,
-                                            "parcelas": 1,
-                                            "parceladoValor": 316
                                 },
                                 {
                                             "id": 1136,
@@ -1309,15 +1424,6 @@
                                             "valor": 840,
                                             "parcelas": 7,
                                             "parceladoValor": 120
-                                },
-                                {
-                                            "id": 1137,
-                                            "data": "2026-11-10",
-                                            "desc": "Mensalidade Escola | Theodoro",
-                                            "cartao": "Escola | Theodoro",
-                                            "valor": 382.5,
-                                            "parcelas": 1,
-                                            "parceladoValor": 382.5
                                 },
                                 {
                                             "id": 3001,
@@ -2382,10 +2488,10 @@
             appState = null;
         }
 
-        if (!appState || !Array.isArray(appState.cartoes)) {
+        if (!appState || !Array.isArray(appState.cartoes) || appState.versaoBase !== estadoPadrao.versaoBase) {
             appState = JSON.parse(JSON.stringify(estadoPadrao));
         } else {
-            appState.versaoBase = "5.7-3CARTOES-4443.49";
+            appState.versaoBase = "5.7-STANDBY-SALDO-CONSOLIDADO";
             if (!Array.isArray(appState.receitasProprias)) appState.receitasProprias = [];
             if (!Array.isArray(appState.comprasBase)) appState.comprasBase = [];
             if (!Array.isArray(appState.terceirosGrupos)) appState.terceirosGrupos = [];
