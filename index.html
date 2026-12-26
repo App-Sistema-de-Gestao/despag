@@ -750,1736 +750,2123 @@
         };
 
         const estadoPadrao = {
-                    "versaoBase": "5.8-3CARTOES-SYNC",
-                    "receitasProprias": [
-                                {
-                                            "id": 1796698870727,
-                                            "desc": "Renda Extra / Aluguel Garagem",
-                                            "valor": 100,
-                                            "tipo": "FIXA",
-                                            "mes": "TODOS"
-                                },
-                                {
-                                            "id": 1796698901316,
-                                            "desc": "Edmilson",
-                                            "valor": 168.25,
-                                            "tipo": "FIXA",
-                                            "mes": "TODOS"
-                                },
-                                {
-                                            "id": 1798311681979,
-                                            "desc": "Proventos",
-                                            "valor": 3600,
-                                            "tipo": "FIXA",
-                                            "mes": "TODOS"
-                                }
-                    ],
-                    "cartoes": [
-                                {
-                                            "id": "c1",
-                                            "nome": "Nubank Neudson",
-                                            "limite": 9500,
-                                            "fechamento": 25,
-                                            "vencimento": 5,
-                                            "estilo": "cc-nu",
-                                            "status": "ATIVO"
-                                },
-                                {
-                                            "id": "c2",
-                                            "nome": "Nubank Edilene",
-                                            "limite": 7500,
-                                            "fechamento": 26,
-                                            "vencimento": 3,
-                                            "estilo": "cc-nu",
-                                            "status": "ATIVO"
-                                },
-                                {
-                                            "id": "c4",
-                                            "nome": "99Pay",
-                                            "limite": 10000,
-                                            "fechamento": 30,
-                                            "vencimento": 8,
-                                            "estilo": "cc-amber",
-                                            "status": "ATIVO"
-                                },
-                                {
-                                            "id": "c5",
-                                            "nome": "Cartão Recarga PAY",
-                                            "limite": 4000,
-                                            "fechamento": 30,
-                                            "vencimento": 6,
-                                            "estilo": "cc-99",
-                                            "status": "ATIVO"
-                                },
-                                {
-                                            "id": "c6",
-                                            "nome": "CMT I Andrielly",
-                                            "limite": 500,
-                                            "fechamento": 25,
-                                            "vencimento": 5,
-                                            "estilo": "cc-outro",
-                                            "status": "ATIVO"
-                                },
-                                {
-                                            "id": "c8",
-                                            "nome": "Natação",
-                                            "limite": 500,
-                                            "fechamento": 25,
-                                            "vencimento": 10,
-                                            "estilo": "cc-cyan",
-                                            "status": "ATIVO"
-                                },
-                                {
-                                            "id": "c9",
-                                            "nome": "Mercado Pago",
-                                            "limite": 3500,
-                                            "fechamento": 25,
-                                            "vencimento": 4,
-                                            "estilo": "cc-slate",
-                                            "status": "ATIVO"
-                                },
-                                {
-                                            "id": "c10",
-                                            "nome": "Equatorial I",
-                                            "limite": 1000,
-                                            "fechamento": 25,
-                                            "vencimento": 6,
-                                            "estilo": "cc-cobalt",
-                                            "status": "ATIVO"
-                                },
-                                {
-                                            "id": "c11",
-                                            "nome": "Equatorial II",
-                                            "limite": 1000,
-                                            "fechamento": 25,
-                                            "vencimento": 11,
-                                            "estilo": "cc-cobalt",
-                                            "status": "ATIVO"
-                                },
-                                {
-                                            "id": "c12",
-                                            "nome": "Escola | Theodoro",
-                                            "limite": 1000,
-                                            "fechamento": 25,
-                                            "vencimento": 5,
-                                            "estilo": "cc-outro",
-                                            "status": "ATIVO"
-                                },
-                                {
-                                            "id": "c13",
-                                            "nome": "Mercado Pago Edilene",
-                                            "limite": 2000,
-                                            "fechamento": 12,
-                                            "vencimento": 17,
-                                            "estilo": "cc-slate",
-                                            "status": "ATIVO"
-                                },
-                                {
-                                            "id": "c1796891116347",
-                                            "nome": "Condomínio",
-                                            "limite": 0,
-                                            "fechamento": 25,
-                                            "vencimento": 10,
-                                            "estilo": "cc-outro",
-                                            "status": "ATIVO"
-                                },
-                                {
-                                            "id": "c1797443989542",
-                                            "nome": "Cheque Especial BCO Bradesco",
-                                            "limite": 12000,
-                                            "fechamento": 25,
-                                            "vencimento": 5,
-                                            "estilo": "cc-rose",
-                                            "status": "ATIVO"
-                                }
-                    ],
-                    "statusPagosContas": {
-                                "2026-DEZ": {
-                                            "Nubank Neudson": true,
-                                            "Nubank Edilene": true,
-                                            "Visa Bradesco": true,
-                                            "Cartão Recarga PAY": true,
-                                            "CMT I Andrielly": true,
-                                            "Natação": true,
-                                            "Mercado Pago": true,
-                                            "Outros": true,
-                                            "Mercado Pago Edilene": true,
-                                            "Escola | Theodoro": true,
-                                            "99Pay": true,
-                                            "CMT I Guilherme": true,
-                                            "Equatorial I": true,
-                                            "Equatorial II": true,
-                                            "Condomínio": true
-                                },
-                                "2027-JAN": {
-                                            "Nubank Neudson": false,
-                                            "Nubank Edilene": false,
-                                            "Visa Bradesco": true,
-                                            "99Pay": false,
-                                            "Cartão Recarga PAY": false,
-                                            "CMT I Andrielly": false,
-                                            "CMT I Guilherme": true,
-                                            "Natação": false,
-                                            "Mercado Pago": false,
-                                            "Equatorial I": false,
-                                            "Equatorial II": false,
-                                            "Escola | Theodoro": false,
-                                            "Mercado Pago Edilene": false,
-                                            "Outros": true,
-                                            "Condomínio": false,
-                                            "Cheque Especial BCO Bradesco": false
-                                }
-                    },
-                    "terceirosGrupos": [
-                                {
-                                            "id": 1798311250921,
-                                            "pessoa": "Gilmar",
-                                            "cartao": "Nubank Edilene",
-                                            "desc": "Compra de Passagem SLZ/GOIANIA",
-                                            "valorTotal": 692.14,
-                                            "qtdParcelas": 3,
-                                            "valorParcela": 230.71,
-                                            "parcelas": [
-                                                        {
-                                                                    "num": 1,
-                                                                    "mes": "2027-JAN",
-                                                                    "valor": 230.71,
-                                                                    "pago": false
-                                                        },
-                                                        {
-                                                                    "num": 2,
-                                                                    "mes": "2027-FEV",
-                                                                    "valor": 230.71,
-                                                                    "pago": false
-                                                        },
-                                                        {
-                                                                    "num": 3,
-                                                                    "mes": "2027-MAR",
-                                                                    "valor": 230.71,
-                                                                    "pago": false
-                                                        }
-                                            ]
-                                },
-                                {
-                                            "id": 403,
-                                            "pessoa": "Deuzelina",
-                                            "cartao": "Nubank Neudson",
-                                            "desc": "Farmácias Pague Menos (Compra R$ 313,61)",
-                                            "valorTotal": 313.6,
-                                            "qtdParcelas": 5,
-                                            "valorParcela": 62.72,
-                                            "parcelas": [
-                                                        {
-                                                                    "num": 1,
-                                                                    "mes": "2026-DEZ",
-                                                                    "valor": 62.72,
-                                                                    "pago": true
-                                                        },
-                                                        {
-                                                                    "num": 2,
-                                                                    "mes": "2027-JAN",
-                                                                    "valor": 62.72,
-                                                                    "pago": false
-                                                        },
-                                                        {
-                                                                    "num": 3,
-                                                                    "mes": "2027-FEV",
-                                                                    "valor": 62.72,
-                                                                    "pago": false
-                                                        },
-                                                        {
-                                                                    "num": 4,
-                                                                    "mes": "2027-MAR",
-                                                                    "valor": 62.72,
-                                                                    "pago": false
-                                                        },
-                                                        {
-                                                                    "num": 5,
-                                                                    "mes": "2027-ABR",
-                                                                    "valor": 62.72,
-                                                                    "pago": false
-                                                        }
-                                            ]
-                                },
-                                {
-                                            "id": 404,
-                                            "pessoa": "Deuzelina",
-                                            "cartao": "Nubank Neudson",
-                                            "desc": "Farmácias Drogasil (Compra R$ 398,76)",
-                                            "valorTotal": 398.76,
-                                            "qtdParcelas": 3,
-                                            "valorParcela": 132.92,
-                                            "parcelas": [
-                                                        {
-                                                                    "num": 1,
-                                                                    "mes": "2026-DEZ",
-                                                                    "valor": 132.92,
-                                                                    "pago": true
-                                                        },
-                                                        {
-                                                                    "num": 2,
-                                                                    "mes": "2027-JAN",
-                                                                    "valor": 132.92,
-                                                                    "pago": false
-                                                        },
-                                                        {
-                                                                    "num": 3,
-                                                                    "mes": "2027-FEV",
-                                                                    "valor": 132.92,
-                                                                    "pago": false
-                                                        }
-                                            ]
-                                },
-                                {
-                                            "id": 405,
-                                            "pessoa": "Deuzelina",
-                                            "cartao": "Nubank Neudson",
-                                            "desc": "Farmácias Drogasil (Compra R$ 135,76)",
-                                            "valorTotal": 135.75,
-                                            "qtdParcelas": 3,
-                                            "valorParcela": 45.25,
-                                            "parcelas": [
-                                                        {
-                                                                    "num": 1,
-                                                                    "mes": "2026-DEZ",
-                                                                    "valor": 45.25,
-                                                                    "pago": true
-                                                        },
-                                                        {
-                                                                    "num": 2,
-                                                                    "mes": "2027-JAN",
-                                                                    "valor": 45.25,
-                                                                    "pago": false
-                                                        },
-                                                        {
-                                                                    "num": 3,
-                                                                    "mes": "2027-FEV",
-                                                                    "valor": 45.25,
-                                                                    "pago": false
-                                                        }
-                                            ]
-                                },
-                                {
-                                            "id": 406,
-                                            "pessoa": "Marques",
-                                            "cartao": "Nubank Neudson",
-                                            "desc": "Crédito Parcelado no Cartão (8x)",
-                                            "valorTotal": 1550,
-                                            "qtdParcelas": 8,
-                                            "valorParcela": 193.75,
-                                            "parcelas": [
-                                                        {
-                                                                    "num": 8,
-                                                                    "mes": "2026-DEZ",
-                                                                    "valor": 193.75,
-                                                                    "pago": true
-                                                        }
-                                            ]
-                                },
-                                {
-                                            "id": 407,
-                                            "pessoa": "Marques",
-                                            "cartao": "Nubank Neudson",
-                                            "desc": "Crédito Parcelado no Cartão (9x)",
-                                            "valorTotal": 1925.01,
-                                            "qtdParcelas": 9,
-                                            "valorParcela": 213.89,
-                                            "parcelas": [
-                                                        {
-                                                                    "num": 5,
-                                                                    "mes": "2026-DEZ",
-                                                                    "valor": 213.89,
-                                                                    "pago": true
-                                                        },
-                                                        {
-                                                                    "num": 6,
-                                                                    "mes": "2027-JAN",
-                                                                    "valor": 213.89,
-                                                                    "pago": false
-                                                        },
-                                                        {
-                                                                    "num": 7,
-                                                                    "mes": "2027-FEV",
-                                                                    "valor": 213.89,
-                                                                    "pago": false
-                                                        },
-                                                        {
-                                                                    "num": 8,
-                                                                    "mes": "2027-MAR",
-                                                                    "valor": 213.89,
-                                                                    "pago": false
-                                                        },
-                                                        {
-                                                                    "num": 9,
-                                                                    "mes": "2027-ABR",
-                                                                    "valor": 213.89,
-                                                                    "pago": false
-                                                        }
-                                            ]
-                                },
-                                {
-                                            "id": 408,
-                                            "pessoa": "Ivo",
-                                            "cartao": "Nubank Neudson",
-                                            "desc": "Crédito Parcelado no Cartão (5x)",
-                                            "valorTotal": 2800,
-                                            "qtdParcelas": 5,
-                                            "valorParcela": 560,
-                                            "parcelas": [
-                                                        {
-                                                                    "num": 2,
-                                                                    "mes": "2026-DEZ",
-                                                                    "valor": 560,
-                                                                    "pago": true
-                                                        },
-                                                        {
-                                                                    "num": 3,
-                                                                    "mes": "2027-JAN",
-                                                                    "valor": 560,
-                                                                    "pago": false
-                                                        },
-                                                        {
-                                                                    "num": 4,
-                                                                    "mes": "2027-FEV",
-                                                                    "valor": 560,
-                                                                    "pago": false
-                                                        },
-                                                        {
-                                                                    "num": 5,
-                                                                    "mes": "2027-MAR",
-                                                                    "valor": 560,
-                                                                    "pago": false
-                                                        }
-                                            ]
-                                },
-                                {
-                                            "id": 410,
-                                            "pessoa": "Thiago Borges",
-                                            "cartao": "Nubank Neudson",
-                                            "desc": "Parcelas do Óculos (6x)",
-                                            "valorTotal": 1710,
-                                            "qtdParcelas": 6,
-                                            "valorParcela": 285,
-                                            "parcelas": [
-                                                        {
-                                                                    "num": 1,
-                                                                    "mes": "2027-JAN",
-                                                                    "valor": 285,
-                                                                    "pago": false
-                                                        },
-                                                        {
-                                                                    "num": 2,
-                                                                    "mes": "2027-FEV",
-                                                                    "valor": 285,
-                                                                    "pago": false
-                                                        },
-                                                        {
-                                                                    "num": 3,
-                                                                    "mes": "2027-MAR",
-                                                                    "valor": 285,
-                                                                    "pago": false
-                                                        },
-                                                        {
-                                                                    "num": 4,
-                                                                    "mes": "2027-ABR",
-                                                                    "valor": 285,
-                                                                    "pago": false
-                                                        },
-                                                        {
-                                                                    "num": 5,
-                                                                    "mes": "2027-MAI",
-                                                                    "valor": 285,
-                                                                    "pago": false
-                                                        },
-                                                        {
-                                                                    "num": 6,
-                                                                    "mes": "2027-JUN",
-                                                                    "valor": 285,
-                                                                    "pago": false
-                                                        }
-                                            ]
-                                }
-                    ],
-                    "faturasGerais": {
-                                "2026-DEZ": {
-                                            "Nubank Neudson": 0.0,
-                                            "Nubank Edilene": 1799.94,
-                                            "99Pay": 1092.81,
-                                            "Cartão Recarga PAY": 0.0,
-                                            "CMT I Andrielly": 0.0,
-                                            "Natação": 120.0,
-                                            "Mercado Pago": 0.0,
-                                            "Equatorial I": 0.0,
-                                            "Equatorial II": 0.0,
-                                            "Escola | Theodoro": 0.0,
-                                            "Mercado Pago Edilene": 5.88,
-                                            "Condomínio": 70.0,
-                                            "Cheque Especial BCO Bradesco": 0.0
-                                },
-                                "2027-JAN": {
-                                            "Nubank Neudson": 0.0,
-                                            "Nubank Edilene": 3718.25,
-                                            "99Pay": 1092.81,
-                                            "Cartão Recarga PAY": 658.78,
-                                            "CMT I Andrielly": 0.0,
-                                            "Natação": 120.0,
-                                            "Mercado Pago": 0.0,
-                                            "Equatorial I": 0.0,
-                                            "Equatorial II": 0.0,
-                                            "Escola | Theodoro": 0.0,
-                                            "Mercado Pago Edilene": 98.29,
-                                            "Condomínio": 70.0,
-                                            "Cheque Especial BCO Bradesco": 0.0
-                                },
-                                "2027-FEV": {
-                                            "Nubank Neudson": 0.0,
-                                            "Nubank Edilene": 2629.03,
-                                            "99Pay": 1092.81,
-                                            "Cartão Recarga PAY": 0.0,
-                                            "CMT I Andrielly": 0.0,
-                                            "Natação": 120.0,
-                                            "Mercado Pago": 0.0,
-                                            "Equatorial I": 0.0,
-                                            "Equatorial II": 0.0,
-                                            "Escola | Theodoro": 0.0,
-                                            "Mercado Pago Edilene": 36.11,
-                                            "Condomínio": 70.0,
-                                            "Cheque Especial BCO Bradesco": 0.0
-                                },
-                                "2027-MAR": {
-                                            "Nubank Neudson": 0.0,
-                                            "Nubank Edilene": 954.3,
-                                            "99Pay": 1092.81,
-                                            "Cartão Recarga PAY": 0.0,
-                                            "CMT I Andrielly": 0.0,
-                                            "Natação": 120.0,
-                                            "Mercado Pago": 0.0,
-                                            "Equatorial I": 0.0,
-                                            "Equatorial II": 0.0,
-                                            "Escola | Theodoro": 0.0,
-                                            "Mercado Pago Edilene": 7.45,
-                                            "Condomínio": 70.0,
-                                            "Cheque Especial BCO Bradesco": 0.0
-                                },
-                                "2027-ABR": {
-                                            "Nubank Neudson": 0.0,
-                                            "Nubank Edilene": 723.62,
-                                            "99Pay": 1092.81,
-                                            "Cartão Recarga PAY": 0.0,
-                                            "CMT I Andrielly": 0.0,
-                                            "Natação": 120.0,
-                                            "Mercado Pago": 0.0,
-                                            "Equatorial I": 0.0,
-                                            "Equatorial II": 0.0,
-                                            "Escola | Theodoro": 0.0,
-                                            "Mercado Pago Edilene": 0.0,
-                                            "Condomínio": 70.0,
-                                            "Cheque Especial BCO Bradesco": 0.0
-                                },
-                                "2027-MAI": {
-                                            "Nubank Neudson": 0.0,
-                                            "Nubank Edilene": 159.15,
-                                            "99Pay": 0.0,
-                                            "Cartão Recarga PAY": 0.0,
-                                            "CMT I Andrielly": 0.0,
-                                            "Natação": 120.0,
-                                            "Mercado Pago": 0.0,
-                                            "Equatorial I": 0.0,
-                                            "Equatorial II": 0.0,
-                                            "Escola | Theodoro": 0.0,
-                                            "Mercado Pago Edilene": 0.0,
-                                            "Condomínio": 70.0,
-                                            "Cheque Especial BCO Bradesco": 0.0
-                                },
-                                "2027-JUN": {
-                                            "Nubank Neudson": 0.0,
-                                            "Nubank Edilene": 115.39,
-                                            "99Pay": 0.0,
-                                            "Cartão Recarga PAY": 0.0,
-                                            "CMT I Andrielly": 0.0,
-                                            "Natação": 120.0,
-                                            "Mercado Pago": 0.0,
-                                            "Equatorial I": 0.0,
-                                            "Equatorial II": 0.0,
-                                            "Escola | Theodoro": 0.0,
-                                            "Mercado Pago Edilene": 0.0,
-                                            "Condomínio": 70.0,
-                                            "Cheque Especial BCO Bradesco": 0.0
-                                },
-                                "2027-JUL": {
-                                            "Nubank Neudson": 0.0,
-                                            "Nubank Edilene": 0.0,
-                                            "99Pay": 0.0,
-                                            "Cartão Recarga PAY": 0.0,
-                                            "CMT I Andrielly": 0.0,
-                                            "Natação": 0.0,
-                                            "Mercado Pago": 0.0,
-                                            "Equatorial I": 0.0,
-                                            "Equatorial II": 0.0,
-                                            "Escola | Theodoro": 0.0,
-                                            "Mercado Pago Edilene": 0.0,
-                                            "Condomínio": 70.0,
-                                            "Cheque Especial BCO Bradesco": 0.0
-                                },
-                                "2027-AGO": {
-                                            "Nubank Neudson": 0.0,
-                                            "Nubank Edilene": 0.0,
-                                            "99Pay": 0.0,
-                                            "Cartão Recarga PAY": 0.0,
-                                            "CMT I Andrielly": 0.0,
-                                            "Natação": 0.0,
-                                            "Mercado Pago": 0.0,
-                                            "Equatorial I": 0.0,
-                                            "Equatorial II": 0.0,
-                                            "Escola | Theodoro": 0.0,
-                                            "Mercado Pago Edilene": 0.0,
-                                            "Condomínio": 70.0,
-                                            "Cheque Especial BCO Bradesco": 0.0
-                                },
-                                "2027-SET": {
-                                            "Nubank Neudson": 0.0,
-                                            "Nubank Edilene": 0.0,
-                                            "99Pay": 0.0,
-                                            "Cartão Recarga PAY": 0.0,
-                                            "CMT I Andrielly": 0.0,
-                                            "Natação": 0.0,
-                                            "Mercado Pago": 0.0,
-                                            "Equatorial I": 0.0,
-                                            "Equatorial II": 0.0,
-                                            "Escola | Theodoro": 0.0,
-                                            "Mercado Pago Edilene": 0.0,
-                                            "Condomínio": 70.0,
-                                            "Cheque Especial BCO Bradesco": 0.0
-                                },
-                                "2027-OUT": {
-                                            "Nubank Neudson": 0.0,
-                                            "Nubank Edilene": 0.0,
-                                            "99Pay": 0.0,
-                                            "Cartão Recarga PAY": 0.0,
-                                            "CMT I Andrielly": 0.0,
-                                            "Natação": 0.0,
-                                            "Mercado Pago": 0.0,
-                                            "Equatorial I": 0.0,
-                                            "Equatorial II": 0.0,
-                                            "Escola | Theodoro": 0.0,
-                                            "Mercado Pago Edilene": 0.0,
-                                            "Condomínio": 70.0,
-                                            "Cheque Especial BCO Bradesco": 0.0
-                                },
-                                "2027-NOV": {
-                                            "Nubank Neudson": 0.0,
-                                            "Nubank Edilene": 0.0,
-                                            "99Pay": 0.0,
-                                            "Cartão Recarga PAY": 0.0,
-                                            "CMT I Andrielly": 0.0,
-                                            "Natação": 0.0,
-                                            "Mercado Pago": 0.0,
-                                            "Equatorial I": 0.0,
-                                            "Equatorial II": 0.0,
-                                            "Escola | Theodoro": 0.0,
-                                            "Mercado Pago Edilene": 0.0,
-                                            "Condomínio": 70.0,
-                                            "Cheque Especial BCO Bradesco": 0.0
-                                },
-                                "2027-DEZ": {
-                                            "Nubank Neudson": 0.0,
-                                            "Nubank Edilene": 0.0,
-                                            "99Pay": 0.0,
-                                            "Cartão Recarga PAY": 0.0,
-                                            "CMT I Andrielly": 0.0,
-                                            "Natação": 0.0,
-                                            "Mercado Pago": 0.0,
-                                            "Equatorial I": 0.0,
-                                            "Equatorial II": 0.0,
-                                            "Escola | Theodoro": 0.0,
-                                            "Mercado Pago Edilene": 0.0,
-                                            "Condomínio": 70.0,
-                                            "Cheque Especial BCO Bradesco": 0.0
-                                }
-                    },
-                    "comprasBase": [
-                                {
-                                            "id": 1796891208649,
-                                            "data": "2026-11-23",
-                                            "desc": "Bloco K",
-                                            "cartao": "Condomínio",
-                                            "valor": 910,
-                                            "parcelas": 13,
-                                            "parceladoValor": 70
-                                },
-                                {
-                                            "id": 1062,
-                                            "data": "2026-11-10",
-                                            "desc": "Empréstimo 99Pay (5x)",
-                                            "cartao": "99Pay",
-                                            "valor": 5464.05,
-                                            "parcelas": 5,
-                                            "parceladoValor": 1092.81
-                                },
-                                {
-                                            "id": 1136,
-                                            "data": "2026-11-10",
-                                            "desc": "Mensalidade Natação (7x)",
-                                            "cartao": "Natação",
-                                            "valor": 840,
-                                            "parcelas": 7,
-                                            "parceladoValor": 120
-                                },
-                                {
-                                            "id": 3001,
-                                            "data": "2026-12-26",
-                                            "desc": "Estorno de compra (Shopee)",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": -4.65,
-                                            "parcelas": 1,
-                                            "parceladoValor": -4.65
-                                },
-                                {
-                                            "id": 3002,
-                                            "data": "2026-12-26",
-                                            "desc": "Shopee *Lindapluslinge - Parcela 1/2 (2x rest.)",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 30.46,
-                                            "parcelas": 2,
-                                            "parceladoValor": 15.23
-                                },
-                                {
-                                            "id": 3003,
-                                            "data": "2026-12-25",
-                                            "desc": "Shopee *Shopeevip",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 9.9,
-                                            "parcelas": 1,
-                                            "parceladoValor": 9.9
-                                },
-                                {
-                                            "id": 3004,
-                                            "data": "2026-12-25",
-                                            "desc": "M.N.S. Supermercados - Parcela 1/2 (2x rest.)",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 54.16,
-                                            "parcelas": 2,
-                                            "parceladoValor": 27.08
-                                },
-                                {
-                                            "id": 3005,
-                                            "data": "2026-12-25",
-                                            "desc": "Antonialuciane",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 30.0,
-                                            "parcelas": 1,
-                                            "parceladoValor": 30.0
-                                },
-                                {
-                                            "id": 3006,
-                                            "data": "2026-12-24",
-                                            "desc": "Mix Mateus - Parcela 1/3 (3x rest.)",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 238.41,
-                                            "parcelas": 3,
-                                            "parceladoValor": 79.47
-                                },
-                                {
-                                            "id": 3007,
-                                            "data": "2026-12-24",
-                                            "desc": "Tambasa Atacadistas",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 109.87,
-                                            "parcelas": 1,
-                                            "parceladoValor": 109.87
-                                },
-                                {
-                                            "id": 3008,
-                                            "data": "2026-12-24",
-                                            "desc": "Shopee *Grupodg - Parcela 1/4 (4x rest.)",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 297.88,
-                                            "parcelas": 4,
-                                            "parceladoValor": 74.47
-                                },
-                                {
-                                            "id": 3009,
-                                            "data": "2026-12-24",
-                                            "desc": "Shopee *Uauingleza",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 15.73,
-                                            "parcelas": 1,
-                                            "parceladoValor": 15.73
-                                },
-                                {
-                                            "id": 3010,
-                                            "data": "2026-12-24",
-                                            "desc": "Shopee *Ricobrinquedos",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 4.19,
-                                            "parcelas": 1,
-                                            "parceladoValor": 4.19
-                                },
-                                {
-                                            "id": 3011,
-                                            "data": "2026-12-24",
-                                            "desc": "Mix Mateus - Parcela 1/3 (3x rest.)",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 165.12,
-                                            "parcelas": 3,
-                                            "parceladoValor": 55.04
-                                },
-                                {
-                                            "id": 3012,
-                                            "data": "2026-12-23",
-                                            "desc": "Cantinho Doce - Parcela 1/2 (2x rest.)",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 74.38,
-                                            "parcelas": 2,
-                                            "parceladoValor": 37.19
-                                },
-                                {
-                                            "id": 3013,
-                                            "data": "2026-12-23",
-                                            "desc": "Shopee *Tecno10 - Parcela 1/3 (3x rest.)",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 24.51,
-                                            "parcelas": 3,
-                                            "parceladoValor": 8.17
-                                },
-                                {
-                                            "id": 3014,
-                                            "data": "2026-12-23",
-                                            "desc": "Claro *98984067717",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 36.9,
-                                            "parcelas": 1,
-                                            "parceladoValor": 36.9
-                                },
-                                {
-                                            "id": 3015,
-                                            "data": "2026-12-23",
-                                            "desc": "J G da S Marcos de Oli - Parcela 1/2 (2x rest.)",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 74.5,
-                                            "parcelas": 2,
-                                            "parceladoValor": 37.25
-                                },
-                                {
-                                            "id": 3016,
-                                            "data": "2026-12-23",
-                                            "desc": "Pix no Crédito - MAREE INSTITUICAO DE PAGAMENTO LTDA - 1/2 (2x rest.)",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 301.96,
-                                            "parcelas": 2,
-                                            "parceladoValor": 150.98
-                                },
-                                {
-                                            "id": 3017,
-                                            "data": "2026-12-23",
-                                            "desc": "e Mota de Lima",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 12.0,
-                                            "parcelas": 1,
-                                            "parceladoValor": 12.0
-                                },
-                                {
-                                            "id": 3018,
-                                            "data": "2026-12-23",
-                                            "desc": "Ds Lanches",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 44.0,
-                                            "parcelas": 1,
-                                            "parceladoValor": 44.0
-                                },
-                                {
-                                            "id": 3019,
-                                            "data": "2026-12-23",
-                                            "desc": "Shopee *Ciottilimaedic",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 25.59,
-                                            "parcelas": 1,
-                                            "parceladoValor": 25.59
-                                },
-                                {
-                                            "id": 3020,
-                                            "data": "2026-12-21",
-                                            "desc": "Shopee *Mariabonitamod",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 21.98,
-                                            "parcelas": 1,
-                                            "parceladoValor": 21.98
-                                },
-                                {
-                                            "id": 3021,
-                                            "data": "2026-12-21",
-                                            "desc": "Shopee *Ppfit - Parcela 1/2 (2x rest.)",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 10.98,
-                                            "parcelas": 2,
-                                            "parceladoValor": 5.49
-                                },
-                                {
-                                            "id": 3022,
-                                            "data": "2026-12-20",
-                                            "desc": "Mp *Paodailha",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 10.0,
-                                            "parcelas": 1,
-                                            "parceladoValor": 10.0
-                                },
-                                {
-                                            "id": 3023,
-                                            "data": "2026-12-20",
-                                            "desc": "Raimundononato",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 52.33,
-                                            "parcelas": 1,
-                                            "parceladoValor": 52.33
-                                },
-                                {
-                                            "id": 3024,
-                                            "data": "2026-12-19",
-                                            "desc": "Loja Mandaca - Parcela 1/3 (3x rest.)",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 150.0,
-                                            "parcelas": 3,
-                                            "parceladoValor": 50.0
-                                },
-                                {
-                                            "id": 3025,
-                                            "data": "2026-12-19",
-                                            "desc": "Shopee *Pkvariedades02",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 18.0,
-                                            "parcelas": 1,
-                                            "parceladoValor": 18.0
-                                },
-                                {
-                                            "id": 3026,
-                                            "data": "2026-12-19",
-                                            "desc": "Mp *Tiburtino",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 18.0,
-                                            "parcelas": 1,
-                                            "parceladoValor": 18.0
-                                },
-                                {
-                                            "id": 3027,
-                                            "data": "2026-12-19",
-                                            "desc": "e Mota de Lima",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 20.47,
-                                            "parcelas": 1,
-                                            "parceladoValor": 20.47
-                                },
-                                {
-                                            "id": 3028,
-                                            "data": "2026-12-19",
-                                            "desc": "Shopee *Safafashion",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 28.24,
-                                            "parcelas": 1,
-                                            "parceladoValor": 28.24
-                                },
-                                {
-                                            "id": 3029,
-                                            "data": "2026-12-18",
-                                            "desc": "Mateus Supermercados - Parcela 1/2 (2x rest.)",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 71.9,
-                                            "parcelas": 2,
-                                            "parceladoValor": 35.95
-                                },
-                                {
-                                            "id": 3030,
-                                            "data": "2026-12-16",
-                                            "desc": "Mp *Paodailha",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 10.0,
-                                            "parcelas": 1,
-                                            "parceladoValor": 10.0
-                                },
-                                {
-                                            "id": 3031,
-                                            "data": "2026-12-16",
-                                            "desc": "Centro Educacional Hor - Parcela 1/2 (2x rest.)",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 585.9,
-                                            "parcelas": 2,
-                                            "parceladoValor": 292.95
-                                },
-                                {
-                                            "id": 3032,
-                                            "data": "2026-12-16",
-                                            "desc": "Potiguar Cohama - Parcela 1/5 (5x rest.)",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 218.8,
-                                            "parcelas": 5,
-                                            "parceladoValor": 43.76
-                                },
-                                {
-                                            "id": 3033,
-                                            "data": "2026-12-15",
-                                            "desc": "Vo Filo Franceses",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 51.0,
-                                            "parcelas": 1,
-                                            "parceladoValor": 51.0
-                                },
-                                {
-                                            "id": 3034,
-                                            "data": "2026-12-15",
-                                            "desc": "Shopee *Liquidatododia - Parcela 1/2 (2x rest.)",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 20.24,
-                                            "parcelas": 2,
-                                            "parceladoValor": 10.12
-                                },
-                                {
-                                            "id": 3035,
-                                            "data": "2026-12-15",
-                                            "desc": "A Pereira Fontenele - Parcela 1/2 (2x rest.)",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 300.0,
-                                            "parcelas": 2,
-                                            "parceladoValor": 150.0
-                                },
-                                {
-                                            "id": 3036,
-                                            "data": "2026-12-14",
-                                            "desc": "Shopee*Emporioterravit",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 9.28,
-                                            "parcelas": 1,
-                                            "parceladoValor": 9.28
-                                },
-                                {
-                                            "id": 3037,
-                                            "data": "2026-12-14",
-                                            "desc": "Hiper Farma",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 23.06,
-                                            "parcelas": 1,
-                                            "parceladoValor": 23.06
-                                },
-                                {
-                                            "id": 3038,
-                                            "data": "2026-12-14",
-                                            "desc": "Shopee *Orientalivarie",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 9.69,
-                                            "parcelas": 1,
-                                            "parceladoValor": 9.69
-                                },
-                                {
-                                            "id": 3039,
-                                            "data": "2026-12-13",
-                                            "desc": "Shopee *Etiquetadeseda",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 22.9,
-                                            "parcelas": 1,
-                                            "parceladoValor": 22.9
-                                },
-                                {
-                                            "id": 3040,
-                                            "data": "2026-12-13",
-                                            "desc": "Shopee *Femmefashion - Parcela 1/2 (2x rest.)",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 18.5,
-                                            "parcelas": 2,
-                                            "parceladoValor": 9.25
-                                },
-                                {
-                                            "id": 3041,
-                                            "data": "2026-12-13",
-                                            "desc": "Shopee*Ppfitltda",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 9.37,
-                                            "parcelas": 1,
-                                            "parceladoValor": 9.37
-                                },
-                                {
-                                            "id": 3042,
-                                            "data": "2026-12-13",
-                                            "desc": "Shopee*Ppfitltda",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 4.57,
-                                            "parcelas": 1,
-                                            "parceladoValor": 4.57
-                                },
-                                {
-                                            "id": 3043,
-                                            "data": "2026-12-13",
-                                            "desc": "Shopee *Shpstecnologia - Parcela 1/3 (3x rest.)",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 114.0,
-                                            "parcelas": 3,
-                                            "parceladoValor": 38.0
-                                },
-                                {
-                                            "id": 3044,
-                                            "data": "2026-12-13",
-                                            "desc": "Shopee *Kerbellashoes - Parcela 1/2 (2x rest.)",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 33.7,
-                                            "parcelas": 2,
-                                            "parceladoValor": 16.85
-                                },
-                                {
-                                            "id": 3045,
-                                            "data": "2026-12-13",
-                                            "desc": "Mix Mateus - Parcela 1/2 (2x rest.)",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 157.14,
-                                            "parcelas": 2,
-                                            "parceladoValor": 78.57
-                                },
-                                {
-                                            "id": 3046,
-                                            "data": "2026-12-12",
-                                            "desc": "Confort Ticket - Parcela 1/6 (6x rest.)",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 692.34,
-                                            "parcelas": 6,
-                                            "parceladoValor": 115.39
-                                },
-                                {
-                                            "id": 3047,
-                                            "data": "2026-12-11",
-                                            "desc": "Shopee *Ppfit",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 11.9,
-                                            "parcelas": 1,
-                                            "parceladoValor": 11.9
-                                },
-                                {
-                                            "id": 3048,
-                                            "data": "2026-12-10",
-                                            "desc": "Shopee *Protelimpprodu",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 5.66,
-                                            "parcelas": 1,
-                                            "parceladoValor": 5.66
-                                },
-                                {
-                                            "id": 3049,
-                                            "data": "2026-12-10",
-                                            "desc": "Shopee *Protelimpprodu",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 5.51,
-                                            "parcelas": 1,
-                                            "parceladoValor": 5.51
-                                },
-                                {
-                                            "id": 3050,
-                                            "data": "2026-12-09",
-                                            "desc": "Shopee *Skazicosmetico",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 17.65,
-                                            "parcelas": 1,
-                                            "parceladoValor": 17.65
-                                },
-                                {
-                                            "id": 3051,
-                                            "data": "2026-12-09",
-                                            "desc": "Shopee *Thiagofashion - Parcela 1/2 (2x rest.)",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 29.42,
-                                            "parcelas": 2,
-                                            "parceladoValor": 14.71
-                                },
-                                {
-                                            "id": 3052,
-                                            "data": "2026-12-08",
-                                            "desc": "Shopee *Lumiss",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 29.92,
-                                            "parcelas": 1,
-                                            "parceladoValor": 29.92
-                                },
-                                {
-                                            "id": 3053,
-                                            "data": "2026-12-08",
-                                            "desc": "Vo Filo Franceses",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 47.0,
-                                            "parcelas": 1,
-                                            "parceladoValor": 47.0
-                                },
-                                {
-                                            "id": 3054,
-                                            "data": "2026-12-08",
-                                            "desc": "Shopee *Passionepaulis",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 10.0,
-                                            "parcelas": 1,
-                                            "parceladoValor": 10.0
-                                },
-                                {
-                                            "id": 3055,
-                                            "data": "2026-12-08",
-                                            "desc": "Mercado*Magealbordado",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 31.89,
-                                            "parcelas": 1,
-                                            "parceladoValor": 31.89
-                                },
-                                {
-                                            "id": 3056,
-                                            "data": "2026-12-07",
-                                            "desc": "Mp *Paodailha",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 13.6,
-                                            "parcelas": 1,
-                                            "parceladoValor": 13.6
-                                },
-                                {
-                                            "id": 3057,
-                                            "data": "2026-12-07",
-                                            "desc": "Shopee *Webmercadinho",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 15.75,
-                                            "parcelas": 1,
-                                            "parceladoValor": 15.75
-                                },
-                                {
-                                            "id": 3058,
-                                            "data": "2026-12-07",
-                                            "desc": "Panificadorasao",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 16.5,
-                                            "parcelas": 1,
-                                            "parceladoValor": 16.5
-                                },
-                                {
-                                            "id": 3059,
-                                            "data": "2026-12-06",
-                                            "desc": "Shopee *Drogaclara",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 12.99,
-                                            "parcelas": 1,
-                                            "parceladoValor": 12.99
-                                },
-                                {
-                                            "id": 3060,
-                                            "data": "2026-12-06",
-                                            "desc": "Shopee *Tomimito",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 29.55,
-                                            "parcelas": 1,
-                                            "parceladoValor": 29.55
-                                },
-                                {
-                                            "id": 3061,
-                                            "data": "2026-12-06",
-                                            "desc": "e Mota de Lima",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 9.99,
-                                            "parcelas": 1,
-                                            "parceladoValor": 9.99
-                                },
-                                {
-                                            "id": 3062,
-                                            "data": "2026-12-06",
-                                            "desc": "Distribuidora Paris L",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 37.15,
-                                            "parcelas": 1,
-                                            "parceladoValor": 37.15
-                                },
-                                {
-                                            "id": 3063,
-                                            "data": "2026-12-06",
-                                            "desc": "Mix Mateus - Parcela 1/2 (2x rest.)",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 20.16,
-                                            "parcelas": 2,
-                                            "parceladoValor": 10.08
-                                },
-                                {
-                                            "id": 3064,
-                                            "data": "2026-12-06",
-                                            "desc": "Shopee *3mutilidades - Parcela 1/2 (2x rest.)",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 44.78,
-                                            "parcelas": 2,
-                                            "parceladoValor": 22.39
-                                },
-                                {
-                                            "id": 3065,
-                                            "data": "2026-12-06",
-                                            "desc": "Shopee *Drogaclara",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 58.86,
-                                            "parcelas": 1,
-                                            "parceladoValor": 58.86
-                                },
-                                {
-                                            "id": 3066,
-                                            "data": "2026-12-06",
-                                            "desc": "Shopee *Domular",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 22.79,
-                                            "parcelas": 1,
-                                            "parceladoValor": 22.79
-                                },
-                                {
-                                            "id": 3067,
-                                            "data": "2026-12-06",
-                                            "desc": "Mix Mateus - Parcela 1/2 (2x rest.)",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 151.28,
-                                            "parcelas": 2,
-                                            "parceladoValor": 75.64
-                                },
-                                {
-                                            "id": 3068,
-                                            "data": "2026-12-05",
-                                            "desc": "Shopee *Domular",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 24.17,
-                                            "parcelas": 1,
-                                            "parceladoValor": 24.17
-                                },
-                                {
-                                            "id": 3069,
-                                            "data": "2026-12-05",
-                                            "desc": "Digas - Parcela 1/2 (2x rest.)",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 130.0,
-                                            "parcelas": 2,
-                                            "parceladoValor": 65.0
-                                },
-                                {
-                                            "id": 3070,
-                                            "data": "2026-12-05",
-                                            "desc": "Shopee *Shekinahcalcad - Parcela 1/2 (2x rest.)",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 42.46,
-                                            "parcelas": 2,
-                                            "parceladoValor": 21.23
-                                },
-                                {
-                                            "id": 3071,
-                                            "data": "2026-12-04",
-                                            "desc": "Shopee *Gigil",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 34.69,
-                                            "parcelas": 1,
-                                            "parceladoValor": 34.69
-                                },
-                                {
-                                            "id": 3072,
-                                            "data": "2026-12-04",
-                                            "desc": "Shopee *Ppfit - Parcela 1/2 (2x rest.)",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 33.68,
-                                            "parcelas": 2,
-                                            "parceladoValor": 16.84
-                                },
-                                {
-                                            "id": 3073,
-                                            "data": "2026-12-04",
-                                            "desc": "Shopee *Terravitta",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 13.83,
-                                            "parcelas": 1,
-                                            "parceladoValor": 13.83
-                                },
-                                {
-                                            "id": 3074,
-                                            "data": "2026-12-04",
-                                            "desc": "Shopee *Ppfit - Parcela 1/2 (2x rest.)",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 24.32,
-                                            "parcelas": 2,
-                                            "parceladoValor": 12.16
-                                },
-                                {
-                                            "id": 3075,
-                                            "data": "2026-12-04",
-                                            "desc": "Shopee *Terravitta - Parcela 1/2 (2x rest.)",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 19.54,
-                                            "parcelas": 2,
-                                            "parceladoValor": 9.77
-                                },
-                                {
-                                            "id": 3076,
-                                            "data": "2026-11-29",
-                                            "desc": "Shopee *Maluatacadao",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 9.9,
-                                            "parcelas": 1,
-                                            "parceladoValor": 9.9
-                                },
-                                {
-                                            "id": 3077,
-                                            "data": "2026-11-29",
-                                            "desc": "Shopee *Gerandofalcoes",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 12.8,
-                                            "parcelas": 1,
-                                            "parceladoValor": 12.8
-                                },
-                                {
-                                            "id": 3078,
-                                            "data": "2026-11-26",
-                                            "desc": "Mix Mateus - Parcela 2/2",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 29.76,
-                                            "parcelas": 1,
-                                            "parceladoValor": 29.76
-                                },
-                                {
-                                            "id": 3079,
-                                            "data": "2026-11-26",
-                                            "desc": "Shopee *Intimusoficial - Parcela 2/2",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 15.94,
-                                            "parcelas": 1,
-                                            "parceladoValor": 15.94
-                                },
-                                {
-                                            "id": 3080,
-                                            "data": "2026-11-26",
-                                            "desc": "Mix Mateus - Parcela 2/2",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 95.11,
-                                            "parcelas": 1,
-                                            "parceladoValor": 95.11
-                                },
-                                {
-                                            "id": 3081,
-                                            "data": "2026-11-26",
-                                            "desc": "Shopee *Salonline - Parcela 2/2",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 7.08,
-                                            "parcelas": 1,
-                                            "parceladoValor": 7.08
-                                },
-                                {
-                                            "id": 3082,
-                                            "data": "2026-11-26",
-                                            "desc": "Mp *Comercialns - Parcela 3/5 (3x rest.)",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 1680.0,
-                                            "parcelas": 3,
-                                            "parceladoValor": 560.0
-                                },
-                                {
-                                            "id": 3083,
-                                            "data": "2026-11-26",
-                                            "desc": "Shopee *Compreicalcado - Parcela 2/2",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 18.74,
-                                            "parcelas": 1,
-                                            "parceladoValor": 18.74
-                                },
-                                {
-                                            "id": 3084,
-                                            "data": "2026-11-26",
-                                            "desc": "Mp *Oticascarol - Parcela 6/10 (5x rest.)",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 950.0,
-                                            "parcelas": 5,
-                                            "parceladoValor": 190.0
-                                },
-                                {
-                                            "id": 3085,
-                                            "data": "2026-11-26",
-                                            "desc": "Shopee *Daelikids - Parcela 2/2",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 18.66,
-                                            "parcelas": 1,
-                                            "parceladoValor": 18.66
-                                },
-                                {
-                                            "id": 3086,
-                                            "data": "2026-11-26",
-                                            "desc": "Shopee *Shoopstoreon - Parcela 2/2",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 10.23,
-                                            "parcelas": 1,
-                                            "parceladoValor": 10.23
-                                },
-                                {
-                                            "id": 3087,
-                                            "data": "2026-11-26",
-                                            "desc": "Mix Mateus - Parcela 2/3 (2x rest.)",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 49.4,
-                                            "parcelas": 2,
-                                            "parceladoValor": 24.7
-                                },
-                                {
-                                            "id": 3088,
-                                            "data": "2026-11-26",
-                                            "desc": "Pix no Crédito - Neudson Vagno Costa - 2/2",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 529.72,
-                                            "parcelas": 1,
-                                            "parceladoValor": 529.72
-                                },
-                                {
-                                            "id": 3089,
-                                            "data": "2026-11-26",
-                                            "desc": "R F Pacheco Oliveira C - Parcela 6/10 (5x rest.)",
-                                            "cartao": "Nubank Edilene",
-                                            "valor": 1500.0,
-                                            "parcelas": 5,
-                                            "parceladoValor": 300.0
-                                },
-                                {
-                                            "id": 3090,
-                                            "data": "2026-12-13",
-                                            "desc": "Shopee - Compra (13/dez)",
-                                            "cartao": "Mercado Pago Edilene",
-                                            "valor": 5.49,
-                                            "parcelas": 1,
-                                            "parceladoValor": 5.49
-                                },
-                                {
-                                            "id": 3091,
-                                            "data": "2026-12-13",
-                                            "desc": "Shopee - Compra (13/dez)",
-                                            "cartao": "Mercado Pago Edilene",
-                                            "valor": 5.76,
-                                            "parcelas": 1,
-                                            "parceladoValor": 5.76
-                                },
-                                {
-                                            "id": 3092,
-                                            "data": "2026-12-12",
-                                            "desc": "Shopee - Compra (12/dez)",
-                                            "cartao": "Mercado Pago Edilene",
-                                            "valor": 6.68,
-                                            "parcelas": 1,
-                                            "parceladoValor": 6.68
-                                },
-                                {
-                                            "id": 3093,
-                                            "data": "2026-12-12",
-                                            "desc": "Shopee - Compra (2/2 coberta)",
-                                            "cartao": "Mercado Pago Edilene",
-                                            "valor": 6.48,
-                                            "parcelas": 1,
-                                            "parceladoValor": 6.48
-                                },
-                                {
-                                            "id": 3094,
-                                            "data": "2026-11-28",
-                                            "desc": "Shopee - Compra (2/2)",
-                                            "cartao": "Mercado Pago Edilene",
-                                            "valor": 7.98,
-                                            "parcelas": 1,
-                                            "parceladoValor": 7.98
-                                },
-                                {
-                                            "id": 3095,
-                                            "data": "2026-11-28",
-                                            "desc": "Shopee - Compra (2/2)",
-                                            "cartao": "Mercado Pago Edilene",
-                                            "valor": 14.37,
-                                            "parcelas": 1,
-                                            "parceladoValor": 14.37
-                                },
-                                {
-                                            "id": 3096,
-                                            "data": "2026-11-27",
-                                            "desc": "Shopee - Compra (2/2)",
-                                            "cartao": "Mercado Pago Edilene",
-                                            "valor": 9.57,
-                                            "parcelas": 1,
-                                            "parceladoValor": 9.57
-                                },
-                                {
-                                            "id": 3097,
-                                            "data": "2026-11-26",
-                                            "desc": "Shopee - Compra (2/2)",
-                                            "cartao": "Mercado Pago Edilene",
-                                            "valor": 7.96,
-                                            "parcelas": 1,
-                                            "parceladoValor": 7.96
-                                },
-                                {
-                                            "id": 3098,
-                                            "data": "2026-11-26",
-                                            "desc": "Shopee - Compra (2/2)",
-                                            "cartao": "Mercado Pago Edilene",
-                                            "valor": 10.23,
-                                            "parcelas": 1,
-                                            "parceladoValor": 10.23
-                                },
-                                {
-                                            "id": 3099,
-                                            "data": "2026-10-26",
-                                            "desc": "Shopee - Compra (3/3)",
-                                            "cartao": "Mercado Pago Edilene",
-                                            "valor": 5.88,
-                                            "parcelas": 1,
-                                            "parceladoValor": 5.88
-                                },
-                                {
-                                            "id": 3100,
-                                            "data": "2026-12-12",
-                                            "desc": "Shopee - Compra (2/2)",
-                                            "cartao": "Mercado Pago Edilene",
-                                            "valor": 10.16,
-                                            "parcelas": 1,
-                                            "parceladoValor": 10.16
-                                },
-                                {
-                                            "id": 3101,
-                                            "data": "2026-11-28",
-                                            "desc": "Shopee - Compra (2/3 -> 2x rest.)",
-                                            "cartao": "Mercado Pago Edilene",
-                                            "valor": 17.04,
-                                            "parcelas": 2,
-                                            "parceladoValor": 8.52
-                                },
-                                {
-                                            "id": 3102,
-                                            "data": "2026-11-25",
-                                            "desc": "Shopee - Compra (2/3 -> 2x rest.)",
-                                            "cartao": "Mercado Pago Edilene",
-                                            "valor": 17.78,
-                                            "parcelas": 2,
-                                            "parceladoValor": 8.89
-                                },
-                                {
-                                            "id": 3103,
-                                            "data": "2026-11-17",
-                                            "desc": "Shopee - Compra (2/4 -> 3x rest.)",
-                                            "cartao": "Mercado Pago Edilene",
-                                            "valor": 22.35,
-                                            "parcelas": 3,
-                                            "parceladoValor": 7.45
-                                },
-                                {
-                                            "id": 3104,
-                                            "data": "2026-12-25",
-                                            "desc": "Recargapay Neudsonvagn (virtual 3217)",
-                                            "cartao": "Cartão Recarga PAY",
-                                            "valor": 14.05,
-                                            "parcelas": 1,
-                                            "parceladoValor": 14.05
-                                },
-                                {
-                                            "id": 3105,
-                                            "data": "2026-12-15",
-                                            "desc": "Abastec Abastece Ai (virtual 3217)",
-                                            "cartao": "Cartão Recarga PAY",
-                                            "valor": 300.0,
-                                            "parcelas": 1,
-                                            "parceladoValor": 300.0
-                                },
-                                {
-                                            "id": 3106,
-                                            "data": "2026-12-15",
-                                            "desc": "Google Google One 14m",
-                                            "cartao": "Cartão Recarga PAY",
-                                            "valor": 9.99,
-                                            "parcelas": 1,
-                                            "parceladoValor": 9.99
-                                },
-                                {
-                                            "id": 3107,
-                                            "data": "2026-12-14",
-                                            "desc": "Claroflex Claroflex",
-                                            "cartao": "Cartão Recarga PAY",
-                                            "valor": 34.89,
-                                            "parcelas": 1,
-                                            "parceladoValor": 34.89
-                                },
-                                {
-                                            "id": 3108,
-                                            "data": "2026-12-14",
-                                            "desc": "Abastec Abastece Ai",
-                                            "cartao": "Cartão Recarga PAY",
-                                            "valor": 50.0,
-                                            "parcelas": 1,
-                                            "parceladoValor": 50.0
-                                },
-                                {
-                                            "id": 3109,
-                                            "data": "2026-12-11",
-                                            "desc": "Rd Saude Online",
-                                            "cartao": "Cartão Recarga PAY",
-                                            "valor": 34.06,
-                                            "parcelas": 1,
-                                            "parceladoValor": 34.06
-                                },
-                                {
-                                            "id": 3110,
-                                            "data": "2026-12-09",
-                                            "desc": "Abastec Abastece Ai",
-                                            "cartao": "Cartão Recarga PAY",
-                                            "valor": 50.0,
-                                            "parcelas": 1,
-                                            "parceladoValor": 50.0
-                                },
-                                {
-                                            "id": 3111,
-                                            "data": "2026-12-05",
-                                            "desc": "Abastec Abastece Ai",
-                                            "cartao": "Cartão Recarga PAY",
-                                            "valor": 50.0,
-                                            "parcelas": 1,
-                                            "parceladoValor": 50.0
-                                },
-                                {
-                                            "id": 3112,
-                                            "data": "2026-12-04",
-                                            "desc": "Google Amazon Shoppin",
-                                            "cartao": "Cartão Recarga PAY",
-                                            "valor": 19.9,
-                                            "parcelas": 1,
-                                            "parceladoValor": 19.9
-                                },
-                                {
-                                            "id": 3113,
-                                            "data": "2026-12-04",
-                                            "desc": "Recargapay Seguro",
-                                            "cartao": "Cartão Recarga PAY",
-                                            "valor": 5.99,
-                                            "parcelas": 1,
-                                            "parceladoValor": 5.99
-                                },
-                                {
-                                            "id": 3114,
-                                            "data": "2026-12-02",
-                                            "desc": "Pg Nio Fibra",
-                                            "cartao": "Cartão Recarga PAY",
-                                            "valor": 89.9,
-                                            "parcelas": 1,
-                                            "parceladoValor": 89.9
-                                },
-                                {
-                                            "id": 3115,
-                                            "data": "2026-10-16",
-                                            "desc": "Farmacias Pa Pagu... (3/3)",
-                                            "cartao": "Cartão Recarga PAY",
-                                            "valor": 59.52,
-                                            "parcelas": 1,
-                                            "parceladoValor": 59.52
-                                },
-                                {
-                                            "id": 3116,
-                                            "data": "2026-07-03",
-                                            "desc": "Recargapay Neud... (6/9 -> 3x rest.)",
-                                            "cartao": "Cartão Recarga PAY",
-                                            "valor": 641.67,
-                                            "parcelas": 3,
-                                            "parceladoValor": 213.89
-                                },
-                                {
-                                            "id": 3117,
-                                            "data": "2026-01-06",
-                                            "desc": "Casasbahiacom (12/12)",
-                                            "cartao": "Cartão Recarga PAY",
-                                            "valor": 46.58,
-                                            "parcelas": 1,
-                                            "parceladoValor": 46.58
-                                }
-                    ]
-        };
+  "versaoBase": "5.8-3CARTOES-SYNC",
+  "receitasProprias": [
+    {
+      "id": 1796698870727,
+      "desc": "Renda Extra / Aluguel Garagem",
+      "valor": 100,
+      "tipo": "FIXA",
+      "mes": "TODOS"
+    },
+    {
+      "id": 1796698901316,
+      "desc": "Edmilson",
+      "valor": 168.25,
+      "tipo": "FIXA",
+      "mes": "TODOS"
+    },
+    {
+      "id": 1798311681979,
+      "desc": "Proventos",
+      "valor": 3600,
+      "tipo": "FIXA",
+      "mes": "TODOS"
+    }
+  ],
+  "cartoes": [
+    {
+      "id": "c1",
+      "nome": "Nubank Neudson",
+      "limite": 9500,
+      "fechamento": 25,
+      "vencimento": 5,
+      "estilo": "cc-nu",
+      "status": "ATIVO"
+    },
+    {
+      "id": "c2",
+      "nome": "Nubank Edilene",
+      "limite": 7500,
+      "fechamento": 26,
+      "vencimento": 3,
+      "estilo": "cc-nu",
+      "status": "ATIVO"
+    },
+    {
+      "id": "c4",
+      "nome": "99Pay",
+      "limite": 10000,
+      "fechamento": 30,
+      "vencimento": 8,
+      "estilo": "cc-amber",
+      "status": "ATIVO"
+    },
+    {
+      "id": "c5",
+      "nome": "Cartão Recarga PAY",
+      "limite": 4000,
+      "fechamento": 30,
+      "vencimento": 6,
+      "estilo": "cc-99",
+      "status": "ATIVO"
+    },
+    {
+      "id": "c6",
+      "nome": "CMT I Andrielly",
+      "limite": 500,
+      "fechamento": 25,
+      "vencimento": 5,
+      "estilo": "cc-outro",
+      "status": "ATIVO"
+    },
+    {
+      "id": "c8",
+      "nome": "Natação",
+      "limite": 500,
+      "fechamento": 25,
+      "vencimento": 10,
+      "estilo": "cc-cyan",
+      "status": "ATIVO"
+    },
+    {
+      "id": "c9",
+      "nome": "Mercado Pago",
+      "limite": 3500,
+      "fechamento": 25,
+      "vencimento": 4,
+      "estilo": "cc-slate",
+      "status": "ATIVO"
+    },
+    {
+      "id": "c10",
+      "nome": "Equatorial I",
+      "limite": 1000,
+      "fechamento": 25,
+      "vencimento": 6,
+      "estilo": "cc-cobalt",
+      "status": "ATIVO"
+    },
+    {
+      "id": "c11",
+      "nome": "Equatorial II",
+      "limite": 1000,
+      "fechamento": 25,
+      "vencimento": 11,
+      "estilo": "cc-cobalt",
+      "status": "ATIVO"
+    },
+    {
+      "id": "c12",
+      "nome": "Escola | Theodoro",
+      "limite": 1000,
+      "fechamento": 25,
+      "vencimento": 5,
+      "estilo": "cc-outro",
+      "status": "ATIVO"
+    },
+    {
+      "id": "c13",
+      "nome": "Mercado Pago Edilene",
+      "limite": 2000,
+      "fechamento": 12,
+      "vencimento": 17,
+      "estilo": "cc-slate",
+      "status": "ATIVO"
+    },
+    {
+      "id": "c1796891116347",
+      "nome": "Condomínio",
+      "limite": 0,
+      "fechamento": 25,
+      "vencimento": 10,
+      "estilo": "cc-outro",
+      "status": "ATIVO"
+    },
+    {
+      "id": "c1797443989542",
+      "nome": "Cheque Especial BCO Bradesco",
+      "limite": 12000,
+      "fechamento": 25,
+      "vencimento": 5,
+      "estilo": "cc-rose",
+      "status": "ATIVO"
+    }
+  ],
+  "statusPagosContas": {
+    "2026-DEZ": {
+      "Nubank Neudson": true,
+      "Nubank Edilene": true,
+      "Visa Bradesco": true,
+      "Cartão Recarga PAY": true,
+      "CMT I Andrielly": true,
+      "Natação": true,
+      "Mercado Pago": true,
+      "Outros": true,
+      "Mercado Pago Edilene": true,
+      "Escola | Theodoro": true,
+      "99Pay": true,
+      "CMT I Guilherme": true,
+      "Equatorial I": true,
+      "Equatorial II": true,
+      "Condomínio": true
+    },
+    "2027-JAN": {
+      "Nubank Neudson": false,
+      "Nubank Edilene": false,
+      "Visa Bradesco": true,
+      "99Pay": false,
+      "Cartão Recarga PAY": false,
+      "CMT I Andrielly": false,
+      "CMT I Guilherme": true,
+      "Natação": false,
+      "Mercado Pago": false,
+      "Equatorial I": false,
+      "Equatorial II": false,
+      "Escola | Theodoro": false,
+      "Mercado Pago Edilene": false,
+      "Outros": true,
+      "Condomínio": false,
+      "Cheque Especial BCO Bradesco": false
+    }
+  },
+  "terceirosGrupos": [
+    {
+      "id": 1798311250921,
+      "pessoa": "Gilmar",
+      "cartao": "Nubank Edilene",
+      "desc": "Compra de Passagem SLZ/GOIANIA",
+      "valorTotal": 692.14,
+      "qtdParcelas": 3,
+      "valorParcela": 230.71,
+      "parcelas": [
+        {
+          "num": 1,
+          "mes": "2027-JAN",
+          "valor": 230.71,
+          "pago": false
+        },
+        {
+          "num": 2,
+          "mes": "2027-FEV",
+          "valor": 230.71,
+          "pago": false
+        },
+        {
+          "num": 3,
+          "mes": "2027-MAR",
+          "valor": 230.71,
+          "pago": false
+        }
+      ]
+    },
+    {
+      "id": 403,
+      "pessoa": "Deuzelina",
+      "cartao": "Nubank Neudson",
+      "desc": "Farmácias Pague Menos (Compra R$ 313,61)",
+      "valorTotal": 313.6,
+      "qtdParcelas": 5,
+      "valorParcela": 62.72,
+      "parcelas": [
+        {
+          "num": 1,
+          "mes": "2026-DEZ",
+          "valor": 62.72,
+          "pago": true
+        },
+        {
+          "num": 2,
+          "mes": "2027-JAN",
+          "valor": 62.72,
+          "pago": false
+        },
+        {
+          "num": 3,
+          "mes": "2027-FEV",
+          "valor": 62.72,
+          "pago": false
+        },
+        {
+          "num": 4,
+          "mes": "2027-MAR",
+          "valor": 62.72,
+          "pago": false
+        },
+        {
+          "num": 5,
+          "mes": "2027-ABR",
+          "valor": 62.72,
+          "pago": false
+        }
+      ]
+    },
+    {
+      "id": 404,
+      "pessoa": "Deuzelina",
+      "cartao": "Nubank Neudson",
+      "desc": "Farmácias Drogasil (Compra R$ 398,76)",
+      "valorTotal": 398.76,
+      "qtdParcelas": 3,
+      "valorParcela": 132.92,
+      "parcelas": [
+        {
+          "num": 1,
+          "mes": "2026-DEZ",
+          "valor": 132.92,
+          "pago": true
+        },
+        {
+          "num": 2,
+          "mes": "2027-JAN",
+          "valor": 132.92,
+          "pago": false
+        },
+        {
+          "num": 3,
+          "mes": "2027-FEV",
+          "valor": 132.92,
+          "pago": false
+        }
+      ]
+    },
+    {
+      "id": 405,
+      "pessoa": "Deuzelina",
+      "cartao": "Nubank Neudson",
+      "desc": "Farmácias Drogasil (Compra R$ 135,76)",
+      "valorTotal": 135.75,
+      "qtdParcelas": 3,
+      "valorParcela": 45.25,
+      "parcelas": [
+        {
+          "num": 1,
+          "mes": "2026-DEZ",
+          "valor": 45.25,
+          "pago": true
+        },
+        {
+          "num": 2,
+          "mes": "2027-JAN",
+          "valor": 45.25,
+          "pago": false
+        },
+        {
+          "num": 3,
+          "mes": "2027-FEV",
+          "valor": 45.25,
+          "pago": false
+        }
+      ]
+    },
+    {
+      "id": 406,
+      "pessoa": "Marques",
+      "cartao": "Nubank Neudson",
+      "desc": "Crédito Parcelado no Cartão (8x)",
+      "valorTotal": 1550,
+      "qtdParcelas": 8,
+      "valorParcela": 193.75,
+      "parcelas": [
+        {
+          "num": 8,
+          "mes": "2026-DEZ",
+          "valor": 193.75,
+          "pago": true
+        }
+      ]
+    },
+    {
+      "id": 407,
+      "pessoa": "Marques",
+      "cartao": "Nubank Neudson",
+      "desc": "Crédito Parcelado no Cartão (9x)",
+      "valorTotal": 1925.01,
+      "qtdParcelas": 9,
+      "valorParcela": 213.89,
+      "parcelas": [
+        {
+          "num": 5,
+          "mes": "2026-DEZ",
+          "valor": 213.89,
+          "pago": true
+        },
+        {
+          "num": 6,
+          "mes": "2027-JAN",
+          "valor": 213.89,
+          "pago": false
+        },
+        {
+          "num": 7,
+          "mes": "2027-FEV",
+          "valor": 213.89,
+          "pago": false
+        },
+        {
+          "num": 8,
+          "mes": "2027-MAR",
+          "valor": 213.89,
+          "pago": false
+        },
+        {
+          "num": 9,
+          "mes": "2027-ABR",
+          "valor": 213.89,
+          "pago": false
+        }
+      ]
+    },
+    {
+      "id": 408,
+      "pessoa": "Ivo",
+      "cartao": "Nubank Neudson",
+      "desc": "Crédito Parcelado no Cartão (5x)",
+      "valorTotal": 2800,
+      "qtdParcelas": 5,
+      "valorParcela": 560,
+      "parcelas": [
+        {
+          "num": 2,
+          "mes": "2026-DEZ",
+          "valor": 560,
+          "pago": true
+        },
+        {
+          "num": 3,
+          "mes": "2027-JAN",
+          "valor": 560,
+          "pago": false
+        },
+        {
+          "num": 4,
+          "mes": "2027-FEV",
+          "valor": 560,
+          "pago": false
+        },
+        {
+          "num": 5,
+          "mes": "2027-MAR",
+          "valor": 560,
+          "pago": false
+        }
+      ]
+    },
+    {
+      "id": 410,
+      "pessoa": "Thiago Borges",
+      "cartao": "Nubank Neudson",
+      "desc": "Parcelas do Óculos (6x)",
+      "valorTotal": 1710,
+      "qtdParcelas": 6,
+      "valorParcela": 285,
+      "parcelas": [
+        {
+          "num": 1,
+          "mes": "2027-JAN",
+          "valor": 285,
+          "pago": false
+        },
+        {
+          "num": 2,
+          "mes": "2027-FEV",
+          "valor": 285,
+          "pago": false
+        },
+        {
+          "num": 3,
+          "mes": "2027-MAR",
+          "valor": 285,
+          "pago": false
+        },
+        {
+          "num": 4,
+          "mes": "2027-ABR",
+          "valor": 285,
+          "pago": false
+        },
+        {
+          "num": 5,
+          "mes": "2027-MAI",
+          "valor": 285,
+          "pago": false
+        },
+        {
+          "num": 6,
+          "mes": "2027-JUN",
+          "valor": 285,
+          "pago": false
+        }
+      ]
+    }
+  ],
+  "faturasGerais": {
+    "2026-DEZ": {
+      "Nubank Neudson": 0.0,
+      "Nubank Edilene": 1799.94,
+      "99Pay": 1092.81,
+      "Cartão Recarga PAY": 0.0,
+      "CMT I Andrielly": 0.0,
+      "Natação": 120.0,
+      "Mercado Pago": 0.0,
+      "Equatorial I": 0.0,
+      "Equatorial II": 0.0,
+      "Escola | Theodoro": 0.0,
+      "Mercado Pago Edilene": 5.88,
+      "Condomínio": 70.0,
+      "Cheque Especial BCO Bradesco": 0.0
+    },
+    "2027-JAN": {
+      "Nubank Neudson": 0.0,
+      "Nubank Edilene": 3718.25,
+      "99Pay": 1092.81,
+      "Cartão Recarga PAY": 658.78,
+      "CMT I Andrielly": 0.0,
+      "Natação": 120.0,
+      "Mercado Pago": 0.0,
+      "Equatorial I": 0.0,
+      "Equatorial II": 0.0,
+      "Escola | Theodoro": 0.0,
+      "Mercado Pago Edilene": 98.29,
+      "Condomínio": 70.0,
+      "Cheque Especial BCO Bradesco": 0.0
+    },
+    "2027-FEV": {
+      "Nubank Neudson": 0.0,
+      "Nubank Edilene": 2629.03,
+      "99Pay": 1092.81,
+      "Cartão Recarga PAY": 0.0,
+      "CMT I Andrielly": 0.0,
+      "Natação": 120.0,
+      "Mercado Pago": 0.0,
+      "Equatorial I": 0.0,
+      "Equatorial II": 0.0,
+      "Escola | Theodoro": 0.0,
+      "Mercado Pago Edilene": 36.11,
+      "Condomínio": 70.0,
+      "Cheque Especial BCO Bradesco": 0.0
+    },
+    "2027-MAR": {
+      "Nubank Neudson": 0.0,
+      "Nubank Edilene": 954.3,
+      "99Pay": 1092.81,
+      "Cartão Recarga PAY": 0.0,
+      "CMT I Andrielly": 0.0,
+      "Natação": 120.0,
+      "Mercado Pago": 0.0,
+      "Equatorial I": 0.0,
+      "Equatorial II": 0.0,
+      "Escola | Theodoro": 0.0,
+      "Mercado Pago Edilene": 7.45,
+      "Condomínio": 70.0,
+      "Cheque Especial BCO Bradesco": 0.0
+    },
+    "2027-ABR": {
+      "Nubank Neudson": 0.0,
+      "Nubank Edilene": 723.62,
+      "99Pay": 1092.81,
+      "Cartão Recarga PAY": 0.0,
+      "CMT I Andrielly": 0.0,
+      "Natação": 120.0,
+      "Mercado Pago": 0.0,
+      "Equatorial I": 0.0,
+      "Equatorial II": 0.0,
+      "Escola | Theodoro": 0.0,
+      "Mercado Pago Edilene": 0.0,
+      "Condomínio": 70.0,
+      "Cheque Especial BCO Bradesco": 0.0
+    },
+    "2027-MAI": {
+      "Nubank Neudson": 0.0,
+      "Nubank Edilene": 159.15,
+      "99Pay": 0.0,
+      "Cartão Recarga PAY": 0.0,
+      "CMT I Andrielly": 0.0,
+      "Natação": 120.0,
+      "Mercado Pago": 0.0,
+      "Equatorial I": 0.0,
+      "Equatorial II": 0.0,
+      "Escola | Theodoro": 0.0,
+      "Mercado Pago Edilene": 0.0,
+      "Condomínio": 70.0,
+      "Cheque Especial BCO Bradesco": 0.0
+    },
+    "2027-JUN": {
+      "Nubank Neudson": 0.0,
+      "Nubank Edilene": 115.39,
+      "99Pay": 0.0,
+      "Cartão Recarga PAY": 0.0,
+      "CMT I Andrielly": 0.0,
+      "Natação": 120.0,
+      "Mercado Pago": 0.0,
+      "Equatorial I": 0.0,
+      "Equatorial II": 0.0,
+      "Escola | Theodoro": 0.0,
+      "Mercado Pago Edilene": 0.0,
+      "Condomínio": 70.0,
+      "Cheque Especial BCO Bradesco": 0.0
+    },
+    "2027-JUL": {
+      "Nubank Neudson": 0.0,
+      "Nubank Edilene": 0.0,
+      "99Pay": 0.0,
+      "Cartão Recarga PAY": 0.0,
+      "CMT I Andrielly": 0.0,
+      "Natação": 0.0,
+      "Mercado Pago": 0.0,
+      "Equatorial I": 0.0,
+      "Equatorial II": 0.0,
+      "Escola | Theodoro": 0.0,
+      "Mercado Pago Edilene": 0.0,
+      "Condomínio": 70.0,
+      "Cheque Especial BCO Bradesco": 0.0
+    },
+    "2027-AGO": {
+      "Nubank Neudson": 0.0,
+      "Nubank Edilene": 0.0,
+      "99Pay": 0.0,
+      "Cartão Recarga PAY": 0.0,
+      "CMT I Andrielly": 0.0,
+      "Natação": 0.0,
+      "Mercado Pago": 0.0,
+      "Equatorial I": 0.0,
+      "Equatorial II": 0.0,
+      "Escola | Theodoro": 0.0,
+      "Mercado Pago Edilene": 0.0,
+      "Condomínio": 70.0,
+      "Cheque Especial BCO Bradesco": 0.0
+    },
+    "2027-SET": {
+      "Nubank Neudson": 0.0,
+      "Nubank Edilene": 0.0,
+      "99Pay": 0.0,
+      "Cartão Recarga PAY": 0.0,
+      "CMT I Andrielly": 0.0,
+      "Natação": 0.0,
+      "Mercado Pago": 0.0,
+      "Equatorial I": 0.0,
+      "Equatorial II": 0.0,
+      "Escola | Theodoro": 0.0,
+      "Mercado Pago Edilene": 0.0,
+      "Condomínio": 70.0,
+      "Cheque Especial BCO Bradesco": 0.0
+    },
+    "2027-OUT": {
+      "Nubank Neudson": 0.0,
+      "Nubank Edilene": 0.0,
+      "99Pay": 0.0,
+      "Cartão Recarga PAY": 0.0,
+      "CMT I Andrielly": 0.0,
+      "Natação": 0.0,
+      "Mercado Pago": 0.0,
+      "Equatorial I": 0.0,
+      "Equatorial II": 0.0,
+      "Escola | Theodoro": 0.0,
+      "Mercado Pago Edilene": 0.0,
+      "Condomínio": 70.0,
+      "Cheque Especial BCO Bradesco": 0.0
+    },
+    "2027-NOV": {
+      "Nubank Neudson": 0.0,
+      "Nubank Edilene": 0.0,
+      "99Pay": 0.0,
+      "Cartão Recarga PAY": 0.0,
+      "CMT I Andrielly": 0.0,
+      "Natação": 0.0,
+      "Mercado Pago": 0.0,
+      "Equatorial I": 0.0,
+      "Equatorial II": 0.0,
+      "Escola | Theodoro": 0.0,
+      "Mercado Pago Edilene": 0.0,
+      "Condomínio": 70.0,
+      "Cheque Especial BCO Bradesco": 0.0
+    },
+    "2027-DEZ": {
+      "Nubank Neudson": 0.0,
+      "Nubank Edilene": 0.0,
+      "99Pay": 0.0,
+      "Cartão Recarga PAY": 0.0,
+      "CMT I Andrielly": 0.0,
+      "Natação": 0.0,
+      "Mercado Pago": 0.0,
+      "Equatorial I": 0.0,
+      "Equatorial II": 0.0,
+      "Escola | Theodoro": 0.0,
+      "Mercado Pago Edilene": 0.0,
+      "Condomínio": 70.0,
+      "Cheque Especial BCO Bradesco": 0.0
+    }
+  },
+  "comprasBase": [
+    {
+      "id": 1796891208649,
+      "data": "2026-11-23",
+      "desc": "Bloco K",
+      "cartao": "Condomínio",
+      "valor": 910,
+      "parcelas": 13,
+      "parceladoValor": 70
+    },
+    {
+      "id": 1062,
+      "data": "2026-11-10",
+      "desc": "Empréstimo 99Pay (5x)",
+      "cartao": "99Pay",
+      "valor": 5464.05,
+      "parcelas": 5,
+      "parceladoValor": 1092.81
+    },
+    {
+      "id": 1136,
+      "data": "2026-11-10",
+      "desc": "Mensalidade Natação (7x)",
+      "cartao": "Natação",
+      "valor": 840,
+      "parcelas": 7,
+      "parceladoValor": 120
+    },
+    {
+      "id": 3001,
+      "data": "2026-12-26",
+      "desc": "Estorno de compra (Shopee)",
+      "cartao": "Nubank Edilene",
+      "valor": -4.65,
+      "parcelas": 1,
+      "parceladoValor": -4.65
+    },
+    {
+      "id": 3002,
+      "data": "2026-12-26",
+      "desc": "Shopee *Lindapluslinge - Parcela 1/2 (2x rest.)",
+      "cartao": "Nubank Edilene",
+      "valor": 30.46,
+      "parcelas": 2,
+      "parceladoValor": 15.23
+    },
+    {
+      "id": 3003,
+      "data": "2026-12-25",
+      "desc": "Shopee *Shopeevip",
+      "cartao": "Nubank Edilene",
+      "valor": 9.9,
+      "parcelas": 1,
+      "parceladoValor": 9.9
+    },
+    {
+      "id": 3004,
+      "data": "2026-12-25",
+      "desc": "M.N.S. Supermercados - Parcela 1/2 (2x rest.)",
+      "cartao": "Nubank Edilene",
+      "valor": 54.16,
+      "parcelas": 2,
+      "parceladoValor": 27.08
+    },
+    {
+      "id": 3005,
+      "data": "2026-12-25",
+      "desc": "Antonialuciane",
+      "cartao": "Nubank Edilene",
+      "valor": 30.0,
+      "parcelas": 1,
+      "parceladoValor": 30.0
+    },
+    {
+      "id": 3006,
+      "data": "2026-12-24",
+      "desc": "Mix Mateus - Parcela 1/3 (3x rest.)",
+      "cartao": "Nubank Edilene",
+      "valor": 238.41,
+      "parcelas": 3,
+      "parceladoValor": 79.47
+    },
+    {
+      "id": 3007,
+      "data": "2026-12-24",
+      "desc": "Tambasa Atacadistas",
+      "cartao": "Nubank Edilene",
+      "valor": 109.87,
+      "parcelas": 1,
+      "parceladoValor": 109.87
+    },
+    {
+      "id": 3008,
+      "data": "2026-12-24",
+      "desc": "Shopee *Grupodg - Parcela 1/4 (4x rest.)",
+      "cartao": "Nubank Edilene",
+      "valor": 297.88,
+      "parcelas": 4,
+      "parceladoValor": 74.47
+    },
+    {
+      "id": 3009,
+      "data": "2026-12-24",
+      "desc": "Shopee *Uauingleza",
+      "cartao": "Nubank Edilene",
+      "valor": 15.73,
+      "parcelas": 1,
+      "parceladoValor": 15.73
+    },
+    {
+      "id": 3010,
+      "data": "2026-12-24",
+      "desc": "Shopee *Ricobrinquedos",
+      "cartao": "Nubank Edilene",
+      "valor": 4.19,
+      "parcelas": 1,
+      "parceladoValor": 4.19
+    },
+    {
+      "id": 3011,
+      "data": "2026-12-24",
+      "desc": "Mix Mateus - Parcela 1/3 (3x rest.)",
+      "cartao": "Nubank Edilene",
+      "valor": 165.12,
+      "parcelas": 3,
+      "parceladoValor": 55.04
+    },
+    {
+      "id": 3012,
+      "data": "2026-12-23",
+      "desc": "Cantinho Doce - Parcela 1/2 (2x rest.)",
+      "cartao": "Nubank Edilene",
+      "valor": 74.38,
+      "parcelas": 2,
+      "parceladoValor": 37.19
+    },
+    {
+      "id": 3013,
+      "data": "2026-12-23",
+      "desc": "Shopee *Tecno10 - Parcela 1/3 (3x rest.)",
+      "cartao": "Nubank Edilene",
+      "valor": 24.51,
+      "parcelas": 3,
+      "parceladoValor": 8.17
+    },
+    {
+      "id": 3014,
+      "data": "2026-12-23",
+      "desc": "Claro *98984067717",
+      "cartao": "Nubank Edilene",
+      "valor": 36.9,
+      "parcelas": 1,
+      "parceladoValor": 36.9
+    },
+    {
+      "id": 3015,
+      "data": "2026-12-23",
+      "desc": "J G da S Marcos de Oli - Parcela 1/2 (2x rest.)",
+      "cartao": "Nubank Edilene",
+      "valor": 74.5,
+      "parcelas": 2,
+      "parceladoValor": 37.25
+    },
+    {
+      "id": 3016,
+      "data": "2026-12-23",
+      "desc": "Pix no Crédito - MAREE INSTITUICAO DE PAGAMENTO LTDA - 1/2 (2x rest.)",
+      "cartao": "Nubank Edilene",
+      "valor": 301.96,
+      "parcelas": 2,
+      "parceladoValor": 150.98
+    },
+    {
+      "id": 3017,
+      "data": "2026-12-23",
+      "desc": "e Mota de Lima",
+      "cartao": "Nubank Edilene",
+      "valor": 12.0,
+      "parcelas": 1,
+      "parceladoValor": 12.0
+    },
+    {
+      "id": 3018,
+      "data": "2026-12-23",
+      "desc": "Ds Lanches",
+      "cartao": "Nubank Edilene",
+      "valor": 44.0,
+      "parcelas": 1,
+      "parceladoValor": 44.0
+    },
+    {
+      "id": 3019,
+      "data": "2026-12-23",
+      "desc": "Shopee *Ciottilimaedic",
+      "cartao": "Nubank Edilene",
+      "valor": 25.59,
+      "parcelas": 1,
+      "parceladoValor": 25.59
+    },
+    {
+      "id": 3020,
+      "data": "2026-12-21",
+      "desc": "Shopee *Mariabonitamod",
+      "cartao": "Nubank Edilene",
+      "valor": 21.98,
+      "parcelas": 1,
+      "parceladoValor": 21.98
+    },
+    {
+      "id": 3021,
+      "data": "2026-12-21",
+      "desc": "Shopee *Ppfit - Parcela 1/2 (2x rest.)",
+      "cartao": "Nubank Edilene",
+      "valor": 10.98,
+      "parcelas": 2,
+      "parceladoValor": 5.49
+    },
+    {
+      "id": 3022,
+      "data": "2026-12-20",
+      "desc": "Mp *Paodailha",
+      "cartao": "Nubank Edilene",
+      "valor": 10.0,
+      "parcelas": 1,
+      "parceladoValor": 10.0
+    },
+    {
+      "id": 3023,
+      "data": "2026-12-20",
+      "desc": "Raimundononato",
+      "cartao": "Nubank Edilene",
+      "valor": 52.33,
+      "parcelas": 1,
+      "parceladoValor": 52.33
+    },
+    {
+      "id": 3024,
+      "data": "2026-12-19",
+      "desc": "Loja Mandaca - Parcela 1/3 (3x rest.)",
+      "cartao": "Nubank Edilene",
+      "valor": 150.0,
+      "parcelas": 3,
+      "parceladoValor": 50.0
+    },
+    {
+      "id": 3025,
+      "data": "2026-12-19",
+      "desc": "Shopee *Pkvariedades02",
+      "cartao": "Nubank Edilene",
+      "valor": 18.0,
+      "parcelas": 1,
+      "parceladoValor": 18.0
+    },
+    {
+      "id": 3026,
+      "data": "2026-12-19",
+      "desc": "Mp *Tiburtino",
+      "cartao": "Nubank Edilene",
+      "valor": 18.0,
+      "parcelas": 1,
+      "parceladoValor": 18.0
+    },
+    {
+      "id": 3027,
+      "data": "2026-12-19",
+      "desc": "e Mota de Lima",
+      "cartao": "Nubank Edilene",
+      "valor": 20.47,
+      "parcelas": 1,
+      "parceladoValor": 20.47
+    },
+    {
+      "id": 3028,
+      "data": "2026-12-19",
+      "desc": "Shopee *Safafashion",
+      "cartao": "Nubank Edilene",
+      "valor": 28.24,
+      "parcelas": 1,
+      "parceladoValor": 28.24
+    },
+    {
+      "id": 3029,
+      "data": "2026-12-18",
+      "desc": "Mateus Supermercados - Parcela 1/2 (2x rest.)",
+      "cartao": "Nubank Edilene",
+      "valor": 71.9,
+      "parcelas": 2,
+      "parceladoValor": 35.95
+    },
+    {
+      "id": 3030,
+      "data": "2026-12-16",
+      "desc": "Mp *Paodailha",
+      "cartao": "Nubank Edilene",
+      "valor": 10.0,
+      "parcelas": 1,
+      "parceladoValor": 10.0
+    },
+    {
+      "id": 3031,
+      "data": "2026-12-16",
+      "desc": "Centro Educacional Hor - Parcela 1/2 (2x rest.)",
+      "cartao": "Nubank Edilene",
+      "valor": 585.9,
+      "parcelas": 2,
+      "parceladoValor": 292.95
+    },
+    {
+      "id": 3032,
+      "data": "2026-12-16",
+      "desc": "Potiguar Cohama - Parcela 1/5 (5x rest.)",
+      "cartao": "Nubank Edilene",
+      "valor": 218.8,
+      "parcelas": 5,
+      "parceladoValor": 43.76
+    },
+    {
+      "id": 3033,
+      "data": "2026-12-15",
+      "desc": "Vo Filo Franceses",
+      "cartao": "Nubank Edilene",
+      "valor": 51.0,
+      "parcelas": 1,
+      "parceladoValor": 51.0
+    },
+    {
+      "id": 3034,
+      "data": "2026-12-15",
+      "desc": "Shopee *Liquidatododia - Parcela 1/2 (2x rest.)",
+      "cartao": "Nubank Edilene",
+      "valor": 20.24,
+      "parcelas": 2,
+      "parceladoValor": 10.12
+    },
+    {
+      "id": 3035,
+      "data": "2026-12-15",
+      "desc": "A Pereira Fontenele - Parcela 1/2 (2x rest.)",
+      "cartao": "Nubank Edilene",
+      "valor": 300.0,
+      "parcelas": 2,
+      "parceladoValor": 150.0
+    },
+    {
+      "id": 3036,
+      "data": "2026-12-14",
+      "desc": "Shopee*Emporioterravit",
+      "cartao": "Nubank Edilene",
+      "valor": 9.28,
+      "parcelas": 1,
+      "parceladoValor": 9.28
+    },
+    {
+      "id": 3037,
+      "data": "2026-12-14",
+      "desc": "Hiper Farma",
+      "cartao": "Nubank Edilene",
+      "valor": 23.06,
+      "parcelas": 1,
+      "parceladoValor": 23.06
+    },
+    {
+      "id": 3038,
+      "data": "2026-12-14",
+      "desc": "Shopee *Orientalivarie",
+      "cartao": "Nubank Edilene",
+      "valor": 9.69,
+      "parcelas": 1,
+      "parceladoValor": 9.69
+    },
+    {
+      "id": 3039,
+      "data": "2026-12-13",
+      "desc": "Shopee *Etiquetadeseda",
+      "cartao": "Nubank Edilene",
+      "valor": 22.9,
+      "parcelas": 1,
+      "parceladoValor": 22.9
+    },
+    {
+      "id": 3040,
+      "data": "2026-12-13",
+      "desc": "Shopee *Femmefashion - Parcela 1/2 (2x rest.)",
+      "cartao": "Nubank Edilene",
+      "valor": 18.5,
+      "parcelas": 2,
+      "parceladoValor": 9.25
+    },
+    {
+      "id": 3041,
+      "data": "2026-12-13",
+      "desc": "Shopee*Ppfitltda",
+      "cartao": "Nubank Edilene",
+      "valor": 9.37,
+      "parcelas": 1,
+      "parceladoValor": 9.37
+    },
+    {
+      "id": 3042,
+      "data": "2026-12-13",
+      "desc": "Shopee*Ppfitltda",
+      "cartao": "Nubank Edilene",
+      "valor": 4.57,
+      "parcelas": 1,
+      "parceladoValor": 4.57
+    },
+    {
+      "id": 3043,
+      "data": "2026-12-13",
+      "desc": "Shopee *Shpstecnologia - Parcela 1/3 (3x rest.)",
+      "cartao": "Nubank Edilene",
+      "valor": 114.0,
+      "parcelas": 3,
+      "parceladoValor": 38.0
+    },
+    {
+      "id": 3044,
+      "data": "2026-12-13",
+      "desc": "Shopee *Kerbellashoes - Parcela 1/2 (2x rest.)",
+      "cartao": "Nubank Edilene",
+      "valor": 33.7,
+      "parcelas": 2,
+      "parceladoValor": 16.85
+    },
+    {
+      "id": 3045,
+      "data": "2026-12-13",
+      "desc": "Mix Mateus - Parcela 1/2 (2x rest.)",
+      "cartao": "Nubank Edilene",
+      "valor": 157.14,
+      "parcelas": 2,
+      "parceladoValor": 78.57
+    },
+    {
+      "id": 3046,
+      "data": "2026-12-12",
+      "desc": "Confort Ticket - Parcela 1/6 (6x rest.)",
+      "cartao": "Nubank Edilene",
+      "valor": 692.34,
+      "parcelas": 6,
+      "parceladoValor": 115.39
+    },
+    {
+      "id": 3047,
+      "data": "2026-12-11",
+      "desc": "Shopee *Ppfit",
+      "cartao": "Nubank Edilene",
+      "valor": 11.9,
+      "parcelas": 1,
+      "parceladoValor": 11.9
+    },
+    {
+      "id": 3048,
+      "data": "2026-12-10",
+      "desc": "Shopee *Protelimpprodu",
+      "cartao": "Nubank Edilene",
+      "valor": 5.66,
+      "parcelas": 1,
+      "parceladoValor": 5.66
+    },
+    {
+      "id": 3049,
+      "data": "2026-12-10",
+      "desc": "Shopee *Protelimpprodu",
+      "cartao": "Nubank Edilene",
+      "valor": 5.51,
+      "parcelas": 1,
+      "parceladoValor": 5.51
+    },
+    {
+      "id": 3050,
+      "data": "2026-12-09",
+      "desc": "Shopee *Skazicosmetico",
+      "cartao": "Nubank Edilene",
+      "valor": 17.65,
+      "parcelas": 1,
+      "parceladoValor": 17.65
+    },
+    {
+      "id": 3051,
+      "data": "2026-12-09",
+      "desc": "Shopee *Thiagofashion - Parcela 1/2 (2x rest.)",
+      "cartao": "Nubank Edilene",
+      "valor": 29.42,
+      "parcelas": 2,
+      "parceladoValor": 14.71
+    },
+    {
+      "id": 3052,
+      "data": "2026-12-08",
+      "desc": "Shopee *Lumiss",
+      "cartao": "Nubank Edilene",
+      "valor": 29.92,
+      "parcelas": 1,
+      "parceladoValor": 29.92
+    },
+    {
+      "id": 3053,
+      "data": "2026-12-08",
+      "desc": "Vo Filo Franceses",
+      "cartao": "Nubank Edilene",
+      "valor": 47.0,
+      "parcelas": 1,
+      "parceladoValor": 47.0
+    },
+    {
+      "id": 3054,
+      "data": "2026-12-08",
+      "desc": "Shopee *Passionepaulis",
+      "cartao": "Nubank Edilene",
+      "valor": 10.0,
+      "parcelas": 1,
+      "parceladoValor": 10.0
+    },
+    {
+      "id": 3055,
+      "data": "2026-12-08",
+      "desc": "Mercado*Magealbordado",
+      "cartao": "Nubank Edilene",
+      "valor": 31.89,
+      "parcelas": 1,
+      "parceladoValor": 31.89
+    },
+    {
+      "id": 3056,
+      "data": "2026-12-07",
+      "desc": "Mp *Paodailha",
+      "cartao": "Nubank Edilene",
+      "valor": 13.6,
+      "parcelas": 1,
+      "parceladoValor": 13.6
+    },
+    {
+      "id": 3057,
+      "data": "2026-12-07",
+      "desc": "Shopee *Webmercadinho",
+      "cartao": "Nubank Edilene",
+      "valor": 15.75,
+      "parcelas": 1,
+      "parceladoValor": 15.75
+    },
+    {
+      "id": 3058,
+      "data": "2026-12-07",
+      "desc": "Panificadorasao",
+      "cartao": "Nubank Edilene",
+      "valor": 16.5,
+      "parcelas": 1,
+      "parceladoValor": 16.5
+    },
+    {
+      "id": 3059,
+      "data": "2026-12-06",
+      "desc": "Shopee *Drogaclara",
+      "cartao": "Nubank Edilene",
+      "valor": 12.99,
+      "parcelas": 1,
+      "parceladoValor": 12.99
+    },
+    {
+      "id": 3060,
+      "data": "2026-12-06",
+      "desc": "Shopee *Tomimito",
+      "cartao": "Nubank Edilene",
+      "valor": 29.55,
+      "parcelas": 1,
+      "parceladoValor": 29.55
+    },
+    {
+      "id": 3061,
+      "data": "2026-12-06",
+      "desc": "e Mota de Lima",
+      "cartao": "Nubank Edilene",
+      "valor": 9.99,
+      "parcelas": 1,
+      "parceladoValor": 9.99
+    },
+    {
+      "id": 3062,
+      "data": "2026-12-06",
+      "desc": "Distribuidora Paris L",
+      "cartao": "Nubank Edilene",
+      "valor": 37.15,
+      "parcelas": 1,
+      "parceladoValor": 37.15
+    },
+    {
+      "id": 3063,
+      "data": "2026-12-06",
+      "desc": "Mix Mateus - Parcela 1/2 (2x rest.)",
+      "cartao": "Nubank Edilene",
+      "valor": 20.16,
+      "parcelas": 2,
+      "parceladoValor": 10.08
+    },
+    {
+      "id": 3064,
+      "data": "2026-12-06",
+      "desc": "Shopee *3mutilidades - Parcela 1/2 (2x rest.)",
+      "cartao": "Nubank Edilene",
+      "valor": 44.78,
+      "parcelas": 2,
+      "parceladoValor": 22.39
+    },
+    {
+      "id": 3065,
+      "data": "2026-12-06",
+      "desc": "Shopee *Drogaclara",
+      "cartao": "Nubank Edilene",
+      "valor": 58.86,
+      "parcelas": 1,
+      "parceladoValor": 58.86
+    },
+    {
+      "id": 3066,
+      "data": "2026-12-06",
+      "desc": "Shopee *Domular",
+      "cartao": "Nubank Edilene",
+      "valor": 22.79,
+      "parcelas": 1,
+      "parceladoValor": 22.79
+    },
+    {
+      "id": 3067,
+      "data": "2026-12-06",
+      "desc": "Mix Mateus - Parcela 1/2 (2x rest.)",
+      "cartao": "Nubank Edilene",
+      "valor": 151.28,
+      "parcelas": 2,
+      "parceladoValor": 75.64
+    },
+    {
+      "id": 3068,
+      "data": "2026-12-05",
+      "desc": "Shopee *Domular",
+      "cartao": "Nubank Edilene",
+      "valor": 24.17,
+      "parcelas": 1,
+      "parceladoValor": 24.17
+    },
+    {
+      "id": 3069,
+      "data": "2026-12-05",
+      "desc": "Digas - Parcela 1/2 (2x rest.)",
+      "cartao": "Nubank Edilene",
+      "valor": 130.0,
+      "parcelas": 2,
+      "parceladoValor": 65.0
+    },
+    {
+      "id": 3070,
+      "data": "2026-12-05",
+      "desc": "Shopee *Shekinahcalcad - Parcela 1/2 (2x rest.)",
+      "cartao": "Nubank Edilene",
+      "valor": 42.46,
+      "parcelas": 2,
+      "parceladoValor": 21.23
+    },
+    {
+      "id": 3071,
+      "data": "2026-12-04",
+      "desc": "Shopee *Gigil",
+      "cartao": "Nubank Edilene",
+      "valor": 34.69,
+      "parcelas": 1,
+      "parceladoValor": 34.69
+    },
+    {
+      "id": 3072,
+      "data": "2026-12-04",
+      "desc": "Shopee *Ppfit - Parcela 1/2 (2x rest.)",
+      "cartao": "Nubank Edilene",
+      "valor": 33.68,
+      "parcelas": 2,
+      "parceladoValor": 16.84
+    },
+    {
+      "id": 3073,
+      "data": "2026-12-04",
+      "desc": "Shopee *Terravitta",
+      "cartao": "Nubank Edilene",
+      "valor": 13.83,
+      "parcelas": 1,
+      "parceladoValor": 13.83
+    },
+    {
+      "id": 3074,
+      "data": "2026-12-04",
+      "desc": "Shopee *Ppfit - Parcela 1/2 (2x rest.)",
+      "cartao": "Nubank Edilene",
+      "valor": 24.32,
+      "parcelas": 2,
+      "parceladoValor": 12.16
+    },
+    {
+      "id": 3075,
+      "data": "2026-12-04",
+      "desc": "Shopee *Terravitta - Parcela 1/2 (2x rest.)",
+      "cartao": "Nubank Edilene",
+      "valor": 19.54,
+      "parcelas": 2,
+      "parceladoValor": 9.77
+    },
+    {
+      "id": 3076,
+      "data": "2026-11-29",
+      "desc": "Shopee *Maluatacadao",
+      "cartao": "Nubank Edilene",
+      "valor": 9.9,
+      "parcelas": 1,
+      "parceladoValor": 9.9
+    },
+    {
+      "id": 3077,
+      "data": "2026-11-29",
+      "desc": "Shopee *Gerandofalcoes",
+      "cartao": "Nubank Edilene",
+      "valor": 12.8,
+      "parcelas": 1,
+      "parceladoValor": 12.8
+    },
+    {
+      "id": 3078,
+      "data": "2026-11-26",
+      "desc": "Mix Mateus - Parcela 2/2",
+      "cartao": "Nubank Edilene",
+      "valor": 29.76,
+      "parcelas": 1,
+      "parceladoValor": 29.76
+    },
+    {
+      "id": 3079,
+      "data": "2026-11-26",
+      "desc": "Shopee *Intimusoficial - Parcela 2/2",
+      "cartao": "Nubank Edilene",
+      "valor": 15.94,
+      "parcelas": 1,
+      "parceladoValor": 15.94
+    },
+    {
+      "id": 3080,
+      "data": "2026-11-26",
+      "desc": "Mix Mateus - Parcela 2/2",
+      "cartao": "Nubank Edilene",
+      "valor": 95.11,
+      "parcelas": 1,
+      "parceladoValor": 95.11
+    },
+    {
+      "id": 3081,
+      "data": "2026-11-26",
+      "desc": "Shopee *Salonline - Parcela 2/2",
+      "cartao": "Nubank Edilene",
+      "valor": 7.08,
+      "parcelas": 1,
+      "parceladoValor": 7.08
+    },
+    {
+      "id": 3082,
+      "data": "2026-11-26",
+      "desc": "Mp *Comercialns - Parcela 3/5 (3x rest.)",
+      "cartao": "Nubank Edilene",
+      "valor": 1680.0,
+      "parcelas": 3,
+      "parceladoValor": 560.0
+    },
+    {
+      "id": 3083,
+      "data": "2026-11-26",
+      "desc": "Shopee *Compreicalcado - Parcela 2/2",
+      "cartao": "Nubank Edilene",
+      "valor": 18.74,
+      "parcelas": 1,
+      "parceladoValor": 18.74
+    },
+    {
+      "id": 3084,
+      "data": "2026-11-26",
+      "desc": "Mp *Oticascarol - Parcela 6/10 (5x rest.)",
+      "cartao": "Nubank Edilene",
+      "valor": 950.0,
+      "parcelas": 5,
+      "parceladoValor": 190.0
+    },
+    {
+      "id": 3085,
+      "data": "2026-11-26",
+      "desc": "Shopee *Daelikids - Parcela 2/2",
+      "cartao": "Nubank Edilene",
+      "valor": 18.66,
+      "parcelas": 1,
+      "parceladoValor": 18.66
+    },
+    {
+      "id": 3086,
+      "data": "2026-11-26",
+      "desc": "Shopee *Shoopstoreon - Parcela 2/2",
+      "cartao": "Nubank Edilene",
+      "valor": 10.23,
+      "parcelas": 1,
+      "parceladoValor": 10.23
+    },
+    {
+      "id": 3087,
+      "data": "2026-11-26",
+      "desc": "Mix Mateus - Parcela 2/3 (2x rest.)",
+      "cartao": "Nubank Edilene",
+      "valor": 49.4,
+      "parcelas": 2,
+      "parceladoValor": 24.7
+    },
+    {
+      "id": 3088,
+      "data": "2026-11-26",
+      "desc": "Pix no Crédito - Neudson Vagno Costa - 2/2",
+      "cartao": "Nubank Edilene",
+      "valor": 529.72,
+      "parcelas": 1,
+      "parceladoValor": 529.72
+    },
+    {
+      "id": 3089,
+      "data": "2026-11-26",
+      "desc": "R F Pacheco Oliveira C - Parcela 6/10 (5x rest.)",
+      "cartao": "Nubank Edilene",
+      "valor": 1500.0,
+      "parcelas": 5,
+      "parceladoValor": 300.0
+    },
+    {
+      "id": 3090,
+      "data": "2026-12-13",
+      "desc": "Shopee - Compra (13/dez)",
+      "cartao": "Mercado Pago Edilene",
+      "valor": 5.49,
+      "parcelas": 1,
+      "parceladoValor": 5.49
+    },
+    {
+      "id": 3091,
+      "data": "2026-12-13",
+      "desc": "Shopee - Compra (13/dez)",
+      "cartao": "Mercado Pago Edilene",
+      "valor": 5.76,
+      "parcelas": 1,
+      "parceladoValor": 5.76
+    },
+    {
+      "id": 3092,
+      "data": "2026-12-12",
+      "desc": "Shopee - Compra (12/dez)",
+      "cartao": "Mercado Pago Edilene",
+      "valor": 6.68,
+      "parcelas": 1,
+      "parceladoValor": 6.68
+    },
+    {
+      "id": 3093,
+      "data": "2026-12-12",
+      "desc": "Shopee - Compra (2/2 coberta)",
+      "cartao": "Mercado Pago Edilene",
+      "valor": 6.48,
+      "parcelas": 1,
+      "parceladoValor": 6.48
+    },
+    {
+      "id": 3094,
+      "data": "2026-11-28",
+      "desc": "Shopee - Compra (2/2)",
+      "cartao": "Mercado Pago Edilene",
+      "valor": 7.98,
+      "parcelas": 1,
+      "parceladoValor": 7.98
+    },
+    {
+      "id": 3095,
+      "data": "2026-11-28",
+      "desc": "Shopee - Compra (2/2)",
+      "cartao": "Mercado Pago Edilene",
+      "valor": 14.37,
+      "parcelas": 1,
+      "parceladoValor": 14.37
+    },
+    {
+      "id": 3096,
+      "data": "2026-11-27",
+      "desc": "Shopee - Compra (2/2)",
+      "cartao": "Mercado Pago Edilene",
+      "valor": 9.57,
+      "parcelas": 1,
+      "parceladoValor": 9.57
+    },
+    {
+      "id": 3097,
+      "data": "2026-11-26",
+      "desc": "Shopee - Compra (2/2)",
+      "cartao": "Mercado Pago Edilene",
+      "valor": 7.96,
+      "parcelas": 1,
+      "parceladoValor": 7.96
+    },
+    {
+      "id": 3098,
+      "data": "2026-11-26",
+      "desc": "Shopee - Compra (2/2)",
+      "cartao": "Mercado Pago Edilene",
+      "valor": 10.23,
+      "parcelas": 1,
+      "parceladoValor": 10.23
+    },
+    {
+      "id": 3099,
+      "data": "2026-10-26",
+      "desc": "Shopee - Compra (3/3)",
+      "cartao": "Mercado Pago Edilene",
+      "valor": 5.88,
+      "parcelas": 1,
+      "parceladoValor": 5.88
+    },
+    {
+      "id": 3100,
+      "data": "2026-12-12",
+      "desc": "Shopee - Compra (2/2)",
+      "cartao": "Mercado Pago Edilene",
+      "valor": 10.16,
+      "parcelas": 1,
+      "parceladoValor": 10.16
+    },
+    {
+      "id": 3101,
+      "data": "2026-11-28",
+      "desc": "Shopee - Compra (2/3 -> 2x rest.)",
+      "cartao": "Mercado Pago Edilene",
+      "valor": 17.04,
+      "parcelas": 2,
+      "parceladoValor": 8.52
+    },
+    {
+      "id": 3102,
+      "data": "2026-11-25",
+      "desc": "Shopee - Compra (2/3 -> 2x rest.)",
+      "cartao": "Mercado Pago Edilene",
+      "valor": 17.78,
+      "parcelas": 2,
+      "parceladoValor": 8.89
+    },
+    {
+      "id": 3103,
+      "data": "2026-11-17",
+      "desc": "Shopee - Compra (2/4 -> 3x rest.)",
+      "cartao": "Mercado Pago Edilene",
+      "valor": 22.35,
+      "parcelas": 3,
+      "parceladoValor": 7.45
+    },
+    {
+      "id": 3104,
+      "data": "2026-12-25",
+      "desc": "Recargapay Neudsonvagn (virtual 3217)",
+      "cartao": "Cartão Recarga PAY",
+      "valor": 14.05,
+      "parcelas": 1,
+      "parceladoValor": 14.05
+    },
+    {
+      "id": 3105,
+      "data": "2026-12-15",
+      "desc": "Abastec Abastece Ai (virtual 3217)",
+      "cartao": "Cartão Recarga PAY",
+      "valor": 300.0,
+      "parcelas": 1,
+      "parceladoValor": 300.0
+    },
+    {
+      "id": 3106,
+      "data": "2026-12-15",
+      "desc": "Google Google One 14m",
+      "cartao": "Cartão Recarga PAY",
+      "valor": 9.99,
+      "parcelas": 1,
+      "parceladoValor": 9.99
+    },
+    {
+      "id": 3107,
+      "data": "2026-12-14",
+      "desc": "Claroflex Claroflex",
+      "cartao": "Cartão Recarga PAY",
+      "valor": 34.89,
+      "parcelas": 1,
+      "parceladoValor": 34.89
+    },
+    {
+      "id": 3108,
+      "data": "2026-12-14",
+      "desc": "Abastec Abastece Ai",
+      "cartao": "Cartão Recarga PAY",
+      "valor": 50.0,
+      "parcelas": 1,
+      "parceladoValor": 50.0
+    },
+    {
+      "id": 3109,
+      "data": "2026-12-11",
+      "desc": "Rd Saude Online",
+      "cartao": "Cartão Recarga PAY",
+      "valor": 34.06,
+      "parcelas": 1,
+      "parceladoValor": 34.06
+    },
+    {
+      "id": 3110,
+      "data": "2026-12-09",
+      "desc": "Abastec Abastece Ai",
+      "cartao": "Cartão Recarga PAY",
+      "valor": 50.0,
+      "parcelas": 1,
+      "parceladoValor": 50.0
+    },
+    {
+      "id": 3111,
+      "data": "2026-12-05",
+      "desc": "Abastec Abastece Ai",
+      "cartao": "Cartão Recarga PAY",
+      "valor": 50.0,
+      "parcelas": 1,
+      "parceladoValor": 50.0
+    },
+    {
+      "id": 3112,
+      "data": "2026-12-04",
+      "desc": "Google Amazon Shoppin",
+      "cartao": "Cartão Recarga PAY",
+      "valor": 19.9,
+      "parcelas": 1,
+      "parceladoValor": 19.9
+    },
+    {
+      "id": 3113,
+      "data": "2026-12-04",
+      "desc": "Recargapay Seguro",
+      "cartao": "Cartão Recarga PAY",
+      "valor": 5.99,
+      "parcelas": 1,
+      "parceladoValor": 5.99
+    },
+    {
+      "id": 3114,
+      "data": "2026-12-02",
+      "desc": "Pg Nio Fibra",
+      "cartao": "Cartão Recarga PAY",
+      "valor": 89.9,
+      "parcelas": 1,
+      "parceladoValor": 89.9
+    },
+    {
+      "id": 3115,
+      "data": "2026-10-16",
+      "desc": "Farmacias Pa Pagu... (3/3)",
+      "cartao": "Cartão Recarga PAY",
+      "valor": 59.52,
+      "parcelas": 1,
+      "parceladoValor": 59.52
+    },
+    {
+      "id": 3116,
+      "data": "2026-07-03",
+      "desc": "Recargapay Neud... (6/9 -> 3x rest.)",
+      "cartao": "Cartão Recarga PAY",
+      "valor": 641.67,
+      "parcelas": 3,
+      "parceladoValor": 213.89
+    },
+    {
+      "id": 3117,
+      "data": "2026-01-06",
+      "desc": "Casasbahiacom (12/12)",
+      "cartao": "Cartão Recarga PAY",
+      "valor": 46.58,
+      "parcelas": 1,
+      "parceladoValor": 46.58
+    },
+    {
+      "id": 4001,
+      "data": "2026-06-20",
+      "desc": "Mercado Livre (7/8)",
+      "cartao": "Mercado Pago",
+      "valor": 26.23,
+      "parcelas": 1,
+      "parceladoValor": 26.23
+    },
+    {
+      "id": 4002,
+      "data": "2026-08-06",
+      "desc": "EXTRAFARMA T*pagu (5/5)",
+      "cartao": "Mercado Pago",
+      "valor": 59.03,
+      "parcelas": 1,
+      "parceladoValor": 59.03
+    },
+    {
+      "id": 4003,
+      "data": "2026-09-13",
+      "desc": "EXTRA FARMA 7038 (4/4)",
+      "cartao": "Mercado Pago",
+      "valor": 61.24,
+      "parcelas": 1,
+      "parceladoValor": 61.24
+    },
+    {
+      "id": 4004,
+      "data": "2026-10-21",
+      "desc": "Mateus Supermercados (3/3)",
+      "cartao": "Mercado Pago",
+      "valor": 86.83,
+      "parcelas": 1,
+      "parceladoValor": 86.83
+    },
+    {
+      "id": 4005,
+      "data": "2026-10-31",
+      "desc": "Mateus Supermercados (2/3)",
+      "cartao": "Mercado Pago",
+      "valor": 103.53,
+      "parcelas": 2,
+      "parceladoValor": 51.77
+    },
+    {
+      "id": 4006,
+      "data": "2026-11-04",
+      "desc": "LarisseSilvaSousa (2/3)",
+      "cartao": "Mercado Pago",
+      "valor": 160.0,
+      "parcelas": 2,
+      "parceladoValor": 80.0
+    },
+    {
+      "id": 4007,
+      "data": "2026-11-04",
+      "desc": "ACOUGUE MATHIA S (2/2)",
+      "cartao": "Mercado Pago",
+      "valor": 91.87,
+      "parcelas": 1,
+      "parceladoValor": 91.87
+    },
+    {
+      "id": 4008,
+      "data": "2026-11-17",
+      "desc": "MATEUS SUPERMERCAD... (2/2)",
+      "cartao": "Mercado Pago",
+      "valor": 44.9,
+      "parcelas": 1,
+      "parceladoValor": 44.9
+    },
+    {
+      "id": 4009,
+      "data": "2026-11-18",
+      "desc": "HIPER FARMA LTDA (2/2)",
+      "cartao": "Mercado Pago",
+      "valor": 46.43,
+      "parcelas": 1,
+      "parceladoValor": 46.43
+    },
+    {
+      "id": 4010,
+      "data": "2026-11-20",
+      "desc": "Mateus Supermercados (2/2)",
+      "cartao": "Mercado Pago",
+      "valor": 37.99,
+      "parcelas": 1,
+      "parceladoValor": 37.99
+    },
+    {
+      "id": 4011,
+      "data": "2026-11-23",
+      "desc": "MATEUS SUPERMERCAD... (2/3)",
+      "cartao": "Mercado Pago",
+      "valor": 25.69,
+      "parcelas": 1,
+      "parceladoValor": 25.69
+    },
+    {
+      "id": 4012,
+      "data": "2026-11-24",
+      "desc": "BEM FAMILIA (2/5)",
+      "cartao": "Mercado Pago",
+      "valor": 84.0,
+      "parcelas": 4,
+      "parceladoValor": 21.0
+    },
+    {
+      "id": 4013,
+      "data": "2026-11-25",
+      "desc": "Mateus Supermercados (2/3)",
+      "cartao": "Mercado Pago",
+      "valor": 157.19,
+      "parcelas": 2,
+      "parceladoValor": 78.6
+    },
+    {
+      "id": 4014,
+      "data": "2026-11-30",
+      "desc": "Pão da Ilha",
+      "cartao": "Mercado Pago",
+      "valor": 5.8,
+      "parcelas": 1,
+      "parceladoValor": 5.8
+    },
+    {
+      "id": 4015,
+      "data": "2026-11-30",
+      "desc": "Cacau Show",
+      "cartao": "Mercado Pago",
+      "valor": 59.99,
+      "parcelas": 1,
+      "parceladoValor": 59.99
+    },
+    {
+      "id": 4016,
+      "data": "2026-12-01",
+      "desc": "Mateus Supermercados (1/2)",
+      "cartao": "Mercado Pago",
+      "valor": 89.67,
+      "parcelas": 2,
+      "parceladoValor": 44.84
+    },
+    {
+      "id": 4017,
+      "data": "2026-12-01",
+      "desc": "INFPAY 69859762 EUDA...",
+      "cartao": "Mercado Pago",
+      "valor": 16.53,
+      "parcelas": 1,
+      "parceladoValor": 16.53
+    },
+    {
+      "id": 4018,
+      "data": "2026-12-01",
+      "desc": "POTIGUAR COHAMA (1/6)",
+      "cartao": "Mercado Pago",
+      "valor": 38.3,
+      "parcelas": 6,
+      "parceladoValor": 6.38
+    },
+    {
+      "id": 4019,
+      "data": "2026-12-01",
+      "desc": "A. FARIA DE M. RANGEL (1/6)",
+      "cartao": "Mercado Pago",
+      "valor": 72.03,
+      "parcelas": 6,
+      "parceladoValor": 12.01
+    },
+    {
+      "id": 4020,
+      "data": "2026-12-01",
+      "desc": "Joelson Ribeiro Amorim",
+      "cartao": "Mercado Pago",
+      "valor": 34.37,
+      "parcelas": 1,
+      "parceladoValor": 34.37
+    },
+    {
+      "id": 4021,
+      "data": "2026-12-02",
+      "desc": "Francoise Almeida da Silva",
+      "cartao": "Mercado Pago",
+      "valor": 5.2,
+      "parcelas": 1,
+      "parceladoValor": 5.2
+    },
+    {
+      "id": 4022,
+      "data": "2026-12-02",
+      "desc": "PanificadoraSao",
+      "cartao": "Mercado Pago",
+      "valor": 4.5,
+      "parcelas": 1,
+      "parceladoValor": 4.5
+    },
+    {
+      "id": 4023,
+      "data": "2026-12-08",
+      "desc": "Pão da Ilha",
+      "cartao": "Mercado Pago",
+      "valor": 4.5,
+      "parcelas": 1,
+      "parceladoValor": 4.5
+    },
+    {
+      "id": 4024,
+      "data": "2026-12-08",
+      "desc": "PanificadoraSao",
+      "cartao": "Mercado Pago",
+      "valor": 3.0,
+      "parcelas": 1,
+      "parceladoValor": 3.0
+    },
+    {
+      "id": 4025,
+      "data": "2026-12-08",
+      "desc": "GALETERIA RABELO",
+      "cartao": "Mercado Pago",
+      "valor": 45.0,
+      "parcelas": 1,
+      "parceladoValor": 45.0
+    },
+    {
+      "id": 4026,
+      "data": "2026-12-09",
+      "desc": "MAIS FRALDAS (1/4)",
+      "cartao": "Mercado Pago",
+      "valor": 99.59,
+      "parcelas": 4,
+      "parceladoValor": 24.9
+    },
+    {
+      "id": 4027,
+      "data": "2026-12-09",
+      "desc": "MATEUS SUPERMERCAD... (1/2)",
+      "cartao": "Mercado Pago",
+      "valor": 34.47,
+      "parcelas": 2,
+      "parceladoValor": 17.24
+    },
+    {
+      "id": 4028,
+      "data": "2026-12-10",
+      "desc": "Pão da Ilha",
+      "cartao": "Mercado Pago",
+      "valor": 4.5,
+      "parcelas": 1,
+      "parceladoValor": 4.5
+    },
+    {
+      "id": 4029,
+      "data": "2026-12-10",
+      "desc": "CASA ROSSINI MASSAS",
+      "cartao": "Mercado Pago",
+      "valor": 88.99,
+      "parcelas": 1,
+      "parceladoValor": 88.99
+    },
+    {
+      "id": 4030,
+      "data": "2026-12-11",
+      "desc": "FarmaciaPopular",
+      "cartao": "Mercado Pago",
+      "valor": 27.0,
+      "parcelas": 1,
+      "parceladoValor": 27.0
+    },
+    {
+      "id": 4031,
+      "data": "2026-12-12",
+      "desc": "Mercado Livre (13/18)",
+      "cartao": "Mercado Pago",
+      "valor": 29.27,
+      "parcelas": 6,
+      "parceladoValor": 4.88
+    },
+    {
+      "id": 4032,
+      "data": "2026-12-13",
+      "desc": "Pão da Ilha",
+      "cartao": "Mercado Pago",
+      "valor": 8.0,
+      "parcelas": 1,
+      "parceladoValor": 8.0
+    },
+    {
+      "id": 4033,
+      "data": "2026-12-14",
+      "desc": "PanificadoraSao",
+      "cartao": "Mercado Pago",
+      "valor": 3.0,
+      "parcelas": 1,
+      "parceladoValor": 3.0
+    },
+    {
+      "id": 4034,
+      "data": "2026-12-14",
+      "desc": "Pão da Ilha",
+      "cartao": "Mercado Pago",
+      "valor": 4.5,
+      "parcelas": 1,
+      "parceladoValor": 4.5
+    },
+    {
+      "id": 4035,
+      "data": "2026-12-15",
+      "desc": "Amazon",
+      "cartao": "Mercado Pago",
+      "valor": 26.99,
+      "parcelas": 1,
+      "parceladoValor": 26.99
+    },
+    {
+      "id": 4036,
+      "data": "2026-12-19",
+      "desc": "CASA DA CARNE",
+      "cartao": "Mercado Pago",
+      "valor": 3.75,
+      "parcelas": 1,
+      "parceladoValor": 3.75
+    },
+    {
+      "id": 4037,
+      "data": "2026-12-21",
+      "desc": "MP*PAODAILHA",
+      "cartao": "Mercado Pago",
+      "valor": 5.2,
+      "parcelas": 1,
+      "parceladoValor": 5.2
+    },
+    {
+      "id": 4038,
+      "data": "2026-12-21",
+      "desc": "MATEUS SUPERMERCAD... (1/2)",
+      "cartao": "Mercado Pago",
+      "valor": 10.67,
+      "parcelas": 2,
+      "parceladoValor": 5.34
+    },
+    {
+      "id": 4039,
+      "data": "2026-12-21",
+      "desc": "VO FILO FRANCESES",
+      "cartao": "Mercado Pago",
+      "valor": 51.0,
+      "parcelas": 1,
+      "parceladoValor": 51.0
+    },
+    {
+      "id": 4040,
+      "data": "2026-12-22",
+      "desc": "Pão da Ilha",
+      "cartao": "Mercado Pago",
+      "valor": 5.6,
+      "parcelas": 1,
+      "parceladoValor": 5.6
+    },
+    {
+      "id": 4041,
+      "data": "2026-12-23",
+      "desc": "ACOUGUE MATHIA S (1/2)",
+      "cartao": "Mercado Pago",
+      "valor": 61.11,
+      "parcelas": 2,
+      "parceladoValor": 30.56
+    },
+    {
+      "id": 4042,
+      "data": "2026-12-23",
+      "desc": "Nutripolpas",
+      "cartao": "Mercado Pago",
+      "valor": 25.0,
+      "parcelas": 1,
+      "parceladoValor": 25.0
+    },
+    {
+      "id": 4043,
+      "data": "2026-12-24",
+      "desc": "RaimundoNonato",
+      "cartao": "Mercado Pago",
+      "valor": 19.99,
+      "parcelas": 1,
+      "parceladoValor": 19.99
+    }
+  ]
+};
 
         let appState = null;
         try {
