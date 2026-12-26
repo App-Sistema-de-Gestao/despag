@@ -10,7 +10,7 @@
     <meta name="theme-color" content="#090d16">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
@@ -96,6 +96,11 @@
         .btn-danger { background-color: rgba(244, 63, 94, 0.15); color: var(--accent-rose); border: 1px solid rgba(244, 63, 94, 0.35); }
         .btn-danger:hover { background-color: var(--accent-rose); color: white; }
         .btn-sm { padding: 6px 10px; font-size: 0.8rem; border-radius: 8px; }
+        .btn-card { background: rgba(0, 0, 0, 0.28); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.25); padding: 5px 8px; font-size: 0.72rem; border-radius: 7px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; transition: 0.2s; text-transform: uppercase; }
+        .btn-card:hover { background: rgba(255, 255, 255, 0.2); border-color: rgba(255, 255, 255, 0.6); }
+        .btn-card-warn:hover { background: rgba(245, 158, 11, 0.85); border-color: #f59e0b; color: #090d16; }
+        .btn-card-del:hover { background: rgba(244, 63, 94, 0.85); border-color: #f43f5e; color: #ffffff; }
+        .btn-card-ok:hover { background: rgba(16, 185, 129, 0.85); border-color: #10b981; color: #022c22; }
 
         /* TABLES */
         .table-responsive { overflow-x: auto; }
@@ -126,15 +131,16 @@
 
         /* CARTOES VISUAIS */
         .credit-cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; }
-        .cc-card { border-radius: 16px; padding: 20px; color: white; position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,0.12); transition: transform 0.2s; }
+        .cc-card { border-radius: 16px; padding: 20px; color: white; position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,0.12); transition: transform 0.2s; display: flex; flex-direction: column; justify-content: space-between; }
         .cc-card:hover { transform: translateY(-3px); }
         .cc-nu { background: linear-gradient(135deg, #4c1d95, #7c3aed); }
         .cc-recarga { background: linear-gradient(135deg, #065f46, #059669); }
         .cc-mp { background: linear-gradient(135deg, #0369a1, #0284c7); }
         .cc-99 { background: linear-gradient(135deg, #b45309, #d97706); }
         .cc-outro { background: linear-gradient(135deg, #1e293b, #334155); }
-        .cc-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; }
+        .cc-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 18px; }
         .cc-chip { width: 34px; height: 24px; background: rgba(255,255,255,0.25); border-radius: 5px; }
+        .cc-actions { display: flex; gap: 6px; margin-top: 14px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.18); flex-wrap: wrap; }
 
         /* TERCEIROS DETALHADO */
         .terceiro-group-card { background-color: rgba(9, 13, 22, 0.65); border: 1px solid var(--border-color); border-radius: 14px; padding: 18px; margin-bottom: 16px; }
@@ -181,7 +187,7 @@
                 </div>
                 <div>
                     <h1>DESPAG</h1>
-                    <span>GESTÃO INTEGRADA v5.6</span>
+                    <span>GESTÃO INTEGRADA v5.7</span>
                 </div>
             </div>
             <nav class="nav-menu">
@@ -190,6 +196,7 @@
                 <a class="nav-item" onclick="switchTab('lancamentos', this)"><i data-lucide="shopping-bag" size="18"></i> Lançamentos & Base</a>
                 <a class="nav-item" onclick="switchTab('terceiros', this)"><i data-lucide="users" size="18"></i> Terceiros & Empréstimos</a>
                 <a class="nav-item" onclick="switchTab('receitas', this)"><i data-lucide="wallet" size="18"></i> Minhas Receitas & Renda</a>
+                <a class="nav-item" onclick="switchTab('pendentes', this)"><i data-lucide="pause-circle" size="18"></i> Contas Pendentes</a>
                 <a class="nav-item" onclick="switchTab('simulador', this)"><i data-lucide="calculator" size="18"></i> Simulador de Compra</a>
             </nav>
         </div>
@@ -244,7 +251,7 @@
             </div>
 
             <div class="kpi-card" style="border-color: rgba(16, 185, 129, 0.4);">
-                <div class="kpi-header"><span>CUSTO REAL MEU (PENDENTE)</span><i data-lucide="shield-check" size="18" class="text-amber"></i></div>
+                <div class="kpi-header"><span>CUSTO REAL MEU (CONSOLIDADO)</span><i data-lucide="shield-check" size="18" class="text-amber"></i></div>
                 <div class="kpi-value text-amber" id="kpiCustoLiquido">R$ 0,00</div>
                 <div class="kpi-sub" id="kpiSaldoFinal">SALDO LIVRE: R$ 0,00</div>
             </div>
@@ -345,7 +352,7 @@
             <div class="card-box">
                 <div class="card-box-header">
                     <div class="card-box-title"><i data-lucide="credit-card" size="19" class="text-emerald"></i> MEUS CARTÕES & CONTAS FIXAS</div>
-                    <button class="btn btn-primary btn-sm" onclick="abrirModalCartao()"><i data-lucide="plus" size="15"></i> ADICIONAR / EDITAR CARTÃO</button>
+                    <button class="btn btn-blue btn-sm" onclick="abrirModalCartao()"><i data-lucide="plus" size="15"></i> ADICIONAR / EDITAR</button>
                 </div>
                 <div class="credit-cards-grid" id="gridCartoes"></div>
             </div>
@@ -453,7 +460,30 @@
             </div>
         </div>
 
-        <!-- ABA 6: SIMULADOR DE COMPRA -->
+        <!-- ABA 6: CONTAS PENDENTES (STANDBY) -->
+        <div id="tab-pendentes" class="tab-panel">
+            <div class="kpi-grid" style="margin-bottom:20px;">
+                <div class="kpi-card">
+                    <div class="kpi-header"><span>CARTÕES / CONTAS EM STANDBY</span><i data-lucide="pause-circle" size="18" class="text-amber"></i></div>
+                    <div class="kpi-value text-amber" id="kpiPendentesQtd">0</div>
+                    <div class="kpi-sub">FORA DO SOMATÓRIO MENSAL ATUAL</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-header"><span>TOTAL EM STANDBY (MÊS SELECIONADO)</span><i data-lucide="alert-triangle" size="18" class="text-rose"></i></div>
+                    <div class="kpi-value text-rose" id="kpiPendentesValor">R$ 0,00</div>
+                    <div class="kpi-sub">RESTAURE PARA VOLTAR A SOMAR NO MÊS</div>
+                </div>
+            </div>
+
+            <div class="card-box">
+                <div class="card-box-header">
+                    <div class="card-box-title"><i data-lucide="pause-circle" size="19" class="text-amber"></i> CARTÕES & CONTAS PENDENTES (STANDBY)</div>
+                </div>
+                <div class="credit-cards-grid" id="gridCartoesPendentes"></div>
+            </div>
+        </div>
+
+        <!-- ABA 7: SIMULADOR DE COMPRA -->
         <div id="tab-simulador" class="tab-panel">
             <div class="card-box" style="max-width: 720px;">
                 <div class="card-box-header">
@@ -619,7 +649,8 @@
     <!-- MODAL CARTÃO -->
     <div class="modal-overlay" id="modalCartao">
         <div class="modal-content">
-            <h3 style="margin-bottom:16px; text-transform:uppercase;">CONFIGURAR CARTÃO / CONTA</h3>
+            <h3 style="margin-bottom:16px; text-transform:uppercase;" id="tituloModalCartao">CONFIGURAR CARTÃO / CONTA</h3>
+            <input type="hidden" id="editCardId">
             <div class="form-group">
                 <label>NOME DO CARTÃO / CONTA</label>
                 <input type="text" id="cardNome" class="form-control" placeholder="EX: NUBANK NEUDSON">
@@ -682,352 +713,67 @@
         };
 
         const estadoPadrao = {
-            versaoBase: "5.6-SEM-NEGRITO-TERCEIROS",
+            versaoBase: "5.7-STANDBY-SALDO-CONSOLIDADO",
             receitasProprias: [
-                { id: 1, desc: "Salário / Proventos Fixos", valor: 6500.00, tipo: "FIXA", mes: "TODOS" },
-                { id: 2, desc: "Comissões / Renda Extra", valor: 800.00, tipo: "FIXA", mes: "TODOS" }
+                { id: 1796698870727, desc: "Renda Extra / Aluguel Garagem", valor: 100, tipo: "FIXA", mes: "TODOS" },
+                { id: 1796698901316, desc: "Edmilson", valor: 168.25, tipo: "FIXA", mes: "TODOS" },
+                { id: 1798311681979, desc: "Proventos", valor: 3600, tipo: "FIXA", mes: "TODOS" }
             ],
             cartoes: [
-                { id: "c1", nome: "Nubank Neudson", limite: 6000, fechamento: 25, vencimento: 5, estilo: "cc-nu" },
-                { id: "c2", nome: "Nubank Edilene", limite: 7500, fechamento: 26, vencimento: 3, estilo: "cc-nu" },
-                { id: "c3", nome: "Visa Bradesco", limite: 3000, fechamento: 15, vencimento: 5, estilo: "cc-outro" },
-                { id: "c4", nome: "99Pay", limite: 2500, fechamento: 20, vencimento: 8, estilo: "cc-99" },
-                { id: "c5", nome: "Cartão Recarga PAY", limite: 4500, fechamento: 26, vencimento: 6, estilo: "cc-recarga" },
-                { id: "c6", nome: "CMT I Andrielly", limite: 500, fechamento: 25, vencimento: 5, estilo: "cc-outro" },
-                { id: "c7", nome: "CMT I Guilherme", limite: 500, fechamento: 25, vencimento: 5, estilo: "cc-outro" },
-                { id: "c8", nome: "Natação", limite: 500, fechamento: 25, vencimento: 10, estilo: "cc-outro" },
-                { id: "c9", nome: "Mercado Pago", limite: 3500, fechamento: 25, vencimento: 4, estilo: "cc-mp" },
-                { id: "c10", nome: "Equatorial I", limite: 1000, fechamento: 25, vencimento: 6, estilo: "cc-outro" },
-                { id: "c11", nome: "Equatorial II", limite: 1000, fechamento: 25, vencimento: 11, estilo: "cc-outro" },
-                { id: "c12", nome: "Escola | Theodoro", limite: 1000, fechamento: 25, vencimento: 5, estilo: "cc-outro" },
-                { id: "c13", nome: "Mercado Pago Edilene", limite: 2000, fechamento: 25, vencimento: 17, estilo: "cc-mp" },
-                { id: "c14", nome: "Outros", limite: 1000, fechamento: 25, vencimento: 10, estilo: "cc-outro" }
+                { id: "c1", nome: "Nubank Neudson", limite: 6000, fechamento: 25, vencimento: 5, estilo: "cc-nu", status: "ATIVO" },
+                { id: "c2", nome: "Nubank Edilene", limite: 7500, fechamento: 26, vencimento: 3, estilo: "cc-nu", status: "ATIVO" },
+                { id: "c3", nome: "Visa Bradesco", limite: 3000, fechamento: 15, vencimento: 5, estilo: "cc-outro", status: "ATIVO" },
+                { id: "c4", nome: "99Pay", limite: 2500, fechamento: 20, vencimento: 8, estilo: "cc-99", status: "ATIVO" },
+                { id: "c5", nome: "Cartão Recarga PAY", limite: 4500, fechamento: 26, vencimento: 6, estilo: "cc-recarga", status: "ATIVO" },
+                { id: "c6", nome: "CMT I Andrielly", limite: 500, fechamento: 25, vencimento: 5, estilo: "cc-outro", status: "ATIVO" },
+                { id: "c7", nome: "CMT I Guilherme", limite: 500, fechamento: 25, vencimento: 5, estilo: "cc-outro", status: "ATIVO" },
+                { id: "c8", nome: "Natação", limite: 500, fechamento: 25, vencimento: 10, estilo: "cc-outro", status: "ATIVO" },
+                { id: "c9", nome: "Mercado Pago", limite: 3500, fechamento: 25, vencimento: 4, estilo: "cc-mp", status: "ATIVO" },
+                { id: "c10", nome: "Equatorial I", limite: 1000, fechamento: 25, vencimento: 6, estilo: "cc-outro", status: "ATIVO" },
+                { id: "c11", nome: "Equatorial II", limite: 1000, fechamento: 25, vencimento: 11, estilo: "cc-outro", status: "ATIVO" },
+                { id: "c12", nome: "Escola | Theodoro", limite: 1000, fechamento: 25, vencimento: 5, estilo: "cc-outro", status: "ATIVO" },
+                { id: "c13", nome: "Mercado Pago Edilene", limite: 2000, fechamento: 25, vencimento: 17, estilo: "cc-mp", status: "ATIVO" },
+                { id: "c14", nome: "Outros", limite: 1000, fechamento: 25, vencimento: 10, estilo: "cc-outro", status: "ATIVO" },
+                { id: "c1796891116347", nome: "Condomínio", limite: 0, fechamento: 25, vencimento: 10, estilo: "cc-outro", status: "ATIVO" },
+                { id: "c1797443989542", nome: "Cheque Especial BCO Bradesco", limite: 12000, fechamento: 25, vencimento: 5, estilo: "cc-99", status: "ATIVO" }
             ],
             statusPagosContas: {},
-            terceirosGrupos: [
-                {
-                    id: 301,
-                    pessoa: "Edmilson",
-                    cartao: "Nubank Neudson",
-                    desc: "Reembolso Cartão / Despesa",
-                    valorTotal: 200.00,
-                    qtdParcelas: 2,
-                    valorParcela: 100.00,
-                    parcelas: [
-                        { num: 2, mes: "2026-DEZ", valor: 100.00, pago: false }
-                    ]
-                },
-                {
-                    id: 303,
-                    pessoa: "Marques",
-                    cartao: "Nubank Neudson",
-                    desc: "Despesa Compartilhada 2",
-                    valorTotal: 387.50,
-                    qtdParcelas: 2,
-                    valorParcela: 193.75,
-                    parcelas: [
-                        { num: 2, mes: "2026-DEZ", valor: 193.75, pago: false }
-                    ]
-                },
-                {
-                    id: 304,
-                    pessoa: "Marques",
-                    cartao: "Nubank Neudson",
-                    desc: "Despesa Longo Prazo",
-                    valorTotal: 1283.34,
-                    qtdParcelas: 6,
-                    valorParcela: 213.89,
-                    parcelas: [
-                        { num: 2, mes: "2026-DEZ", valor: 213.89, pago: false },
-                        { num: 3, mes: "2027-JAN", valor: 213.89, pago: false },
-                        { num: 4, mes: "2027-FEV", valor: 213.89, pago: false },
-                        { num: 5, mes: "2027-MAR", valor: 213.89, pago: false },
-                        { num: 6, mes: "2027-ABR", valor: 213.89, pago: false }
-                    ]
-                },
-                {
-                    id: 305,
-                    pessoa: "Ivo",
-                    cartao: "Nubank Neudson",
-                    desc: "Repasse / Despesa Compartilhada",
-                    valorTotal: 2800.00,
-                    qtdParcelas: 5,
-                    valorParcela: 560.00,
-                    parcelas: [
-                        { num: 2, mes: "2026-DEZ", valor: 560.00, pago: false },
-                        { num: 3, mes: "2027-JAN", valor: 560.00, pago: false },
-                        { num: 4, mes: "2027-FEV", valor: 560.00, pago: false },
-                        { num: 5, mes: "2027-MAR", valor: 560.00, pago: false }
-                    ]
-                },
-                {
-                    id: 306,
-                    pessoa: "Thiago Borges",
-                    cartao: "Nubank Neudson",
-                    desc: "Acordo / Fatura Compartilhada",
-                    valorTotal: 1520.00,
-                    qtdParcelas: 7,
-                    valorParcela: 190.00,
-                    parcelas: [
-                        { num: 2, mes: "2026-DEZ", valor: 190.00, pago: false },
-                        { num: 3, mes: "2027-JAN", valor: 190.00, pago: false },
-                        { num: 4, mes: "2027-FEV", valor: 190.00, pago: false },
-                        { num: 5, mes: "2027-MAR", valor: 190.00, pago: false },
-                        { num: 6, mes: "2027-ABR", valor: 190.00, pago: false },
-                        { num: 7, mes: "2027-MAI", valor: 190.00, pago: false }
-                    ]
-                },
-                {
-                    id: 307,
-                    pessoa: "Gilmar",
-                    cartao: "Nubank Neudson",
-                    desc: "Reembolso Despesa",
-                    valorTotal: 287.96,
-                    qtdParcelas: 2,
-                    valorParcela: 143.98,
-                    parcelas: [
-                        { num: 2, mes: "2026-DEZ", valor: 143.98, pago: false }
-                    ]
-                },
-                {
-                    id: 308,
-                    pessoa: "Deuzelina",
-                    cartao: "Nubank Neudson",
-                    desc: "Despesa 1",
-                    valorTotal: 118.06,
-                    qtdParcelas: 2,
-                    valorParcela: 59.03,
-                    parcelas: [
-                        { num: 2, mes: "2026-DEZ", valor: 59.03, pago: false }
-                    ]
-                },
-                {
-                    id: 309,
-                    pessoa: "Deuzelina",
-                    cartao: "Nubank Neudson",
-                    desc: "Despesa 2",
-                    valorTotal: 222.52,
-                    qtdParcelas: 2,
-                    valorParcela: 111.26,
-                    parcelas: [
-                        { num: 2, mes: "2026-DEZ", valor: 111.26, pago: false }
-                    ]
-                },
-                {
-                    id: 311,
-                    pessoa: "Deuzelina",
-                    cartao: "Nubank Neudson",
-                    desc: "Despesa 4",
-                    valorTotal: 178.56,
-                    qtdParcelas: 3,
-                    valorParcela: 59.52,
-                    parcelas: [
-                        { num: 2, mes: "2026-DEZ", valor: 59.52, pago: false },
-                        { num: 3, mes: "2027-JAN", valor: 59.52, pago: false }
-                    ]
-                }
-            ],
+            terceirosGrupos: [],
             faturasGerais: {},
-            comprasBase: [
-                // ================= NUBANK NEUDSON =================
-                { id: 1001, data: "2026-11-22", desc: "Clroanu*Clroanuflex - Parcela 1/12", cartao: "Nubank Neudson", valor: 467.52, parcelas: 12, parceladoValor: 38.96 },
-                { id: 1002, data: "2026-11-16", desc: "Supermercado Mateus", cartao: "Nubank Neudson", valor: 23.97, parcelas: 1, parceladoValor: 23.97 },
-                { id: 1003, data: "2026-11-16", desc: "Banca do Peixe - Parcela 1/2", cartao: "Nubank Neudson", valor: 325.44, parcelas: 2, parceladoValor: 162.72 },
-                { id: 1004, data: "2026-11-16", desc: "Banca do Peixe - Parcela 1/2", cartao: "Nubank Neudson", valor: 309.90, parcelas: 2, parceladoValor: 154.95 },
-                { id: 1005, data: "2026-11-16", desc: "Shopee *Shopee - Parcela 1/3", cartao: "Nubank Neudson", valor: 103.59, parcelas: 3, parceladoValor: 34.53 },
-                { id: 1006, data: "2026-11-15", desc: "Pague Menos", cartao: "Nubank Neudson", valor: 41.36, parcelas: 1, parceladoValor: 41.36 },
-                { id: 1007, data: "2026-11-15", desc: "Panificadora e Lanchon", cartao: "Nubank Neudson", valor: 28.00, parcelas: 1, parceladoValor: 28.00 },
-                { id: 1008, data: "2026-11-15", desc: "Mp *Frangaoassados", cartao: "Nubank Neudson", valor: 10.00, parcelas: 1, parceladoValor: 10.00 },
-                { id: 1009, data: "2026-11-14", desc: "Amazon.Com.Br", cartao: "Nubank Neudson", valor: 34.04, parcelas: 1, parceladoValor: 34.04 },
-                { id: 1010, data: "2026-11-14", desc: "Amazon.Com.Br", cartao: "Nubank Neudson", valor: 19.90, parcelas: 1, parceladoValor: 19.90 },
-                { id: 1011, data: "2026-11-14", desc: "Mix Mateus", cartao: "Nubank Neudson", valor: 24.47, parcelas: 1, parceladoValor: 24.47 },
-                { id: 1012, data: "2026-11-14", desc: "Mix Mateus", cartao: "Nubank Neudson", valor: 10.35, parcelas: 1, parceladoValor: 10.35 },
-                { id: 1013, data: "2026-11-14", desc: "Ebn *Spotify", cartao: "Nubank Neudson", valor: 24.90, parcelas: 1, parceladoValor: 24.90 },
-                { id: 1014, data: "2026-11-11", desc: "Mp *Dinizautopecas", cartao: "Nubank Neudson", valor: 13.00, parcelas: 1, parceladoValor: 13.00 },
-                { id: 1015, data: "2026-11-11", desc: "Posto Santa Terezinha", cartao: "Nubank Neudson", valor: 50.00, parcelas: 1, parceladoValor: 50.00 },
-                { id: 1016, data: "2026-11-10", desc: "Mercado Livre - Parcela 1/5", cartao: "Nubank Neudson", valor: 313.65, parcelas: 5, parceladoValor: 62.73 },
-                { id: 1017, data: "2026-11-08", desc: "Ifood - Club", cartao: "Nubank Neudson", valor: 5.95, parcelas: 1, parceladoValor: 5.95 },
-                { id: 1018, data: "2026-11-07", desc: "Mp *Cia", cartao: "Nubank Neudson", valor: 30.00, parcelas: 1, parceladoValor: 30.00 },
-                { id: 1019, data: "2026-11-05", desc: "Pag*Almeida", cartao: "Nubank Neudson", valor: 17.50, parcelas: 1, parceladoValor: 17.50 },
-                { id: 1020, data: "2026-11-05", desc: "Cacau Show", cartao: "Nubank Neudson", valor: 34.99, parcelas: 1, parceladoValor: 34.99 },
-                { id: 1021, data: "2026-11-05", desc: "Farmacia do Trabalhado", cartao: "Nubank Neudson", valor: 12.90, parcelas: 1, parceladoValor: 12.90 },
-                { id: 1022, data: "2026-11-04", desc: "Amazon Marketplace", cartao: "Nubank Neudson", valor: 44.69, parcelas: 1, parceladoValor: 44.69 },
-                { id: 1023, data: "2026-11-04", desc: "Google Youtube", cartao: "Nubank Neudson", valor: 37.90, parcelas: 1, parceladoValor: 37.90 },
-                { id: 1024, data: "2026-11-04", desc: "Mix Mateus", cartao: "Nubank Neudson", valor: 31.11, parcelas: 1, parceladoValor: 31.11 },
-                { id: 1025, data: "2026-11-03", desc: "Lojas Americanas", cartao: "Nubank Neudson", valor: 34.98, parcelas: 1, parceladoValor: 34.98 },
-                { id: 1026, data: "2026-11-03", desc: "Rappi Brasil Intermed", cartao: "Nubank Neudson", valor: 33.90, parcelas: 1, parceladoValor: 33.90 },
-                { id: 1027, data: "2026-11-03", desc: "Mix Mateus", cartao: "Nubank Neudson", valor: 23.13, parcelas: 1, parceladoValor: 23.13 },
-                { id: 1028, data: "2026-11-03", desc: "Lojas Americanas 1384", cartao: "Nubank Neudson", valor: 39.96, parcelas: 1, parceladoValor: 39.96 },
-                { id: 1029, data: "2026-11-03", desc: "Mix Mateus", cartao: "Nubank Neudson", valor: 17.61, parcelas: 1, parceladoValor: 17.61 },
-                { id: 1030, data: "2026-11-03", desc: "Wellhub Gympass Br Gy", cartao: "Nubank Neudson", valor: 49.90, parcelas: 1, parceladoValor: 49.90 },
-                { id: 1031, data: "2026-11-01", desc: "Mix Mateus", cartao: "Nubank Neudson", valor: 12.19, parcelas: 1, parceladoValor: 12.19 },
-                { id: 1032, data: "2026-11-01", desc: "Pag*Almeida", cartao: "Nubank Neudson", valor: 5.50, parcelas: 1, parceladoValor: 5.50 },
-                { id: 1033, data: "2026-11-01", desc: "Drogasil2733", cartao: "Nubank Neudson", valor: 37.98, parcelas: 1, parceladoValor: 37.98 },
-                { id: 1034, data: "2026-11-01", desc: "Mix Mateus", cartao: "Nubank Neudson", valor: 9.07, parcelas: 1, parceladoValor: 9.07 },
-                { id: 1035, data: "2026-11-01", desc: "Supermercado Mateus", cartao: "Nubank Neudson", valor: 27.67, parcelas: 1, parceladoValor: 27.67 },
-                { id: 1036, data: "2026-11-01", desc: "Panificadora e Lanchon", cartao: "Nubank Neudson", valor: 13.70, parcelas: 1, parceladoValor: 13.70 },
-                { id: 1037, data: "2026-11-01", desc: "Panificadora e Lanchon", cartao: "Nubank Neudson", valor: 27.36, parcelas: 1, parceladoValor: 27.36 },
-                { id: 1038, data: "2026-11-10", desc: "Shopee *Shopee - Parcela 2/2", cartao: "Nubank Neudson", valor: 24.99, parcelas: 1, parceladoValor: 24.99 },
-                { id: 1039, data: "2026-11-10", desc: "Mp *Melimais - Parcela 2/2", cartao: "Nubank Neudson", valor: 14.37, parcelas: 1, parceladoValor: 14.37 },
-                { id: 1040, data: "2026-11-10", desc: "Ams*Amuse - Parcela 2/2", cartao: "Nubank Neudson", valor: 33.30, parcelas: 1, parceladoValor: 33.30 },
-                { id: 1041, data: "2026-11-10", desc: "Pg *Ton Cia do Sono - Parcela 2/5", cartao: "Nubank Neudson", valor: 482.32, parcelas: 4, parceladoValor: 120.58 },
-                { id: 1042, data: "2026-11-10", desc: "Mercado Livre - Parcela 2/4", cartao: "Nubank Neudson", valor: 195.66, parcelas: 3, parceladoValor: 65.22 },
-                { id: 1043, data: "2026-11-10", desc: "Shopee *Susek - Parcela 2/2", cartao: "Nubank Neudson", valor: 15.00, parcelas: 1, parceladoValor: 15.00 },
-                { id: 1044, data: "2026-11-10", desc: "Mercado Livre - Parcela 3/3", cartao: "Nubank Neudson", valor: 43.30, parcelas: 1, parceladoValor: 43.30 },
-                { id: 1045, data: "2026-11-10", desc: "Mercado Livre - Parcela 3/3", cartao: "Nubank Neudson", valor: 17.50, parcelas: 1, parceladoValor: 17.50 },
-                { id: 1046, data: "2026-11-10", desc: "Shopee *Shopee - Parcela 3/3", cartao: "Nubank Neudson", valor: 23.62, parcelas: 1, parceladoValor: 23.62 },
-                { id: 1047, data: "2026-11-10", desc: "Shopee *Shopee - Parcela 3/3", cartao: "Nubank Neudson", valor: 65.29, parcelas: 1, parceladoValor: 65.29 },
-                { id: 1048, data: "2026-11-10", desc: "Moura Baterias - Parcela 3/3", cartao: "Nubank Neudson", valor: 156.66, parcelas: 1, parceladoValor: 156.66 },
-                { id: 1049, data: "2026-11-10", desc: "Amazon Br - Parcela 4/4", cartao: "Nubank Neudson", valor: 30.89, parcelas: 1, parceladoValor: 30.89 },
-
-                // ================= CARTÃO RECARGA PAY =================
-                { id: 1050, data: "2026-11-10", desc: "Boleto - 99Pay 1092,81", cartao: "Cartão Recarga PAY", valor: 1136.41, parcelas: 1, parceladoValor: 1136.41 },
-                { id: 1051, data: "2026-11-10", desc: "Boleto - Núbank Neudson 1800", cartao: "Cartão Recarga PAY", valor: 1871.81, parcelas: 1, parceladoValor: 1871.81 },
-                { id: 1052, data: "2026-11-10", desc: "Boleto - Água 54,20", cartao: "Cartão Recarga PAY", valor: 56.37, parcelas: 1, parceladoValor: 56.37 },
-                { id: 1053, data: "2026-12-10", desc: "Parcelamentos Futuros RecargaPay (4x)", cartao: "Cartão Recarga PAY", valor: 1035.48, parcelas: 4, parceladoValor: 258.87 },
-                { id: 1054, data: "2026-12-10", desc: "Parcela Residual Jan/2027 RecargaPay", cartao: "Cartão Recarga PAY", valor: 106.10, parcelas: 1, parceladoValor: 106.10 },
-
-                // ================= MERCADO PAGO (APP) =================
-                { id: 1055, data: "2026-11-10", desc: "Boleto Parcelado (1/3)", cartao: "Mercado Pago", valor: 869.28, parcelas: 3, parceladoValor: 289.76 },
-                { id: 1056, data: "2026-11-10", desc: "Boleto Parcelado (1/2)", cartao: "Mercado Pago", valor: 856.58, parcelas: 2, parceladoValor: 428.29 },
-                { id: 1057, data: "2026-11-10", desc: "Fatura Anterior / Pix Parcelado MP (Dez/26)", cartao: "Mercado Pago", valor: 1238.33, parcelas: 1, parceladoValor: 1238.33 },
-                { id: 1058, data: "2026-11-10", desc: "Google Storage / Assinatura Mensal (5x)", cartao: "Mercado Pago", valor: 146.35, parcelas: 5, parceladoValor: 29.27 },
-
-                // ================= MERCADO PAGO EDILENE =================
-                { id: 1059, data: "2026-11-10", desc: "Google / Assinatura MP Edilene (4x)", cartao: "Mercado Pago Edilene", valor: 59.64, parcelas: 4, parceladoValor: 14.91 },
-                { id: 1060, data: "2026-11-10", desc: "Compras Parceladas MP Edilene (2x)", cartao: "Mercado Pago Edilene", valor: 40.62, parcelas: 2, parceladoValor: 20.31 },
-                { id: 1061, data: "2026-11-10", desc: "Compras À Vista MP Edilene (Dez/26)", cartao: "Mercado Pago Edilene", valor: 13.07, parcelas: 1, parceladoValor: 13.07 },
-
-                // ================= 99PAY =================
-                { id: 1062, data: "2026-11-10", desc: "Boleto Parcelado 99Pay (5x)", cartao: "99Pay", valor: 5464.05, parcelas: 5, parceladoValor: 1092.81 },
-
-                // ================= NUBANK EDILENE =================
-                { id: 1063, data: "2026-11-26", desc: "Meli+ Assinatura", cartao: "Nubank Edilene", valor: 9.90, parcelas: 1, parceladoValor: 9.90 },
-                { id: 1064, data: "2026-11-26", desc: "Gbarbosa Lj014", cartao: "Nubank Edilene", valor: 19.35, parcelas: 1, parceladoValor: 19.35 },
-                { id: 1065, data: "2026-11-26", desc: "Mix Mateus", cartao: "Nubank Edilene", valor: 23.94, parcelas: 1, parceladoValor: 23.94 },
-                { id: 1066, data: "2026-11-25", desc: "Frigorifico Sao Jose", cartao: "Nubank Edilene", valor: 17.50, parcelas: 1, parceladoValor: 17.50 },
-                { id: 1067, data: "2026-11-25", desc: "Banca do Peixe - Parcela 1/2", cartao: "Nubank Edilene", valor: 232.02, parcelas: 2, parceladoValor: 116.01 },
-                { id: 1068, data: "2026-11-24", desc: "Assai Atacadista Lj080", cartao: "Nubank Edilene", valor: 11.49, parcelas: 1, parceladoValor: 11.49 },
-                { id: 1069, data: "2026-11-24", desc: "Mp *Frangaoassados", cartao: "Nubank Edilene", valor: 10.00, parcelas: 1, parceladoValor: 10.00 },
-                { id: 1070, data: "2026-11-23", desc: "Frigorifico Sao Jose", cartao: "Nubank Edilene", valor: 13.50, parcelas: 1, parceladoValor: 13.50 },
-                { id: 1071, data: "2026-11-23", desc: "Drogasil2733", cartao: "Nubank Edilene", valor: 44.32, parcelas: 1, parceladoValor: 44.32 },
-                { id: 1072, data: "2026-11-22", desc: "Panificadora e Lanchon", cartao: "Nubank Edilene", valor: 9.50, parcelas: 1, parceladoValor: 9.50 },
-                { id: 1073, data: "2026-11-22", desc: "Atacadao 337sl", cartao: "Nubank Edilene", valor: 30.89, parcelas: 1, parceladoValor: 30.89 },
-                { id: 1074, data: "2026-11-22", desc: "Gbarbosa Lj014", cartao: "Nubank Edilene", valor: 12.66, parcelas: 1, parceladoValor: 12.66 },
-                { id: 1075, data: "2026-11-22", desc: "Gbarbosa Lj014", cartao: "Nubank Edilene", valor: 4.50, parcelas: 1, parceladoValor: 4.50 },
-                { id: 1076, data: "2026-11-22", desc: "Mix Mateus", cartao: "Nubank Edilene", valor: 73.11, parcelas: 1, parceladoValor: 73.11 },
-                { id: 1077, data: "2026-11-21", desc: "Gbarbosa Lj014", cartao: "Nubank Edilene", valor: 30.48, parcelas: 1, parceladoValor: 30.48 },
-                { id: 1078, data: "2026-11-21", desc: "Mix Mateus - Parcela 1/2", cartao: "Nubank Edilene", valor: 199.78, parcelas: 2, parceladoValor: 99.89 },
-                { id: 1079, data: "2026-11-20", desc: "Posto Santa Terezinha", cartao: "Nubank Edilene", valor: 50.00, parcelas: 1, parceladoValor: 50.00 },
-                { id: 1080, data: "2026-11-20", desc: "Posto Paloma", cartao: "Nubank Edilene", valor: 50.00, parcelas: 1, parceladoValor: 50.00 },
-                { id: 1081, data: "2026-11-20", desc: "H M Com de Alimentos L", cartao: "Nubank Edilene", valor: 21.84, parcelas: 1, parceladoValor: 21.84 },
-                { id: 1082, data: "2026-11-20", desc: "Gbarbosa Lj014", cartao: "Nubank Edilene", valor: 46.79, parcelas: 1, parceladoValor: 46.79 },
-                { id: 1083, data: "2026-11-20", desc: "Panificadora e Lanchon", cartao: "Nubank Edilene", valor: 18.00, parcelas: 1, parceladoValor: 18.00 },
-                { id: 1084, data: "2026-11-20", desc: "Mix Mateus", cartao: "Nubank Edilene", valor: 11.79, parcelas: 1, parceladoValor: 11.79 },
-                { id: 1085, data: "2026-11-19", desc: "Mix Mateus", cartao: "Nubank Edilene", valor: 33.76, parcelas: 1, parceladoValor: 33.76 },
-                { id: 1086, data: "2026-11-19", desc: "Panificadora e Lanchon", cartao: "Nubank Edilene", valor: 14.00, parcelas: 1, parceladoValor: 14.00 },
-                { id: 1087, data: "2026-11-18", desc: "Supermercado Mateus", cartao: "Nubank Edilene", valor: 65.58, parcelas: 1, parceladoValor: 65.58 },
-                { id: 1088, data: "2026-11-18", desc: "Mp *Vitoriatransp", cartao: "Nubank Edilene", valor: 120.00, parcelas: 1, parceladoValor: 120.00 },
-                { id: 1089, data: "2026-11-18", desc: "NuPay - Parcela 1/2", cartao: "Nubank Edilene", valor: 112.14, parcelas: 2, parceladoValor: 56.07 },
-                { id: 1090, data: "2026-11-18", desc: "NuPay - Parcela 1/3", cartao: "Nubank Edilene", valor: 135.12, parcelas: 3, parceladoValor: 45.04 },
-                { id: 1091, data: "2026-11-17", desc: "Shopee*Shpstecnologiae - Parcela 1/2", cartao: "Nubank Edilene", valor: 56.20, parcelas: 2, parceladoValor: 28.10 },
-                { id: 1092, data: "2026-11-17", desc: "Shopee *Niveaoficial - Parcela 1/2", cartao: "Nubank Edilene", valor: 58.62, parcelas: 2, parceladoValor: 29.31 },
-                { id: 1093, data: "2026-11-17", desc: "Shopee *Salonline - Parcela 1/2", cartao: "Nubank Edilene", valor: 60.48, parcelas: 2, parceladoValor: 30.24 },
-                { id: 1094, data: "2026-11-17", desc: "Frigorifico Sao Jose", cartao: "Nubank Edilene", valor: 16.00, parcelas: 1, parceladoValor: 16.00 },
-                { id: 1095, data: "2026-11-17", desc: "Supermercado Mateus", cartao: "Nubank Edilene", valor: 23.09, parcelas: 1, parceladoValor: 23.09 },
-                { id: 1096, data: "2026-11-16", desc: "Supermercado Mateus", cartao: "Nubank Edilene", valor: 30.18, parcelas: 1, parceladoValor: 30.18 },
-                { id: 1097, data: "2026-11-16", desc: "Supermercado Mateus", cartao: "Nubank Edilene", valor: 23.79, parcelas: 1, parceladoValor: 23.79 },
-                { id: 1098, data: "2026-11-15", desc: "Mix Mateus", cartao: "Nubank Edilene", valor: 9.75, parcelas: 1, parceladoValor: 9.75 },
-                { id: 1099, data: "2026-11-15", desc: "Mix Mateus", cartao: "Nubank Edilene", valor: 65.50, parcelas: 1, parceladoValor: 65.50 },
-                { id: 1100, data: "2026-11-14", desc: "Ifood *Ifd*Salao e B", cartao: "Nubank Edilene", valor: 42.98, parcelas: 1, parceladoValor: 42.98 },
-                { id: 1101, data: "2026-11-14", desc: "Mercadopago *Melimais", cartao: "Nubank Edilene", valor: 14.90, parcelas: 1, parceladoValor: 14.90 },
-                { id: 1102, data: "2026-11-14", desc: "Drogasil2733", cartao: "Nubank Edilene", valor: 30.50, parcelas: 1, parceladoValor: 30.50 },
-                { id: 1103, data: "2026-11-14", desc: "Cacau Show", cartao: "Nubank Edilene", valor: 29.99, parcelas: 1, parceladoValor: 29.99 },
-                { id: 1104, data: "2026-11-13", desc: "Supermercado Mateus", cartao: "Nubank Edilene", valor: 15.96, parcelas: 1, parceladoValor: 15.96 },
-                { id: 1105, data: "2026-11-13", desc: "Posto Santa Terezinha", cartao: "Nubank Edilene", valor: 20.00, parcelas: 1, parceladoValor: 20.00 },
-                { id: 1106, data: "2026-11-12", desc: "Supermercado Mateus", cartao: "Nubank Edilene", valor: 33.43, parcelas: 1, parceladoValor: 33.43 },
-                { id: 1107, data: "2026-11-12", desc: "Supermercado Mateus", cartao: "Nubank Edilene", valor: 31.14, parcelas: 1, parceladoValor: 31.14 },
-                { id: 1108, data: "2026-11-12", desc: "Ebn *Spotify", cartao: "Nubank Edilene", valor: 34.90, parcelas: 1, parceladoValor: 34.90 },
-                { id: 1109, data: "2026-11-11", desc: "Ifood - Club", cartao: "Nubank Edilene", valor: 5.95, parcelas: 1, parceladoValor: 5.95 },
-                { id: 1110, data: "2026-11-11", desc: "Supermercado Mateus", cartao: "Nubank Edilene", valor: 9.75, parcelas: 1, parceladoValor: 9.75 },
-                { id: 1111, data: "2026-11-10", desc: "Ifood *Ifd*Aco.Com", cartao: "Nubank Edilene", valor: 34.98, parcelas: 1, parceladoValor: 34.98 },
-                { id: 1112, data: "2026-11-10", desc: "Boleto - 99Pay 1092,81", cartao: "Nubank Edilene", valor: 1136.41, parcelas: 1, parceladoValor: 1136.41 },
-                { id: 1113, data: "2026-11-10", desc: "Mix Mateus", cartao: "Nubank Edilene", valor: 33.76, parcelas: 1, parceladoValor: 33.76 },
-                { id: 1114, data: "2026-11-10", desc: "Lojas Americanas 1384", cartao: "Nubank Edilene", valor: 9.99, parcelas: 1, parceladoValor: 9.99 },
-                { id: 1115, data: "2026-11-08", desc: "Posto Santa Terezinha", cartao: "Nubank Edilene", valor: 40.00, parcelas: 1, parceladoValor: 40.00 },
-                { id: 1116, data: "2026-11-08", desc: "Mix Mateus", cartao: "Nubank Edilene", valor: 11.18, parcelas: 1, parceladoValor: 11.18 },
-                { id: 1117, data: "2026-11-08", desc: "Mix Mateus", cartao: "Nubank Edilene", valor: 5.05, parcelas: 1, parceladoValor: 5.05 },
-                { id: 1118, data: "2026-11-08", desc: "Ifood *Ifd*Salao e B", cartao: "Nubank Edilene", valor: 41.97, parcelas: 1, parceladoValor: 41.97 },
-                { id: 1119, data: "2026-11-07", desc: "Wellhub Gympass Br Gy", cartao: "Nubank Edilene", valor: 239.90, parcelas: 1, parceladoValor: 239.90 },
-                { id: 1120, data: "2026-11-06", desc: "Supermercado Mateus", cartao: "Nubank Edilene", valor: 21.37, parcelas: 1, parceladoValor: 21.37 },
-                { id: 1121, data: "2026-11-05", desc: "Supermercado Mateus", cartao: "Nubank Edilene", valor: 51.31, parcelas: 1, parceladoValor: 51.31 },
-                { id: 1122, data: "2026-11-05", desc: "Mix Mateus", cartao: "Nubank Edilene", valor: 47.00, parcelas: 1, parceladoValor: 47.00 },
-                { id: 1123, data: "2026-11-04", desc: "Supermercado Mateus", cartao: "Nubank Edilene", valor: 20.06, parcelas: 1, parceladoValor: 20.06 },
-                { id: 1124, data: "2026-11-02", desc: "Mix Mateus", cartao: "Nubank Edilene", valor: 30.89, parcelas: 1, parceladoValor: 30.89 },
-                { id: 1125, data: "2026-11-02", desc: "Boleto - Núbank Neudson 1800", cartao: "Nubank Edilene", valor: 1871.81, parcelas: 1, parceladoValor: 1871.81 },
-                { id: 1126, data: "2026-11-01", desc: "Frigorifico Sao Jose", cartao: "Nubank Edilene", valor: 20.00, parcelas: 1, parceladoValor: 20.00 },
-                { id: 1127, data: "2026-11-01", desc: "Mercadopago *Santuario", cartao: "Nubank Edilene", valor: 20.00, parcelas: 1, parceladoValor: 20.00 },
-                { id: 1128, data: "2026-11-01", desc: "Ifood *Ifd*Pizza Hou", cartao: "Nubank Edilene", valor: 52.89, parcelas: 1, parceladoValor: 52.89 },
-                { id: 1129, data: "2026-11-10", desc: "Parcelamento de Fatura (4x)", cartao: "Nubank Edilene", valor: 2240.00, parcelas: 4, parceladoValor: 560.00 },
-                { id: 1130, data: "2026-11-10", desc: "Pix no Crédito / Empréstimo Nubank (6x)", cartao: "Nubank Edilene", valor: 2940.00, parcelas: 6, parceladoValor: 490.00 },
-                { id: 1131, data: "2026-11-10", desc: "Shopee *Shopee - Parcela 2/2", cartao: "Nubank Edilene", valor: 21.70, parcelas: 1, parceladoValor: 21.70 },
-                { id: 1132, data: "2026-11-10", desc: "Demais Parcelamentos Antigos (2x)", cartao: "Nubank Edilene", valor: 128.72, parcelas: 2, parceladoValor: 64.36 },
-                { id: 1133, data: "2026-11-10", desc: "Demais Parcelas Finais Dez/26", cartao: "Nubank Edilene", valor: 15.05, parcelas: 1, parceladoValor: 15.05 },
-
-                // ================= CONTAS FIXAS / MENSALIDADES =================
-                { id: 1134, data: "2026-11-10", desc: "Mensalidade CMT I Andrielly", cartao: "CMT I Andrielly", valor: 126.00, parcelas: 1, parceladoValor: 126.00 },
-                { id: 1135, data: "2026-11-10", desc: "Mensalidade CMT I Guilherme", cartao: "CMT I Guilherme", valor: 316.00, parcelas: 1, parceladoValor: 316.00 },
-                { id: 1136, data: "2026-11-10", desc: "Mensalidade Natação (7x)", cartao: "Natação", valor: 840.00, parcelas: 7, parceladoValor: 120.00 },
-                { id: 1137, data: "2026-11-10", desc: "Mensalidade Escola | Theodoro", cartao: "Escola | Theodoro", valor: 382.50, parcelas: 1, parceladoValor: 382.50 }
-            ]
+            comprasBase: []
         };
 
-        let appState = JSON.parse(localStorage.getItem('DESPAG_STATE'));
-
-        if (!appState || appState.versaoBase !== "5.6-SEM-NEGRITO-TERCEIROS") {
-            let estadoLimpo = JSON.parse(JSON.stringify(estadoPadrao));
-
-            if (appState) {
-                if (appState.receitasProprias && appState.receitasProprias.length > 0) {
-                    estadoLimpo.receitasProprias = appState.receitasProprias;
-                }
-                if (appState.statusPagosContas) {
-                    estadoLimpo.statusPagosContas = appState.statusPagosContas;
-                }
-                if (appState.terceirosGrupos && appState.terceirosGrupos.length > 0) {
-                    let gruposCompat = appState.terceirosGrupos.map(g => {
-                        let parcs = (g.parcelas || [])
-                            .filter(p => p.mes !== "2026-NOV")
-                            .map(p => ({
-                                num: p.num || p.numero || 1,
-                                mes: p.mes,
-                                valor: Number(p.valor),
-                                pago: !!p.pago
-                            }));
-                        return {
-                            id: g.id,
-                            pessoa: g.pessoa || g.nome || "Terceiro",
-                            cartao: g.cartao || "Nubank Neudson",
-                            desc: g.desc || "Despesa",
-                            valorTotal: Number(g.valorTotal || 0),
-                            qtdParcelas: Number(g.qtdParcelas || g.numParcelas || parcs.length || 1),
-                            valorParcela: Number(g.valorParcela || (parcs[0] ? parcs[0].valor : 0)),
-                            parcelas: parcs
-                        };
-                    }).filter(g => g.parcelas.length > 0);
-
-                    if (gruposCompat.length > 0) {
-                        estadoLimpo.terceirosGrupos = gruposCompat;
-                    }
-                }
-            }
-
-            appState = estadoLimpo;
-            localStorage.setItem('DESPAG_STATE', JSON.stringify(appState));
+        let appState = null;
+        try {
+            appState = JSON.parse(localStorage.getItem('DESPAG_STATE'));
+        } catch (e) {
+            appState = null;
         }
 
-        if (!appState.statusPagosContas) {
-            appState.statusPagosContas = {};
+        if (!appState || !Array.isArray(appState.cartoes)) {
+            appState = JSON.parse(JSON.stringify(estadoPadrao));
+        } else {
+            appState.versaoBase = "5.7-STANDBY-SALDO-CONSOLIDADO";
+            if (!Array.isArray(appState.receitasProprias)) appState.receitasProprias = [];
+            if (!Array.isArray(appState.comprasBase)) appState.comprasBase = [];
+            if (!Array.isArray(appState.terceirosGrupos)) appState.terceirosGrupos = [];
+            if (!appState.statusPagosContas || typeof appState.statusPagosContas !== 'object') appState.statusPagosContas = {};
+            appState.cartoes = appState.cartoes.map(c => ({
+                ...c,
+                status: c.status === 'PENDENTE' ? 'PENDENTE' : 'ATIVO'
+            }));
+        }
+
+        function isCartaoPendente(c) {
+            return c && c.status === 'PENDENTE';
+        }
+
+        function getCartoesAtivos() {
+            return appState.cartoes.filter(c => !isCartaoPendente(c));
+        }
+
+        function getCartoesPendentes() {
+            return appState.cartoes.filter(c => isCartaoPendente(c));
         }
 
         function recalcularFaturasGerais() {
@@ -1042,6 +788,9 @@
             });
 
             appState.comprasBase.forEach(compra => {
+                if (!compra || !compra.data || typeof compra.data !== 'string' || !compra.data.includes('-')) {
+                    return;
+                }
                 const cartaoObj = appState.cartoes.find(c => c.nome === compra.cartao);
                 const diaFechamento = cartaoObj ? Number(cartaoObj.fechamento) : 25;
 
@@ -1049,6 +798,8 @@
                 const anoCompra = parseInt(partesData[0], 10);
                 const mesCompraNum = parseInt(partesData[1], 10);
                 const diaCompra = parseInt(partesData[2], 10);
+
+                if (isNaN(anoCompra) || isNaN(mesCompraNum) || isNaN(diaCompra)) return;
 
                 let mesAlvoNum = mesCompraNum + 1;
                 let anoAlvoNum = anoCompra;
@@ -1060,8 +811,11 @@
                     anoAlvoNum += 1;
                 }
 
-                const numParcelas = parseInt(compra.parcelas, 10) || 1;
-                const valParcela = Number(compra.parceladoValor || (compra.valor / numParcelas));
+                const numParcelas = Math.max(1, parseInt(compra.parcelas, 10) || 1);
+                const valTotal = Number(compra.valor) || 0;
+                const valParcela = (compra.parceladoValor !== undefined && compra.parceladoValor !== null && !isNaN(Number(compra.parceladoValor)) && Number(compra.parceladoValor) > 0)
+                    ? Number(compra.parceladoValor)
+                    : Number((valTotal / numParcelas).toFixed(2));
 
                 for (let pIdx = 0; pIdx < numParcelas; pIdx++) {
                     let mCur = mesAlvoNum + pIdx;
@@ -1116,12 +870,12 @@
                 selGlobal.innerHTML += `<option value="${m}">${NOMES_MESES_PT[m]}</option>`;
                 selTercInicio.innerHTML += `<option value="${m}">${NOMES_MESES_PT[m]}</option>`;
             });
-            selGlobal.value = "2026-DEZ";
-            selTercInicio.value = "2026-DEZ";
+            selGlobal.value = "2027-JAN";
+            selTercInicio.value = "2027-JAN";
 
             popularSelectsCartoes();
-            document.getElementById('simData').value = "2026-11-23";
-            document.getElementById('lancData').value = "2026-11-23";
+            document.getElementById('simData').value = "2026-12-26";
+            document.getElementById('lancData').value = "2026-12-26";
         }
 
         function popularSelectsCartoes() {
@@ -1132,7 +886,8 @@
                 const valAtual = el.value;
                 el.innerHTML = id === 'filtroCartaoLanc' ? '<option value="TODOS">TODOS OS CARTÕES / CONTAS</option>' : '';
                 appState.cartoes.forEach(c => {
-                    el.innerHTML += `<option value="${c.nome}">${c.nome.toUpperCase()}</option>`;
+                    const tag = isCartaoPendente(c) ? ' (STANDBY)' : '';
+                    el.innerHTML += `<option value="${c.nome}">${c.nome.toUpperCase()}${tag}</option>`;
                 });
                 if (valAtual) el.value = valAtual;
             });
@@ -1158,7 +913,7 @@
             let faturaPendente = 0;
             let faturaPaga = 0;
 
-            appState.cartoes.forEach(c => {
+            getCartoesAtivos().forEach(c => {
                 const val = Number(faturasObj[c.nome] || 0);
                 faturaTotalGeral += val;
                 if (isContaPaga(mes, c.nome)) {
@@ -1194,8 +949,9 @@
                 });
             });
 
-            let custoLiquido = Math.max(0, faturaPendente - terceirosTotal);
-            let saldoLivre = renda - custoLiquido;
+            // REGRA CONSOLIDADA (CAIXA: RENDA + REEMBOLSO - TOTAL DO MÊS)
+            let custoLiquidoTotal = Math.max(0, faturaTotalGeral - terceirosTotal);
+            let saldoLivreConsolidado = (renda + terceirosTotal) - faturaTotalGeral;
 
             return {
                 renda,
@@ -1206,8 +962,10 @@
                 terceirosPago,
                 terceirosPendente: terceirosTotal - terceirosPago,
                 parcelasTerceirosMes,
-                custoLiquido,
-                saldoLivre,
+                custoLiquido: custoLiquidoTotal,
+                custoLiquidoTotal,
+                saldoLivre: saldoLivreConsolidado,
+                saldoLivreConsolidado,
                 faturasObj
             };
         }
@@ -1221,23 +979,25 @@
             document.getElementById('kpiFaturasBrutas').innerText = fmtBRL(res.faturaPendente);
             document.getElementById('kpiSubCartoes').innerText = `TOTAL: ${fmtBRL(res.faturaTotalGeral)} | PAGO: ${fmtBRL(res.faturaPaga)}`;
             document.getElementById('kpiTerceiros').innerText = fmtBRL(res.terceirosTotal);
-            document.getElementById('kpiSubTerceiros').innerText = `${res.parcelasTerceirosMes.length} PARCELA(S) (${fmtBRL(res.terceirosPago)} PAGO)`;
-            document.getElementById('kpiCustoLiquido').innerText = fmtBRL(res.custoLiquido);
+            document.getElementById('kpiSubTerceiros').innerText = `${res.parcelasTerceirosMes.length} PARCELA(S) (${fmtBRL(res.terceirosPago)} PAGO | ${fmtBRL(res.terceirosPendente)} PEND.)`;
+            document.getElementById('kpiCustoLiquido').innerText = fmtBRL(res.custoLiquidoTotal);
 
             const elSaldo = document.getElementById('kpiSaldoFinal');
-            elSaldo.innerText = `SALDO LIVRE: ${fmtBRL(res.saldoLivre)}`;
-            elSaldo.className = res.saldoLivre >= 0 ? 'kpi-sub text-emerald' : 'kpi-sub text-rose';
+            elSaldo.innerText = `SALDO APÓS CONTAS: ${fmtBRL(res.saldoLivreConsolidado)}`;
+            elSaldo.className = res.saldoLivreConsolidado >= 0 ? 'kpi-sub text-emerald' : 'kpi-sub text-rose';
 
             renderizarChecklistContas(mes, res);
             renderizarResumoTerceirosMes(mes, res);
             renderizarTabelaProjecao();
             renderizarCartoes(mes, res.faturasObj);
+            renderizarPendentes(mes, res.faturasObj);
             renderizarMatrizCartoes();
             renderizarLancamentos();
             renderizarTerceiros();
             renderizarReceitas();
             renderizarGraficos(mes, res.faturasObj);
             simularCompra();
+            lucide.createIcons();
         }
 
         function renderizarChecklistContas(mes, res) {
@@ -1245,16 +1005,17 @@
             document.getElementById('badgeTotalPagoMes').innerText = `PAGO: ${fmtBRL(res.faturaPaga)}`;
             document.getElementById('badgeTotalRestanteMes').innerText = `A PAGAR: ${fmtBRL(res.faturaPendente)}`;
 
-            tbody.innerHTML = appState.cartoes.map(c => {
+            tbody.innerHTML = getCartoesAtivos().map(c => {
                 const valor = Number(res.faturasObj[c.nome] || 0);
                 const pago = isContaPaga(mes, c.nome);
+                const nomeEsc = c.nome.replace(/'/g, "\\'");
                 return `
                     <tr class="${pago ? 'linha-paga' : ''}">
                         <td style="text-transform:uppercase;">${c.nome}</td>
                         <td class="${pago ? 'valor-riscado' : ''}">${fmtBRL(valor)}</td>
                         <td style="color:var(--text-muted); font-size:0.84rem;">DIA ${c.vencimento}</td>
                         <td style="text-align:center;">
-                            <input type="checkbox" class="chk-conta" ${pago ? 'checked' : ''} onchange="toggleContaPaga('${mes}', '${c.nome}')">
+                            <input type="checkbox" class="chk-conta" ${pago ? 'checked' : ''} onchange="toggleContaPaga('${mes}', '${nomeEsc}')">
                         </td>
                     </tr>
                 `;
@@ -1289,16 +1050,16 @@
             tbody.innerHTML = '';
             MESES_CHRONO.forEach(m => {
                 const r = getResumoMes(m);
-                const perc = r.renda > 0 ? ((r.custoLiquido / r.renda) * 100).toFixed(1) : 0;
+                const perc = r.renda > 0 ? ((r.custoLiquidoTotal / r.renda) * 100).toFixed(1) : 0;
                 const badgeClass = perc <= 65 ? 'badge-emerald' : (perc <= 90 ? 'badge-amber' : 'badge-rose');
                 tbody.innerHTML += `
                     <tr>
                         <td>${NOMES_MESES_PT[m]}</td>
                         <td class="text-emerald">${fmtBRL(r.renda)}</td>
-                        <td class="text-rose">${fmtBRL(r.faturaPendente)}</td>
+                        <td class="text-rose">${fmtBRL(r.faturaTotalGeral)}</td>
                         <td class="text-blue">- ${fmtBRL(r.terceirosTotal)}</td>
-                        <td class="text-amber">${fmtBRL(r.custoLiquido)}</td>
-                        <td style="color:${r.saldoLivre >= 0 ? 'var(--accent-emerald)' : 'var(--accent-rose)'}">${fmtBRL(r.saldoLivre)}</td>
+                        <td class="text-amber">${fmtBRL(r.custoLiquidoTotal)}</td>
+                        <td style="color:${r.saldoLivreConsolidado >= 0 ? 'var(--accent-emerald)' : 'var(--accent-rose)'}">${fmtBRL(r.saldoLivreConsolidado)}</td>
                         <td><span class="badge ${badgeClass}">${perc}% DA RENDA</span></td>
                     </tr>
                 `;
@@ -1308,30 +1069,127 @@
         function renderizarCartoes(mes, faturasObj) {
             const grid = document.getElementById('gridCartoes');
             grid.innerHTML = '';
-            appState.cartoes.forEach(c => {
+            const ativos = getCartoesAtivos();
+            if (ativos.length === 0) {
+                grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:24px; color:var(--text-muted); border:1px dashed var(--border-color); border-radius:12px;">NENHUM CARTÃO OU CONTA ATIVA.</div>`;
+                return;
+            }
+            ativos.forEach(c => {
                 const gasto = Number(faturasObj[c.nome] || 0);
-                const perc = Math.min(100, (gasto / c.limite) * 100).toFixed(1);
+                const perc = c.limite > 0 ? Math.min(100, (gasto / c.limite) * 100).toFixed(1) : (gasto > 0 ? '100.0' : '0.0');
+                const idEsc = String(c.id).replace(/'/g, "\\'");
                 grid.innerHTML += `
                     <div class="cc-card ${c.estilo}">
-                        <div class="cc-top">
-                            <div>
-                                <div style="font-size:0.75rem; opacity:0.8; text-transform:uppercase;">CARTÃO / CONTA</div>
-                                <div style="font-size:1.15rem; margin-top:2px; text-transform:uppercase;">${c.nome}</div>
+                        <div>
+                            <div class="cc-top">
+                                <div>
+                                    <div style="font-size:0.75rem; opacity:0.8; text-transform:uppercase;">CARTÃO / CONTA</div>
+                                    <div style="font-size:1.15rem; margin-top:2px; text-transform:uppercase;">${c.nome}</div>
+                                </div>
+                                <div class="cc-chip"></div>
                             </div>
-                            <div class="cc-chip"></div>
+                            <div style="font-size:1.55rem; margin-bottom:4px;">${fmtBRL(gasto)}</div>
+                            <div style="font-size:0.78rem; opacity:0.9;">FATURA EM ${NOMES_MESES_PT[mes]} • TETO: ${fmtBRL(c.limite)}</div>
+                            <div class="progress-bg" style="background:rgba(0,0,0,0.3); margin-top:12px;">
+                                <div class="progress-fill" style="width:${perc}%; background:white;"></div>
+                            </div>
+                            <div style="display:flex; justify-content:space-between; font-size:0.75rem; margin-top:8px; opacity:0.85;">
+                                <span>FECHA DIA ${c.fechamento} | VENCE DIA ${c.vencimento}</span>
+                                <span>${perc}% USADO</span>
+                            </div>
                         </div>
-                        <div style="font-size:1.55rem; margin-bottom:4px;">${fmtBRL(gasto)}</div>
-                        <div style="font-size:0.78rem; opacity:0.9;">FATURA EM ${NOMES_MESES_PT[mes]} • TETO: ${fmtBRL(c.limite)}</div>
-                        <div class="progress-bg" style="background:rgba(0,0,0,0.3); margin-top:12px;">
-                            <div class="progress-fill" style="width:${perc}%; background:white;"></div>
-                        </div>
-                        <div style="display:flex; justify-content:space-between; font-size:0.75rem; margin-top:8px; opacity:0.85;">
-                            <span>FECHA DIA ${c.fechamento} | VENCE DIA ${c.vencimento}</span>
-                            <span>${perc}% USADO</span>
+                        <div class="cc-actions">
+                            <button class="btn-card" onclick="editarCartao('${idEsc}')" title="Editar cartão"><i data-lucide="edit-2" size="12"></i> Editar</button>
+                            <button class="btn-card btn-card-warn" onclick="moverCartaoParaPendente('${idEsc}')" title="Enviar para Contas Pendentes (Standby)"><i data-lucide="pause-circle" size="12"></i> Pendente</button>
+                            <button class="btn-card btn-card-del" onclick="excluirCartao('${idEsc}')" title="Excluir cartão"><i data-lucide="trash-2" size="12"></i> Excluir</button>
                         </div>
                     </div>
                 `;
             });
+        }
+
+        function renderizarPendentes(mes, faturasObj) {
+            const grid = document.getElementById('gridCartoesPendentes');
+            if (!grid) return;
+            const pendentes = getCartoesPendentes();
+            let totalStandby = 0;
+
+            pendentes.forEach(c => {
+                totalStandby += Number(faturasObj[c.nome] || 0);
+            });
+
+            document.getElementById('kpiPendentesQtd').innerText = pendentes.length;
+            document.getElementById('kpiPendentesValor').innerText = fmtBRL(totalStandby);
+
+            if (pendentes.length === 0) {
+                grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:28px; color:var(--text-muted); border:1px dashed var(--border-color); border-radius:12px;">NENHUM CARTÃO OU CONTA EM STANDBY NO MOMENTO.</div>`;
+                return;
+            }
+
+            grid.innerHTML = pendentes.map(c => {
+                const gasto = Number(faturasObj[c.nome] || 0);
+                const perc = c.limite > 0 ? Math.min(100, (gasto / c.limite) * 100).toFixed(1) : (gasto > 0 ? '100.0' : '0.0');
+                const idEsc = String(c.id).replace(/'/g, "\\'");
+                return `
+                    <div class="cc-card ${c.estilo}" style="opacity:0.9;">
+                        <div>
+                            <div class="cc-top">
+                                <div>
+                                    <div style="font-size:0.75rem; opacity:0.8; text-transform:uppercase;">EM STANDBY (NÃO SOMA NO MÊS)</div>
+                                    <div style="font-size:1.15rem; margin-top:2px; text-transform:uppercase;">${c.nome}</div>
+                                </div>
+                                <span class="badge badge-amber">PENDENTE</span>
+                            </div>
+                            <div style="font-size:1.55rem; margin-bottom:4px;">${fmtBRL(gasto)}</div>
+                            <div style="font-size:0.78rem; opacity:0.9;">REF. ${NOMES_MESES_PT[mes]} • TETO: ${fmtBRL(c.limite)}</div>
+                            <div class="progress-bg" style="background:rgba(0,0,0,0.3); margin-top:12px;">
+                                <div class="progress-fill" style="width:${perc}%; background:white;"></div>
+                            </div>
+                            <div style="display:flex; justify-content:space-between; font-size:0.75rem; margin-top:8px; opacity:0.85;">
+                                <span>FECHA DIA ${c.fechamento} | VENCE DIA ${c.vencimento}</span>
+                                <span>${perc}% USADO</span>
+                            </div>
+                        </div>
+                        <div class="cc-actions">
+                            <button class="btn-card btn-card-ok" onclick="restaurarCartaoDePendente('${idEsc}')" title="Voltar para Meus Cartões & Contas"><i data-lucide="rotate-ccw" size="12"></i> Restaurar</button>
+                            <button class="btn-card btn-card-del" onclick="excluirCartao('${idEsc}')" title="Excluir cartão"><i data-lucide="trash-2" size="12"></i> Excluir</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function moverCartaoParaPendente(id) {
+            const c = appState.cartoes.find(x => String(x.id) === String(id));
+            if (!c) return;
+            if (!confirm(`Mover "${c.nome}" para Contas Pendentes (Standby)?\nEle sairá dos somatórios mensais até você restaurá-lo.`)) return;
+            c.status = 'PENDENTE';
+            salvarState();
+            popularSelectsCartoes();
+            atualizarTudo();
+        }
+
+        function restaurarCartaoDePendente(id) {
+            const c = appState.cartoes.find(x => String(x.id) === String(id));
+            if (!c) return;
+            c.status = 'ATIVO';
+            salvarState();
+            popularSelectsCartoes();
+            atualizarTudo();
+        }
+
+        function excluirCartao(id) {
+            const c = appState.cartoes.find(x => String(x.id) === String(id));
+            if (!c) return;
+            const qtdLanc = appState.comprasBase.filter(l => l.cartao === c.nome).length;
+            const aviso = qtdLanc > 0
+                ? `\nAtenção: existem ${qtdLanc} lançamento(s) vinculados a este cartão. Eles serão mantidos na base, mas deixarão de aparecer nos cards.`
+                : '';
+            if (!confirm(`Excluir permanentemente o cartão/conta "${c.nome}"?${aviso}`)) return;
+            appState.cartoes = appState.cartoes.filter(x => String(x.id) !== String(id));
+            salvarState();
+            popularSelectsCartoes();
+            atualizarTudo();
         }
 
         function renderizarMatrizCartoes() {
@@ -1339,16 +1197,16 @@
             const tbody = document.getElementById('tbodyMatrizCartoes');
 
             let headHtml = '<tr><th>CARTÃO / CONTA</th>';
-            MESES_CHRONO.slice(0, 8).forEach(m => headHtml += `<th>${m}</th>`);
+            MESES_CHRONO.forEach(m => headHtml += `<th>${m}</th>`);
             headHtml += '</tr>';
             thead.innerHTML = headHtml;
 
             let bodyHtml = '';
-            appState.cartoes.forEach(c => {
-                bodyHtml += `<tr><td style="text-transform:uppercase;">${c.nome}</td>`;
-                MESES_CHRONO.slice(0, 8).forEach(m => {
+            getCartoesAtivos().forEach(c => {
+                bodyHtml += `<tr><td style="text-transform:uppercase; white-space:nowrap;">${c.nome}</td>`;
+                MESES_CHRONO.forEach(m => {
                     const val = (appState.faturasGerais[m] && appState.faturasGerais[m][c.nome]) || 0;
-                    bodyHtml += `<td>${val > 0 ? fmtBRL(val) : '<span style="color:var(--text-muted)">-</span>'}</td>`;
+                    bodyHtml += `<td style="white-space:nowrap;">${val > 0 ? fmtBRL(val) : '<span style="color:var(--text-muted)">-</span>'}</td>`;
                 });
                 bodyHtml += '</tr>';
             });
@@ -1361,14 +1219,14 @@
             const filtroCard = document.getElementById('filtroCartaoLanc').value;
 
             const filtrados = appState.comprasBase.filter(item => {
-                const matchTxt = item.desc.toLowerCase().includes(busca);
+                const matchTxt = (item.desc || '').toLowerCase().includes(busca);
                 const matchCard = filtroCard === 'TODOS' || item.cartao === filtroCard;
                 return matchTxt && matchCard;
             });
 
             tbody.innerHTML = filtrados.map(item => `
                 <tr>
-                    <td>${item.data.split('-').reverse().join('/')}</td>
+                    <td>${(item.data || '').split('-').reverse().join('/')}</td>
                     <td style="text-transform:uppercase;">${item.desc}</td>
                     <td><span class="badge badge-blue">${item.cartao}</span></td>
                     <td>${fmtBRL(item.valor)}</td>
@@ -1380,7 +1238,6 @@
                     </td>
                 </tr>
             `).join('');
-            lucide.createIcons();
         }
 
         function renderizarTerceiros() {
@@ -1495,7 +1352,7 @@
 
                 return `
                     <div class="terceiro-group-card" style="padding:14px 18px;">
-                        <div onclick="window._pessoasExpandidas['${pessoaEscapada}'] = !window._pessoasExpandidas['${pessoaEscapada}']; renderizarTerceiros();" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; cursor:pointer; user-select:none;">
+                        <div onclick="window._pessoasExpandidas['${pessoaEscapada}'] = !window._pessoasExpandidas['${pessoaEscapada}']; renderizarTerceiros(); lucide.createIcons();" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; cursor:pointer; user-select:none;">
                             <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
                                 <i data-lucide="${expandido ? 'chevron-down' : 'chevron-right'}" size="18" class="text-blue"></i>
                                 <span style="font-size:1.1rem; color:var(--text-main); text-transform:uppercase;">${nomePessoa}</span>
@@ -1512,8 +1369,6 @@
                     </div>
                 `;
             }).join('');
-
-            lucide.createIcons();
         }
 
         function renderizarReceitas() {
@@ -1527,7 +1382,6 @@
                     <td><button class="btn btn-danger btn-sm" onclick="removerReceita(${r.id})"><i data-lucide="trash-2" size="14"></i></button></td>
                 </tr>
             `).join('');
-            lucide.createIcons();
         }
 
         function renderizarGraficos(mesAtual, faturasObj) {
@@ -1535,9 +1389,9 @@
             if (chartEvolucaoInstance) chartEvolucaoInstance.destroy();
 
             const labels = MESES_CHRONO.slice(0, 7).map(m => m.replace('2026-', '').replace('2027-', '') + '/' + m.slice(2, 4));
-            const dataBruta = MESES_CHRONO.slice(0, 7).map(m => getResumoMes(m).faturaPendente);
+            const dataBruta = MESES_CHRONO.slice(0, 7).map(m => getResumoMes(m).faturaTotalGeral);
             const dataTerceiros = MESES_CHRONO.slice(0, 7).map(m => getResumoMes(m).terceirosTotal);
-            const dataLiquida = MESES_CHRONO.slice(0, 7).map(m => getResumoMes(m).custoLiquido);
+            const dataLiquida = MESES_CHRONO.slice(0, 7).map(m => getResumoMes(m).custoLiquidoTotal);
 
             chartEvolucaoInstance = new Chart(ctxEv, {
                 type: 'bar',
@@ -1546,7 +1400,7 @@
                     datasets: [
                         { label: 'MEU CUSTO REAL (R$)', data: dataLiquida, backgroundColor: '#10b981', borderRadius: 6 },
                         { label: 'REEMBOLSO TERCEIROS (R$)', data: dataTerceiros, backgroundColor: '#0ea5e9', borderRadius: 6 },
-                        { label: 'A PAGAR PENDENTE (R$)', data: dataBruta, type: 'line', borderColor: '#f43f5e', backgroundColor: '#f43f5e', tension: 0.3, borderWidth: 2.5 }
+                        { label: 'TOTAL CONTAS/FATURAS (R$)', data: dataBruta, type: 'line', borderColor: '#f43f5e', backgroundColor: '#f43f5e', tension: 0.3, borderWidth: 2.5 }
                     ]
                 },
                 options: {
@@ -1563,7 +1417,8 @@
             const ctxCard = document.getElementById('chartCartoes').getContext('2d');
             if (chartCartoesInstance) chartCartoesInstance.destroy();
 
-            const cardLabels = Object.keys(faturasObj).filter(k => faturasObj[k] > 0);
+            const ativosNomes = new Set(getCartoesAtivos().map(c => c.nome));
+            const cardLabels = Object.keys(faturasObj).filter(k => ativosNomes.has(k) && faturasObj[k] > 0);
             const cardVals = cardLabels.map(k => faturasObj[k]);
 
             chartCartoesInstance = new Chart(ctxCard, {
@@ -1597,7 +1452,7 @@
 
             const mesAtual = document.getElementById('mesGlobal').value;
             const resAtual = getResumoMes(mesAtual);
-            const novoSaldo = resAtual.saldoLivre - valParcela;
+            const novoSaldo = resAtual.saldoLivreConsolidado - valParcela;
 
             document.getElementById('simResultado').innerHTML = `
                 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
@@ -1648,9 +1503,9 @@
             const cartao = document.getElementById('lancCartao').value;
             const data = document.getElementById('lancData').value;
             const valor = Number(document.getElementById('lancValor').value);
-            const parcelas = Number(document.getElementById('lancParcelas').value) || 1;
+            const parcelas = Math.max(1, Number(document.getElementById('lancParcelas').value) || 1);
 
-            if (!desc || valor <= 0) return alert('Preencha descrição e valor válidos.');
+            if (!desc || valor <= 0 || !data) return alert('Preencha descrição, data e valor válidos.');
             const valParcela = Number((valor / parcelas).toFixed(2));
 
             if (editId) {
@@ -1795,7 +1650,7 @@
                 if (lancarNoCartao) {
                     appState.comprasBase.unshift({
                         id: Date.now() + 1,
-                        data: "2026-11-23",
+                        data: "2026-12-26",
                         desc: `[Terceiro: ${pessoa}] ${desc}`,
                         cartao,
                         valor: valorTotal,
@@ -1846,8 +1701,32 @@
             atualizarTudo();
         }
 
-        function abrirModalCartao() { document.getElementById('modalCartao').classList.add('open'); }
+        function abrirModalCartao() {
+            document.getElementById('editCardId').value = '';
+            document.getElementById('tituloModalCartao').innerText = 'ADICIONAR / EDITAR CARTÃO';
+            document.getElementById('cardNome').value = '';
+            document.getElementById('cardLimite').value = 5000;
+            document.getElementById('cardFechamento').value = 25;
+            document.getElementById('cardVencimento').value = 5;
+            document.getElementById('cardEstilo').value = 'cc-outro';
+            document.getElementById('modalCartao').classList.add('open');
+        }
+
+        function editarCartao(id) {
+            const c = appState.cartoes.find(x => String(x.id) === String(id));
+            if (!c) return;
+            document.getElementById('editCardId').value = c.id;
+            document.getElementById('tituloModalCartao').innerText = 'EDITAR CARTÃO / CONTA';
+            document.getElementById('cardNome').value = c.nome;
+            document.getElementById('cardLimite').value = c.limite;
+            document.getElementById('cardFechamento').value = c.fechamento;
+            document.getElementById('cardVencimento').value = c.vencimento;
+            document.getElementById('cardEstilo').value = c.estilo || 'cc-outro';
+            document.getElementById('modalCartao').classList.add('open');
+        }
+
         function salvarCartao() {
+            const editId = document.getElementById('editCardId').value;
             const nome = document.getElementById('cardNome').value.trim();
             const limite = Number(document.getElementById('cardLimite').value);
             const fechamento = Number(document.getElementById('cardFechamento').value);
@@ -1855,88 +1734,19 @@
             const estilo = document.getElementById('cardEstilo').value;
             if (!nome) return alert('Informe o nome do cartão.');
 
-            const existente = appState.cartoes.find(c => c.nome.toLowerCase() === nome.toLowerCase());
-            if (existente) {
-                existente.limite = limite;
-                existente.fechamento = fechamento;
-                existente.vencimento = vencimento;
-                existente.estilo = estilo;
-            } else {
-                appState.cartoes.push({ id: 'c' + Date.now(), nome, limite, fechamento, vencimento, estilo });
-            }
-            salvarState();
-            popularSelectsCartoes();
-            fecharModais();
-            atualizarTudo();
-        }
-
-        function fecharModais() {
-            document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('open'));
-        }
-
-        function exportarJSON() {
-            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(appState, null, 2));
-            const a = document.createElement('a');
-            a.setAttribute("href", dataStr);
-            a.setAttribute("download", `despag_backup_${new Date().toISOString().slice(0,10)}.json`);
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
-        }
-
-        function importarJSON(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                try {
-                    const imported = JSON.parse(e.target.result);
-                    if (imported.cartoes && imported.comprasBase) {
-                        if (imported.terceirosGrupos) {
-                            imported.terceirosGrupos = imported.terceirosGrupos.map(g => ({
-                                id: g.id,
-                                pessoa: g.pessoa || g.nome || "Terceiro",
-                                cartao: g.cartao || "Nubank Neudson",
-                                desc: g.desc || "Despesa",
-                                valorTotal: Number(g.valorTotal || 0),
-                                qtdParcelas: Number(g.qtdParcelas || g.numParcelas || (g.parcelas ? g.parcelas.length : 1)),
-                                valorParcela: Number(g.valorParcela || (g.parcelas && g.parcelas[0] ? g.parcelas[0].valor : 0)),
-                                parcelas: (g.parcelas || []).map(p => ({
-                                    num: p.num || p.numero || 1,
-                                    mes: p.mes,
-                                    valor: Number(p.valor),
-                                    pago: !!p.pago
-                                }))
-                            }));
-                        }
-                        appState = imported;
-                        if (!appState.statusPagosContas) appState.statusPagosContas = {};
-                        salvarState();
-                        popularSelectsCartoes();
-                        atualizarTudo();
-                        alert('Backup restaurado com sucesso!');
-                    } else {
-                        alert('Arquivo JSON inválido.');
+            if (editId) {
+                const existente = appState.cartoes.find(c => String(c.id) === String(editId));
+                if (existente) {
+                    const nomeAntigo = existente.nome;
+                    existente.nome = nome;
+                    existente.limite = limite;
+                    existente.fechamento = fechamento;
+                    existente.vencimento = vencimento;
+                    existente.estilo = estilo;
+                    if (nomeAntigo !== nome) {
+                        appState.comprasBase.forEach(l => {
+                            if (l.cartao === nomeAntigo) l.cartao = nome;
+                        });
                     }
-                } catch (err) {
-                    alert('Erro ao ler JSON.');
                 }
-            };
-            reader.readAsText(file);
-        }
-
-        function resetarPadrao() {
-            if (confirm('Isso limpará o cache local e restaurará a base consolidada limpa com todos os terceiros. Continuar?')) {
-                localStorage.removeItem('DESPAG_STATE');
-                location.reload();
-            }
-        }
-
-        window.onload = () => {
-            lucide.createIcons();
-            inicializarSelects();
-            atualizarTudo();
-        };
-    </script>
-</body>
-</html>
+          
