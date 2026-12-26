@@ -1232,16 +1232,17 @@
         function renderizarMatrizCartoes() {
             const thead = document.getElementById('theadMatrizCartoes');
             const tbody = document.getElementById('tbodyMatrizCartoes');
+            const mesesMatriz = MESES_CHRONO.filter(m => m !== '2026-DEZ');
 
             let headHtml = '<tr><th>CARTÃO / CONTA</th>';
-            MESES_CHRONO.forEach(m => headHtml += `<th>${m}</th>`);
+            mesesMatriz.forEach(m => headHtml += `<th>${m}</th>`);
             headHtml += '</tr>';
             thead.innerHTML = headHtml;
 
             let bodyHtml = '';
             getCartoesAtivos().forEach(c => {
                 bodyHtml += `<tr><td style="text-transform:uppercase; white-space:nowrap;">${c.nome}</td>`;
-                MESES_CHRONO.forEach(m => {
+                mesesMatriz.forEach(m => {
                     const val = (appState.faturasGerais[m] && appState.faturasGerais[m][c.nome]) || 0;
                     bodyHtml += `<td style="white-space:nowrap;">${val > 0 ? fmtBRL(val) : '<span style="color:var(--text-muted)">-</span>'}</td>`;
                 });
