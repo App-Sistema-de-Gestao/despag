@@ -1749,4 +1749,94 @@
                         });
                     }
                 }
-          
+            } else {
+                const existenteNome = appState.cartoes.find(c => c.nome.toLowerCase() === nome.toLowerCase());
+                if (existenteNome) {
+                    existenteNome.limite = limite;
+                    existenteNome.fechamento = fechamento;
+                    existenteNome.vencimento = vencimento;
+                    existenteNome.estilo = estilo;
+                } else {
+                    appState.cartoes.push({ id: 'c' + Date.now(), nome, limite, fechamento, vencimento, estilo, status: 'ATIVO' });
+                }
+            }
+            salvarState();
+            popularSelectsCartoes();
+            fecharModais();
+            atualizarTudo();
+        }
+
+        function fecharModais() {
+            document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('open'));
+        }
+
+        function exportarJSON() {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(appState, null, 2));
+            const a = document.createElement('a');
+            a.setAttribute("href", dataStr);
+            a.setAttribute("download", `despag_backup_${new Date().toISOString().slice(0,10)}.json`);
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+        }
+
+        function importarJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const imported = JSON.parse(e.target.result);
+                    if (imported.cartoes && imported.comprasBase) {
+                        imported.cartoes = imported.cartoes.map(c => ({
+                            ...c,
+                            status: c.status === 'PENDENTE' ? 'PENDENTE' : 'ATIVO'
+                        }));
+                        if (imported.terceirosGrupos) {
+                            imported.terceirosGrupos = imported.terceirosGrupos.map(g => ({
+                                id: g.id,
+                                pessoa: g.pessoa || g.nome || "Terceiro",
+                                cartao: g.cartao || "Nubank Neudson",
+                                desc: g.desc || "Despesa",
+                                valorTotal: Number(g.valorTotal || 0),
+                                qtdParcelas: Number(g.qtdParcelas || g.numParcelas || (g.parcelas ? g.parcelas.length : 1)),
+                                valorParcela: Number(g.valorParcela || (g.parcelas && g.parcelas[0] ? g.parcelas[0].valor : 0)),
+                                parcelas: (g.parcelas || []).map(p => ({
+                                    num: p.num || p.numero || 1,
+                                    mes: p.mes,
+                                    valor: Number(p.valor),
+                                    pago: !!p.pago
+                                }))
+                            }));
+                        }
+                        appState = imported;
+                        if (!appState.statusPagosContas) appState.statusPagosContas = {};
+                        salvarState();
+                        popularSelectsCartoes();
+                        atualizarTudo();
+                        alert('Backup restaurado com sucesso!');
+                    } else {
+                        alert('Arquivo JSON inválido.');
+                    }
+                } catch (err) {
+                    alert('Erro ao ler JSON.');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function resetarPadrao() {
+            if (confirm('Isso limpará o cache local e restaurará a base limpa. Deseja continuar?')) {
+                localStorage.removeItem('DESPAG_STATE');
+                location.reload();
+            }
+        }
+
+        window.onload = () => {
+            lucide.createIcons();
+            inicializarSelects();
+            atualizarTudo();
+        };
+    </script>
+</body>
+</html>
