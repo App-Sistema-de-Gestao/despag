@@ -750,7 +750,7 @@
         };
 
         const estadoPadrao = {
-  "versaoBase": "5.8-3CARTOES-SYNC",
+  "versaoBase": "5.9-MP-SYNC-V3",
   "receitasProprias": [
     {
       "id": 1796698870727,
@@ -2878,7 +2878,7 @@
         if (!appState || !Array.isArray(appState.cartoes) || appState.versaoBase !== estadoPadrao.versaoBase) {
             appState = JSON.parse(JSON.stringify(estadoPadrao));
         } else {
-            appState.versaoBase = "5.7-STANDBY-SALDO-CONSOLIDADO";
+            
             if (!Array.isArray(appState.receitasProprias)) appState.receitasProprias = [];
             if (!Array.isArray(appState.comprasBase)) appState.comprasBase = [];
             if (!Array.isArray(appState.terceirosGrupos)) appState.terceirosGrupos = [];
@@ -2899,6 +2899,17 @@
 
         function getCartoesPendentes() {
             return appState.cartoes.filter(c => isCartaoPendente(c));
+        }
+
+        
+        // Garante que os lançamentos do Mercado Pago da base padrão estejam presentes
+        if (Array.isArray(estadoPadrao.comprasBase)) {
+            const idsExistentes = new Set(appState.comprasBase.map(c => c.id));
+            const mpPadrao = estadoPadrao.comprasBase.filter(c => c.cartao === 'Mercado Pago');
+            const temAlgumMp = appState.comprasBase.some(c => c.cartao === 'Mercado Pago');
+            if (!temAlgumMp && mpPadrao.length > 0) {
+                appState.comprasBase = appState.comprasBase.concat(mpPadrao);
+            }
         }
 
         function recalcularFaturasGerais() {
